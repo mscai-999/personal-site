@@ -267,8 +267,11 @@
       container.dataset.initialized = "1";
       container.innerHTML = `
         <div class="page-hero">
-          <h1 class="page-title">The <span class="hl hl-green">Journal</span></h1>
-          <p class="page-subtitle">${esc(data.articles.subtitle)}</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <h1 class="page-title" style="margin-bottom:0;">The <span class="hl hl-green">Journal</span></h1>
+            <a class="btn-primary" href="${esc(data.site.xiaohongshu)}" target="_blank" rel="noopener">📕 访问我的小红书主页 ↗</a>
+          </div>
+          <p class="page-subtitle" style="margin-top:10px;">${esc(data.articles.subtitle)}</p>
           <div class="search-bar">
             <span>🔍</span>
             <input type="text" id="article-search" placeholder="搜索文章标题或关键词..." />

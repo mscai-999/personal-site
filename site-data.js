@@ -12,9 +12,9 @@ window.SITE_DATA = {
   site: {
     title: "蔡彩丽的个人主页 | Personal Space",
     logoText: "CAI CAILI",
-    email: "your-email@example.com",
-    wechat: "你的微信号（可选）",
-    xiaohongshu: "https://www.xiaohongshu.com/",
+    email: "920560241@qq.com",
+    wechat: "caicaili945",
+    xiaohongshu: "https://xhslink.com/o/AwUBbdiLiVV",
     douyin: "https://v.douyin.com/lL0x8C6C8-0/",
     footerText: "Built with AI · 卷孩子不如卷自己，持续学习，持续折腾",
   },
