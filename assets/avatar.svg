@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <rect width="320" height="320" fill="#FEF08A"/>
+  <!-- subtle dot pattern -->
+  <circle cx="32" cy="32" r="4" fill="#18181B" opacity="0.12"/>
+  <circle cx="288" cy="48" r="5" fill="#FF6B9D" opacity="0.7"/>
+  <circle cx="48" cy="272" r="6" fill="#3B82F6" opacity="0.6"/>
+  <path d="M268 250 L276 266 L292 272 L276 278 L268 294 L260 278 L244 272 L260 266 Z" fill="#4ADE80" stroke="#18181B" stroke-width="4"/>
+  <!-- shoulders / sweater -->
+  <path d="M56 320 C56 246 102 222 160 222 C218 222 264 246 264 320 Z" fill="#FF6B9D" stroke="#18181B" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M122 226 L160 266 L198 226" fill="#3B82F6" stroke="#18181B" stroke-width="8" stroke-linejoin="round"/>
+  <!-- neck -->
+  <rect x="142" y="196" width="36" height="36" rx="14" fill="#FDE4CF" stroke="#18181B" stroke-width="7"/>
+  <!-- hair back -->
+  <path d="M84 156 C84 82 114 54 160 54 C206 54 236 82 236 156 L244 218 C244 228 224 232 214 222 L106 222 C96 232 76 228 76 218 Z" fill="#18181B"/>
+  <!-- face -->
+  <ellipse cx="160" cy="146" rx="60" ry="64" fill="#FDE4CF" stroke="#18181B" stroke-width="7"/>
+  <!-- bangs -->
+  <path d="M100 132 C106 86 132 72 160 72 C188 72 214 86 220 132 C202 120 186 116 174 126 C164 114 146 114 136 126 C122 116 112 120 100 132 Z" fill="#18181B"/>
+  <!-- glasses -->
+  <circle cx="134" cy="146" r="20" fill="#FFFFFF" fill-opacity="0.35" stroke="#18181B" stroke-width="6"/>
+  <circle cx="186" cy="146" r="20" fill="#FFFFFF" fill-opacity="0.35" stroke="#18181B" stroke-width="6"/>
+  <line x1="154" y1="146" x2="166" y2="146" stroke="#18181B" stroke-width="6"/>
+  <!-- eyes -->
+  <circle cx="134" cy="146" r="5" fill="#18181B"/>
+  <circle cx="186" cy="146" r="5" fill="#18181B"/>
+  <!-- blush -->
+  <ellipse cx="116" cy="164" rx="9" ry="5" fill="#FF6B9D" opacity="0.65"/>
+  <ellipse cx="204" cy="164" rx="9" ry="5" fill="#FF6B9D" opacity="0.65"/>
+  <!-- smile -->
+  <path d="M144 174 Q160 190 176 174" fill="none" stroke="#18181B" stroke-width="6" stroke-linecap="round"/>
+</svg>

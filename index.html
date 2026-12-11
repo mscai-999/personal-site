@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的个人主页</title>
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body>
+  <!-- 顶部胶囊导航栏 -->
+  <div class="nav-wrapper">
+    <nav class="navbar" aria-label="主导航">
+      <div class="nav-links" id="nav-links">
+        <button class="nav-btn active" data-tab="home">首页</button>
+        <button class="nav-btn" data-tab="about">关于我</button>
+        <button class="nav-btn" data-tab="articles">文章</button>
+        <button class="nav-btn" data-tab="videos">视频</button>
+        <button class="nav-btn" data-tab="products">产品</button>
+      </div>
+      <button class="nav-contact-btn" id="open-contact-btn" title="联系我" aria-label="联系我">✉️</button>
+    </nav>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- Tab 1: 首页 -->
+    <section class="tab-panel active" id="tab-home"></section>
+
+    <!-- Tab 2: 关于我 -->
+    <section class="tab-panel" id="tab-about"></section>
+
+    <!-- Tab 3: 文章 -->
+    <section class="tab-panel" id="tab-articles"></section>
+
+    <!-- Tab 4: 视频 -->
+    <section class="tab-panel" id="tab-videos"></section>
+
+    <!-- Tab 5: 产品 -->
+    <section class="tab-panel" id="tab-products"></section>
+  </main>
+
+  <!-- 底部 -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- 弹窗 1：联系我 -->
+  <div class="modal-backdrop" id="contact-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>✉️ 联系我 / 找到我</h3>
+        <button class="modal-close" data-close-modal="contact-modal">×</button>
+      </div>
+      <div class="modal-body" id="contact-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：等会儿吃啥小工具 -->
+  <div class="modal-backdrop" id="eat-what-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🍜 等会儿吃啥？</h3>
+        <button class="modal-close" data-close-modal="eat-what-modal">×</button>
+      </div>
+      <div class="modal-body" id="eat-what-body"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：每日英语灵感卡片 -->
+  <div class="modal-backdrop" id="english-card-modal">
+    <div class="modal-box">
+      <div class="modal-head" style="background: var(--pink); color: #fff;">
+        <h3>🗣️ 每日英语灵感卡片</h3>
+        <button class="modal-close" data-close-modal="english-card-modal">×</button>
+      </div>
+      <div class="modal-body" id="english-card-body"></div>
+    </div>
+  </div>
+
+  <script src="./site-data.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,1886 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6f1"><title>Nora 的英语学习工具</title>
+<style>
+:root{--bg:#f7f5f0;--paper:#fffefa;--ink:#292d28;--muted:#85877f;--line:#e9e6de;--green:#315d49;--green2:#e9f0e9;--orange:#d58354;--orange2:#f7e9de;--blue:#507c83;--shadow:0 12px 35px #3033200b;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9cb8a3;outline-offset:2px}.app{max-width:1240px;margin:auto;padding:25px 36px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border-radius:15px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:21px}.brand h1{margin:0;font:700 17px Manrope,sans-serif;letter-spacing:-.35px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.topmeta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}.streak{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px}.streak b{color:#c77b42}.tabs{display:flex;gap:6px;padding:5px;background:#eeece5;border-radius:14px;width:max-content;max-width:100%;overflow:auto;margin-bottom:27px}.tab{border:0;background:transparent;color:#777b72;padding:10px 17px;border-radius:10px;font-weight:600;white-space:nowrap}.tab.active{background:var(--paper);color:var(--green);box-shadow:0 2px 8px #25251b0c}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:19px}.eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange);font-weight:700}.welcome h2{font:700 28px Manrope,'Noto Sans SC',sans-serif;letter-spacing:-.8px;margin:5px 0 4px}.welcome p,.subtle{color:var(--muted);margin:0;font-size:13px}.progress-card{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 15px;min-width:155px}.ring{width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),#ebe8df 0);display:grid;place-items:center;position:relative}.ring:after{content:'';position:absolute;inset:4px;background:var(--paper);border-radius:50%}.ring span{position:relative;z-index:1;font-size:9px;font-weight:700}.progress-card strong{font-size:12px}.progress-card small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.review-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px}.study-card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.study-card{padding:25px 30px;min-height:400px;display:flex;flex-direction:column;position:relative;overflow:hidden;cursor:pointer}.study-card:before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:#f2f3eb;right:-93px;top:-125px}.card-label{display:flex;justify-content:space-between;position:relative;z-index:1;color:var(--muted);font-size:11px}.pill{background:var(--green2);color:var(--green);border-radius:99px;padding:5px 9px;font-size:10px;font-weight:600}.word-face{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;position:relative;z-index:1}.word-face h3{font:700 clamp(38px,5vw,57px) Manrope,sans-serif;letter-spacing:-2px;margin:5px 0 4px}.ipa{font:16px var(--serif);color:var(--muted)}.word-meaning{font-size:22px;font-weight:600;margin:9px 0}.sentence{max-width:620px;font:21px/1.65 var(--serif);margin:14px 0 7px}.translation{color:var(--muted);line-height:1.7}.word-token{border:0;background:transparent;padding:0 1px;color:inherit;border-bottom:1px dotted #a3ab9a}.word-token:hover{color:var(--orange)}.card-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;margin-top:12px}.audio-controls,.actions{display:flex;gap:8px;align-items:center}.icon-btn,.secondary,.primary,.soft{border:1px solid var(--line);background:#fffefa;color:var(--ink);border-radius:10px;padding:9px 12px}.icon-btn{width:38px;height:38px;padding:0;font-size:16px}.secondary{font-weight:600}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:600}.soft{background:var(--green2);border-color:transparent;color:var(--green);font-weight:600}.remember{background:#e7f0e6;color:#315d49;border:1px solid #cfdfce;border-radius:10px;padding:10px 15px;font-weight:700}.speed{border:0;background:#f1efe8;border-radius:99px;padding:8px 11px;color:#5e625a;font-size:11px}.side-stack{display:flex;flex-direction:column;gap:14px}.side-panel{padding:17px}.side-panel h3{font-size:13px;margin:0 0 13px}.daily-item{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #f0eee8;font-size:11px}.daily-item span{color:var(--muted)}.daily-item b{font-weight:600}.empty{padding:40px;text-align:center;color:var(--muted)}.section-title{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:17px}.section-title h2{margin:0;font:700 25px Manrope,'Noto Sans SC',sans-serif}.section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}.panel{padding:20px;margin-bottom:15px}.form-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.field label{display:block;color:#666a61;font-weight:600;font-size:11px;margin:0 0 7px}.field input,.field textarea,.field select,.toolbar select,.toolbar input,.reader-input{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;color:var(--ink)}.field textarea{min-height:64px;resize:vertical}.field-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}.word-list{display:flex;flex-direction:column}.word-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:12px;align-items:center;padding:12px 3px;border-bottom:1px solid #efede7}.word-row:last-child{border:0}.word-row strong{font:600 16px Manrope,sans-serif}.word-row small{color:var(--muted)}.row-meaning{font-size:12px;color:#64675f}.row-actions{display:flex;gap:7px}.colloc-list{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}#wordFace .colloc-list{justify-content:center}.colloc-chip{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px;border:1px solid #eadcf2;border-radius:12px;background:#f7f0fb;color:#6c46a8;padding:5px 10px;font-size:12px;line-height:1.35;text-align:left;transition:background .15s,border-color .15s}.colloc-chip:hover{background:#efe2fa;border-color:#c7a9e6}.colloc-en{font-weight:600;color:#6c46a8}.colloc-zh{color:#8c7b9c;font-size:11px}.colloc-zh::before{content:'· ';opacity:.7}.colloc-front-list{margin:0 0 12px;justify-content:center}.colloc-flip{perspective:600px;border:0;background:transparent;padding:0;cursor:pointer;max-width:100%}.colloc-flip-inner{display:grid;transform-style:preserve-3d;transition:transform .36s cubic-bezier(.22,.9,.32,1)}.colloc-flip.is-flipped .colloc-flip-inner{transform:rotateY(180deg)}.colloc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;border-radius:999px;font-size:12px;line-height:1.35;text-align:center}.colloc-front{background:#f7f0fb;border:1px solid #e5d4f2;color:#6c46a8;font-weight:600}.colloc-flip:hover .colloc-front{background:#efe2fa;border-color:#c7a9e6}.colloc-back{background:#8059c1;border:1px solid #8059c1;color:#fff;font-weight:500;transform:rotateY(180deg)}.pack-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f0e8f5}.pack-card .subtle{margin:4px 0;font-size:11px}.pack-card small{color:#897b93}.pack-card button:disabled{opacity:.65;cursor:default}.tiny{font-size:10px;color:var(--green);background:var(--green2);padding:4px 7px;border-radius:99px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar select,.toolbar input{width:auto;min-width:130px;padding:9px 11px}.quiz-card{max-width:760px;margin:25px auto;padding:35px;text-align:center}.quiz-count{font-size:11px;color:var(--muted)}.quiz-question{font:700 30px Manrope,serif;margin:19px 0 25px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left}.answer:hover{border-color:var(--green);background:#f7faf6}.answer.correct{background:#e8f2e7;border-color:#9cba9b}.answer.wrong{background:#f8e9e5;border-color:#d79f8c}.quiz-feedback{min-height:25px;margin:15px;color:var(--muted)}.article-config{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.article-config label{font-size:11px;font-weight:600;color:#64675f}.article-config select{padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}.article{font:18px/2 var(--serif);color:#373a34}.article mark{background:#f5dfc9;color:#55412d;border-radius:4px;padding:1px 2px;cursor:pointer}.article mark:hover{background:#eac4a1}.story-word-token{border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer}.story-word-token:hover{background:#f1e6fa;text-decoration:underline;text-decoration-color:#8059c1}.reader-word-bar{position:sticky;top:8px;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;margin:8px 0;background:#f5effa;border:1px solid #e6d8f1;border-radius:11px;color:#70548d}.reader-word-bar[hidden],#reviewPronBox[hidden]{display:none}.reader-word-bar strong{margin-right:auto}.reader-word-bar button,.review-pron-actions button{border:1px solid #e6d8f1;background:white;color:#70548d;border-radius:9px;padding:7px 9px;font-size:12px}.review-pron-box{margin:12px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}.review-pron-box .reader-sentence{padding:5px 0}.review-pron-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.article-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.article-head h3{font:600 20px Manrope;margin:0}.lookup{background:#f3f1e9;border-radius:11px;padding:13px 15px;margin-top:16px;display:flex;align-items:center;gap:12px}.lookup strong{font:600 17px Manrope}.lookup small{color:var(--muted)}.lookup p{margin:4px 0 0}.saved-list{display:flex;gap:8px;flex-wrap:wrap}.saved-chip{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;font-size:11px}.reader-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:16px}.reader-input{min-height:175px;line-height:1.8;resize:vertical}.reader-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}.reader-output{padding:22px}.reader-output h3{margin:0 0 7px;font:700 18px Manrope}.reader-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 15px}.reader-sentence{font:18px/1.9 var(--serif);padding:12px 0;border-bottom:1px solid var(--line)}.reader-sentence .stress{font-weight:700}.reader-sentence .note{display:block;color:#bb7249;font:11px/1.7 var(--sans);margin-top:5px}.gloss{color:var(--muted);font-size:12px;margin:6px 0 2px}.legend{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.legend span{background:#fbefe7;color:#a7633e;padding:4px 8px;border-radius:99px;font-size:10px}.sample{color:#555}.sample mark{background:#f7e3d3;color:#8f4e2e}.footer-note{color:var(--muted);font-size:10px;text-align:center;padding:18px}.modal-bg{position:fixed;inset:0;background:#1e292555;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal-bg.open{display:flex}.modal{background:var(--paper);border-radius:18px;padding:24px;max-width:480px;width:100%;box-shadow:0 20px 70px #1114}.modal h3{margin:0 0 15px;font:700 20px Manrope}.modal .field{margin:12px 0}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,18px);background:#293a31;color:white;border-radius:99px;padding:11px 17px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.app{padding:19px 18px 38px}.review-layout{grid-template-columns:1fr}.side-stack{display:grid;grid-template-columns:1fr 1fr}.reader-grid{grid-template-columns:1fr}.progress-card{min-width:130px}.study-card{min-height:350px}}
+@media(max-width:580px){.app{padding:15px 12px 30px}.topbar{margin-bottom:19px}.brandmark{width:36px;height:36px;border-radius:12px}.brand h1{font-size:14px}.topmeta .streak{font-size:10px;padding:7px 9px}.tabs{width:100%;margin-bottom:20px}.tab{padding:9px 12px;font-size:12px}.welcome{align-items:flex-start;gap:8px}.welcome h2{font-size:22px}.welcome p{max-width:235px;font-size:11px}.progress-card{min-width:0;padding:9px}.progress-card small{font-size:9px}.ring{width:31px;height:31px}.study-card{padding:20px 18px;min-height:365px}.sentence{font-size:18px}.side-stack{grid-template-columns:1fr}.word-row{grid-template-columns:1fr auto;gap:5px}.row-meaning{grid-column:1/2;grid-row:2}.row-actions{grid-column:2;grid-row:1/3}.form-grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.quiz-card{padding:24px 16px}.section-title{align-items:flex-start}.section-title h2{font-size:21px}.article{font-size:16px}.card-bottom{align-items:flex-start;gap:10px}.audio-controls{gap:5px}.actions{gap:5px}.icon-btn{width:34px;height:34px}.remember,.secondary{padding:9px 10px;font-size:11px}}
+/* Purple single-column reference match */
+:root{--bg:#faf7ff;--paper:#fff;--ink:#332344;--muted:#887a99;--line:#eee3f4;--green:#8059c1;--green2:#f1e6fa;--orange:#d64d6d;--orange2:#faeaf0;--blue:#8059c1;--shadow:0 8px 24px #6e42960d}
+body{background:var(--bg);color:var(--ink);font-family:Arial,'Noto Sans SC',sans-serif}
+.app{width:min(100% - 24px,450px);max-width:450px;margin:17px auto 0;padding:0 0 30px}
+.topbar{display:block;text-align:center;margin:0 0 18px}.brand{display:block}.brandmark{display:none}.brand h1{font:700 22px Arial,'Noto Sans SC',sans-serif;letter-spacing:.1px;color:#3c2a50;margin:0}.brand small{font-size:14px;color:#8b7b9a;margin-top:5px}.topmeta{display:none}
+.tabs{width:100%;display:flex;gap:2px;justify-content:space-between;margin:0 0 20px;padding:4px;background:#f1e6fa;border-radius:999px;overflow:visible}.tab{flex:1;padding:11px 7px;border-radius:999px;color:#856f9f;font-size:14px;font-weight:600}.tab.active{background:#fff;color:#8059c1;box-shadow:0 2px 10px #6445881c}
+.page.active{animation:appear .16s ease}@keyframes appear{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+.section-title{margin:0 0 13px}.section-title h2{font:700 22px Arial,'Noto Sans SC',sans-serif;color:#7653b2}.section-title p{font-size:12px}.eyebrow{color:#9e79ce;letter-spacing:1.2px}
+.panel,.study-card{border:1px solid #eddef5;border-radius:19px;background:#fff;box-shadow:0 2px 8px #8059c109}.panel{padding:17px;margin-bottom:13px}
+#test .section-title{display:none}#vocab .section-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-banner{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#f2e5fb;color:#815bc1;text-align:center;font-weight:700;font-size:13px;margin:0 0 11px}.review-banner button{border:0;border-radius:99px;background:#8059c1;color:#fff;padding:5px 10px;font-size:11px;font-weight:700}.review-banner button.soft-link{background:#fff;color:#8059c1;border:1px solid #dec9ef}
+.review-progress{margin-bottom:10px}.progressline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#8c7c9a;font-size:12px;margin-bottom:7px}.progressline b{font-weight:600}.track{height:7px;background:#f0e9f6;border-radius:99px;overflow:hidden}.track span{display:block;height:100%;width:0;background:#9b77d0;border-radius:99px;transition:width .25s}
+.review-layout{display:block}.side-stack{display:none}.study-card{min-height:278px;height:auto;min-height:278px;padding:18px 18px 15px;border-radius:25px;box-shadow:0 12px 28px #9a64cd18;cursor:pointer}.study-card:before{display:none}.card-label{display:none}.word-face{justify-content:center}.word-face h3{font:700 39px Arial,sans-serif;letter-spacing:-.7px;color:#8059c1;margin:0 0 7px;line-height:1.2;overflow-wrap:anywhere}.word-face .ipa{font:20px Georgia,serif;color:#75667d}.word-face .pill{display:none}.word-face .subtle{font-size:12px;color:#9a8ba4}.word-meaning{font-size:22px;color:#8059c1;margin:0 0 12px}.sentence{font:18px/1.7 Georgia,serif;margin:5px 0;color:#393145}.translation{font-size:13px;color:#897b93}.card-bottom{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;margin-top:auto}.audio-controls{justify-content:center;gap:10px}.icon-btn{width:44px;height:44px;border:0;border-radius:50%;color:#fff;background:linear-gradient(145deg,#df94d1,#a271d6);box-shadow:0 4px 12px #a879cf3d;font-size:18px}.speed{background:#fff;border:1px solid #eadcf2;color:#8059c1;border-radius:99px;padding:8px 12px;font-weight:600}.actions{justify-content:center}.actions .secondary{border:0;border-radius:99px;background:#f5ecfb;color:#8059c1;padding:7px 15px;font-size:12px}.card-hint{font-size:12px;color:#9689a0;padding:2px 4px}.review-controls{display:flex;justify-content:center;gap:8px;margin:13px 0 10px}.review-controls button{min-width:74px;border:0;border-radius:99px;padding:10px 13px;background:#f1e6fa;color:#8059c1;font-weight:700}.review-controls #nextCard{background:#8059c1;color:#fff}.review-jump-controls{display:flex;gap:10px;margin:0 0 10px}.review-jump-controls button{flex:1;border:1px solid #eddef5;border-radius:999px;padding:9px 10px;background:#fff;color:#8059c1;font-weight:600;font-size:12px}.remember-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.remember-row .srs-btn{border-radius:14px;padding:10px 8px;font-weight:700;font-size:13px}.srs-btn small{font-size:10px;opacity:.82;display:block;margin-top:2px;font-weight:600}.srs-again{background:#fff0f4;color:#c03b60;border:1px solid #f4cdd8}.srs-fuzzy{background:#f5ecfb;color:#7c52bd;border:1px solid #e4d2f4}.srs-good{background:#69b7a0;color:#fff;border:0}.due-badge{font-size:11px;color:#8059c1;background:#f5ecfb;border-radius:99px;padding:3px 8px;font-weight:700;white-space:nowrap}.daily-details{background:white;border:1px solid #eddef5;border-radius:15px;margin-top:12px;padding:12px 15px;color:#8059c1;font-size:12px}.daily-details summary{cursor:pointer;font-weight:700}.daily-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px}.daily-controls select{border:1px solid #eddef5;border-radius:99px;background:#faf7fd;color:#70548d;padding:5px 9px;font-size:11px;font-weight:600}.daily-controls button{border:0;border-radius:99px;background:#f1e6fa;color:#8059c1;padding:6px 10px;font-size:11px;font-weight:700}.daily-controls button.primary-mini{background:#8059c1;color:#fff}.daily-pool-hint{font-size:10px;color:#8d7e9c;line-height:1.5;margin:0 0 6px}.daily-details #dailyList{margin-top:7px}.daily-details .daily-item{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#584965;padding:7px 0}.daily-item-main{min-width:0;overflow-wrap:anywhere}.daily-item-main small{display:block;font-size:10px;color:#897b93;margin-top:2px}.daily-item-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}.daily-item-actions button{border:0;border-radius:99px;background:#f1e6fa;color:#8059c1;padding:4px 8px;font-size:10px;font-weight:700}.daily-item-done{font-size:10px;color:#4a9b82;font-weight:700}.new-day-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;background:#f2e5fb;color:#8059c1;font-size:10px;font-weight:700;vertical-align:middle}.enrich-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;background:#fff4e6;color:#b26b1e;font-size:10px;font-weight:700;vertical-align:middle}.enrich-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:#faf4ff;border:1px solid #e6d6f3;color:#70548d;font-size:12px}.enrich-bar button{border:0;border-radius:99px;background:#8059c1;color:#fff;padding:7px 12px;font-size:11px;font-weight:700}
+.insights-panel{margin-top:12px;color:#70548d;min-width:0;overflow:hidden}.insights-head,.insights-title,.goal-line,.stubborn-head,.stubborn-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.insights-title{font-weight:800;font-size:15px}.streak-badge{white-space:nowrap;border-radius:99px;padding:5px 9px;background:#f5ecfb;color:#8059c1;font-size:11px;font-weight:700}.goal-line{font-size:11px;margin:14px 0 6px}.goal-track{height:7px;border-radius:9px;background:#f0e9f4;overflow:hidden}.goal-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b784df,#79b7a0);transition:width .35s ease}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}.stat-tile{min-width:0;border:1px solid #eee4f4;background:#fcfaff;border-radius:13px;padding:10px 11px}.stat-tile span{display:block;font-size:11px;color:#8b7b9a}.stat-tile b{display:block;font-size:18px;color:#61458a;margin-top:3px;overflow-wrap:anywhere}.stat-tile small{display:block;font-size:10px;color:#8b7b9a;margin-top:2px}.week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0 14px}.week-cell{min-width:0;text-align:center;border-radius:9px;padding:7px 1px;background:#faf8fb;font-size:9px;color:#70548d}.week-cell b{display:block;font-size:11px;margin-top:3px}.week-cell.lvl-1{background:#eee5f7}.week-cell.lvl-2{background:#d9c7ec}.week-cell.lvl-3{background:#b995d8;color:white}.mastery-bar{height:9px;display:flex;overflow:hidden;border-radius:9px;background:#f3eef5}.mastery-bar span:nth-child(1){background:#69b7a0}.mastery-bar span:nth-child(2){background:#af90d0}.mastery-bar span:nth-child(3){background:#e4a0b3}.mastery-bar span:nth-child(4){background:#e8dfef}.mastery-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin:7px 0 14px;font-size:10px}.mastery-legend span{display:flex;align-items:center;gap:5px}.mastery-legend i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}.stubborn-details{border-top:1px solid #eee4f4;padding-top:10px}.stubborn-details summary{cursor:pointer;font-weight:700;font-size:12px}.stubborn-story-btn{width:100%;margin:10px 0;padding:9px 12px;border-radius:99px;font-size:12px}.stubborn-list{display:grid;gap:6px}.stubborn-row{border:1px solid #eee4f4;background:#fcfaff;border-radius:11px;padding:7px;min-width:0}.stubborn-word{min-width:0;overflow-wrap:anywhere}.stubborn-word strong,.stubborn-word small{display:block}.stubborn-word small{font-size:10px;color:#897b93}.stubborn-reason{font-size:9px;color:#8a61b5;white-space:nowrap}.stubborn-actions{display:flex;gap:4px;flex:0 0 auto}.stubborn-actions button{border:0;border-radius:99px;background:#f1e6fa;color:#8059c1;padding:5px 7px;font-size:10px;white-space:nowrap}@media(max-width:390px){.insights-panel{padding:12px}.insights-title{font-size:13px}.stubborn-actions button{padding:5px}.week-strip{gap:3px}}
+.form-grid{grid-template-columns:1fr;gap:9px}.field label{font-size:11px;color:#806d91}.field input,.field textarea,.field select,.toolbar select,.toolbar input{border:1px solid #eddef5;background:#faf7fd;border-radius:12px;padding:12px 14px;color:#443350}.field textarea{min-height:100px}.field-actions{display:block}.field-actions button{width:100%;border:0;border-radius:999px;padding:13px;margin-top:8px;font-weight:700}.field-actions .primary{background:#8059c1;color:white}.field-actions .secondary{background:#f1e6fa;color:#8059c1}.word-row{position:relative;display:grid;grid-template-columns:1fr auto;gap:5px;padding:12px 11px 12px 58px;margin:0 0 8px;border:1px solid #eee2f5;border-radius:15px;background:#fff}.word-row strong{color:#8059c1;font-size:15px}.word-row small{font-size:11px}.row-meaning{grid-column:1/2;color:#897b93;line-height:1.55}.row-actions{grid-column:2;grid-row:1/3;align-items:center}.row-actions .icon-btn{width:37px;height:37px}.row-actions [data-play]{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:39px;height:39px}.row-actions [data-known]{width:29px;height:29px;background:#f1e6fa;color:#8059c1;box-shadow:none}.tiny{background:#f3eafa;color:#8059c1}
+.test-panel strong{font-size:14px;color:#473354}.test-panel p{font-size:12px;color:#8b7b9a;line-height:1.6;margin:8px 0 12px}.test-options{display:flex;flex-direction:column;gap:9px}.test-options>button{width:100%;border:0;border-radius:999px;padding:13px;font-weight:700}.test-options .primary{background:#8059c1;color:white}.test-options .soft{background:#f1e6fa;color:#8059c1}.checkline{display:flex;align-items:center;gap:7px;color:#8b7b9a;font-size:12px;padding:2px 4px}.checkline input{accent-color:#8059c1}.quiz-card{max-width:none;margin:13px auto;padding:20px}.quiz-question{font:700 25px Arial,sans-serif;color:#8059c1}.answer{border:1px solid #eee2f5;border-radius:13px;background:#faf7fd}.answer:hover{border-color:#aa89d4;background:#f6effb}.answer.correct{background:#e7f4ef;border-color:#8cc8b0}.answer.wrong{background:#faeaf0;border-color:#dd9aad}
+.article-config{gap:8px}.article-config label{color:#806d91}.article-config select,.reader-toolbar select{border:1px solid #eddef5;background:#faf7fd;color:#8059c1;border-radius:10px}.article-config .primary,.reader-toolbar .primary{border:0;border-radius:99px;background:#8059c1;color:white;padding:11px 15px}.article{font:17px/2 Georgia,serif;color:#40364b}.article mark{background:#f6dce8;color:#bd4164;border-radius:5px;padding:2px 3px}.lookup{background:#f5ecfb;color:#563f6d}.lookup strong{color:#8059c1}.saved-chip{border:1px solid #eddef5;border-radius:999px;color:#8059c1;background:#faf7fd}
+.reader-grid{grid-template-columns:1fr;gap:12px}.reader-input{min-height:170px;background:#faf7fd;border:1px solid #eddef5;line-height:1.8}.reader-toolbar .secondary{border:0;border-radius:99px;background:#f1e6fa;color:#8059c1}.voice-select{border:1px solid #eddef5;border-radius:10px;background:#faf7fd;color:#8059c1;padding:9px 10px;max-width:190px}.reader-output{padding:16px}.reader-output h3{color:#8059c1}.reader-hint{color:#8b7b9a}.reader-sentence{font:21px/2.1 Arial,sans-serif;color:#43364f;border:1px solid #eddef5;border-radius:17px;background:#fff;padding:14px;margin:12px 0;box-shadow:0 2px 8px #8059c109}.reader-sentence .note{color:#d34c69}.reader-sentence .gloss{color:#8b7b9a}.legend span{background:#faeaf0;color:#d34c69}
+.footer-note{color:#9a8ba4;font-size:10px;padding:16px 0}.modal{border:1px solid #eddef5;box-shadow:0 18px 60px #60447a2a}.modal h3{color:#8059c1}.primary{background:#8059c1;border-color:#8059c1}.soft{background:#f1e6fa;color:#8059c1}.remember{background:#69b7a0;color:white;border:0}.toast{background:#63418c}
+@media(min-width:720px){body:has(#reader.active) .app{width:min(calc(100% - 24px),850px);max-width:850px}body:has(#reader.active) .topbar,body:has(#reader.active) .tabs{width:min(100%,450px);margin-left:auto;margin-right:auto}#reader{width:100%;margin:0;transform:none}}
+@media(max-width:580px){.app{width:calc(100% - 24px);margin:17px auto 0;padding:0 0 24px}.topbar{margin-bottom:16px}.brand h1{font-size:21px}.brand small{font-size:13px}.tabs{margin-bottom:16px}.tab{font-size:13px;padding:10px 5px}.study-card{height:auto;min-height:278px;padding:15px}.word-face h3{font-size:35px}.review-controls button{min-width:0;flex:1;padding:10px 7px}.review-jump-controls button{font-size:11px;padding:9px 6px}.reader-sentence{font-size:19px}.voice-select{max-width:100%}.remember-row button{padding:12px 8px}.form-grid{grid-template-columns:1fr}.word-row{grid-template-columns:1fr auto}.answers{grid-template-columns:1fr}.article{font-size:16px}}
+#vocab .panel:last-child{padding:14px}#vocab .toolbar{display:flex;gap:8px;flex-wrap:wrap}#vocab .toolbar input{flex:1;min-width:170px}#vocab .toolbar select{min-width:130px}#vocab .field label{display:none}#vocab .field input{height:46px}#vocab .field-actions button{margin-top:2px}#vocab .row-meaning{margin-top:3px;color:#887a99}#vocab .row-actions .tiny{white-space:nowrap;font-weight:600}#vocab .row-actions [data-known]{display:none}.reader-sentence mark{background:#faeaf0;color:#d34c69;border-radius:4px;padding:1px 2px}
+.reader-sentence .sentence-line {
+  font: 24px/2.35 "PingFang SC", system-ui, sans-serif;
+  color: #3b2a4d;
+  overflow-wrap: anywhere;
+}
+.reading-group, .pron-unit {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  line-height: 1.3;
+}
+.pron-unit { text-align: center; }
+.pron-face, .pron-under { display: block; }
+.pron-face .reader-token {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+.pron-face .reader-token:hover, .pron-face .reader-token:focus-visible { background: #f1e6fa; }
+.pron-unit.with-rule .pron-face { color: #e11d48; font-weight: 700; }
+.pron-unit.is-stressed .pron-face { font-weight: 800; }
+.pron-under {
+  color: #c51c42;
+  white-space: nowrap;
+  margin-top: 3px;
+  font: 500 12.5px/1.35 "PingFang SC", system-ui, sans-serif;
+}
+.reading-mark {
+  display: inline-block;
+  font-size: 1.05em;
+  line-height: 1.32;
+  font-weight: 800;
+  color: #e11d48;
+  vertical-align: top;
+  margin: 0 2px;
+  transform: translateY(2px);
+}
+.reading-mark.link-mark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.22em;
+  line-height: 1.05;
+  transform: translateY(5px) scaleX(1.18);
+}
+.pron-face .reading-mark.link-mark {
+  font-size: 0.95em;
+  line-height: 1;
+  margin: 0 2px;
+  vertical-align: baseline;
+  transform: translateY(2px) scaleX(1.08);
+}
+.reader-sentence .gloss { margin: 8px 0; font: 15px/1.6 "PingFang SC", system-ui, sans-serif; }
+.reader-sentence .rules-list { display: grid; gap: 8px; margin: 12px 0 5px; }
+.reader-output-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reader-output-head h3{margin:0}
+.reader-output-head .secondary{border:0;border-radius:999px;background:#f1e6fa;color:#8059c1;padding:8px 12px;font-size:12px;font-weight:700}
+#readerResults.rules-collapsed .reader-sentence .rules-list{display:none}
+.reader-sentence .sentence-audio-controls{display:inline-flex;align-items:center;gap:5px;margin-left:10px;vertical-align:middle;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.reader-sentence .sentence-audio-controls .icon-btn{width:32px;height:32px;min-width:32px;padding:0;font-size:14px;line-height:1}
+.reader-sentence .pron-under,.reader-sentence .reading-mark,.reader-sentence .rules-list,.reader-sentence .gloss,.reader-sentence .reader-toolbar{-webkit-user-select:none;user-select:none}.reader-sentence .sentence-line,.reader-sentence .reader-token{-webkit-user-select:text;user-select:text}.reader-token.selected-phrase{background:#e9d5fb!important;color:#5b2d91!important;border-radius:4px}
+.rule-box { background: #f1e6fa; border-radius: 12px; padding: 11px 13px; font: 14px/1.65 Arial, 'Noto Sans SC',sans-serif; color: #4c4059; }
+.rule-tag { color: #d34c69; font-weight: 800; margin-right: 6px; }
+.rule-box strong { font-weight: 700; }
+.replay-btn:disabled { opacity: .38; cursor: not-allowed; }
+.recording-now { background: #d34c69 !important; color: #fff !important; animation: recordingPulse 1s ease-in-out infinite; }
+@keyframes recordingPulse { 50% { transform: scale(.92); opacity: .78; } }
+.article-head { align-items: flex-start; gap: 10px; }
+.article-head .audio-controls { justify-content: flex-end; flex-wrap: wrap; }
+.story-known-only { display: flex; align-items: center; gap: 7px; width: 100%; font-size: 12px; color: #806d91; cursor: pointer; }
+.story-known-only input { width: 16px; height: 16px; margin: 0; accent-color: #8059c1; }
+.story-translation { margin: 16px 0 4px; padding: 14px 16px; background: #f1e6fa; border-radius: 14px; color: #51425e; font: 15px/1.9 "PingFang SC", system-ui, sans-serif; }
+.story-translation p { margin: 0 0 12px; }
+.story-translation p:last-child { margin-bottom: 0; }
+.lookup .audio-controls { flex: 0 0 auto; }
+.record-mini { width: 34px; height: 34px; font-size: 14px; }
+.delete-word { width: 34px; height: 34px; border: 1px solid #f2cfda; border-radius: 50%; background: #fff2f5; color: #c62955; font-weight: 700; }
+.delete-word:hover { background: #fbe1e9; }
+.saved-readings-panel h3 { margin: 0 0 12px; color: #8059c1; font-size: 14px; }
+.saved-reading-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.saved-reading-row .saved-chip { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; padding: 10px 12px; }
+.saved-reading-row .delete-word { flex: 0 0 34px; }
+@media(max-width:580px){.article-head{display:block}.article-head .audio-controls{justify-content:flex-start;margin-top:12px}.reader-toolbar .secondary{padding:9px 11px}.reader-toolbar .voice-select{flex:1 1 170px;min-width:0}}
+
+.vocab-heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.word-list-count{margin:0 0 8px;color:var(--muted);font-size:12px}.word-row{grid-template-columns:minmax(0,1fr) auto}.review-word-button{white-space:nowrap;font-size:12px;padding:8px 10px}@media(max-width:650px){.word-row{grid-template-columns:minmax(0,1fr);gap:8px}.row-actions{flex-wrap:wrap}}
+.app{padding-bottom:calc(105px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;z-index:100;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),450px);margin:0;padding:5px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border:1px solid #e9d9f3;border-radius:20px;background:#f3e8faed;box-shadow:0 10px 30px #50326c25;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tab{min-width:0;min-height:55px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:15px;font-size:11px;line-height:1.15;white-space:nowrap}
+.tab-icon svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:390px){.tab{font-size:10px}.tab-icon svg{width:17px;height:17px}}
+.story-mode-tabs,.practice-head,.voice-prompt-controls,.rewrite-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.story-mode-tabs{margin-bottom:13px}.story-mode-btn{border:1px solid #eddef5;background:#faf7fd;color:#8059c1;border-radius:99px;padding:8px 11px;font-size:12px}.story-mode-btn.active{background:#8059c1;color:#fff}.article-config>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}#rewriteWrap{display:block}#rewriteWrap[hidden],#dialogueSceneWrap[hidden],#storyStdControls[hidden]{display:none}.speaker-tag{font:700 13px Arial,sans-serif;color:#8059c1;background:#f1e6fa;border-radius:99px;padding:4px 8px}.practice-head{justify-content:space-between;margin-bottom:12px}.practice-words{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 13px}.practice-word{border:1px solid #e8d9f2;background:#faf7fd;color:#64458b;border-radius:14px;padding:8px 11px;text-align:left}.practice-word small{display:block;color:#8b7b9a;font-size:10px}.practice-submit{width:100%;margin-top:10px}.practice-result{margin-top:14px;padding:14px;border-radius:14px;background:#faf7fd;color:#51415f;line-height:1.7}.practice-result[hidden]{display:none}.practice-result p{margin:6px 0}.practice-result ul{margin:6px 0 10px 18px;padding:0}.practice-result .audio-controls{justify-content:flex-start;margin:8px 0 12px;flex-wrap:wrap}.practice-result .secondary{border:1px solid #e6d8f1;border-radius:99px;background:#fff;color:#70548d;padding:6px 11px;font-size:12px}.voice-prompt-controls{margin:12px 0}.voice-prompt-controls select{border:1px solid #eddef5;border-radius:10px;padding:10px;background:#faf7fd;color:#8059c1}.voice-prompt-details{margin-top:12px;color:#8059c1}.voice-prompt-details summary{cursor:pointer;font-weight:600}.voice-prompt-details textarea{margin-top:10px;width:100%}.speaker-tag{white-space:nowrap}@media(max-width:450px){.story-mode-btn{padding:7px 9px;font-size:11px}.voice-prompt-controls>*{width:100%}.rewrite-controls>*{max-width:100%}}
+
+.reading-lib-panel,.resource-panel{color:#70548d;border-color:#eadcf2;background:#fff}.reading-lib-panel>summary,.resource-panel>summary{cursor:pointer;font-weight:700;line-height:1.6}.reading-lib-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.reading-lib-tabs button{border:1px solid #eadcf2;background:#f7f0fb;color:#70548d;border-radius:99px;padding:7px 11px}.reading-lib-tabs button.active{background:#8059c1;color:#fff;border-color:#8059c1}.reading-lib-list,.resource-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.reading-lib-card,.resource-group{min-width:0;border:1px solid #eee4f4;border-radius:12px;padding:11px;background:#fcfaff}.reading-lib-card h4{font-size:12px;margin:0 0 6px;line-height:1.5}.reading-lib-card p,.resource-panel>p{font-size:11px;line-height:1.6;color:#897b93;margin:4px 0 9px}.reading-lib-card button{border:0;border-radius:99px;background:#8059c1;color:white;padding:7px 11px}.resource-group h4{font-size:12px;margin:0 0 8px}.resource-group a{display:block;overflow-wrap:anywhere;color:#8059c1;font-size:11px;margin:7px 0}.resource-group a small{display:block;color:#897b93;line-height:1.45;margin-top:2px}@media(max-width:850px){.reading-lib-list,.resource-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.reading-lib-list,.resource-groups{grid-template-columns:1fr}.reading-lib-panel,.resource-panel{padding:14px}.reading-lib-tabs{gap:5px}.reading-lib-tabs button{font-size:11px;padding:7px 9px}}
+.word-tip-popover{position:fixed;z-index:1200;width:min(300px,calc(100vw - 24px));padding:12px 14px;border:1px solid #e3d0f2;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(80,50,108,.18);color:#3b2d4a;font:13px/1.55 "PingFang SC",system-ui,sans-serif;pointer-events:auto}.word-tip-popover[hidden]{display:none}.word-tip-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.word-tip-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;min-width:0}.word-tip-title strong{font:700 16px/1.25 Manrope,system-ui,sans-serif;color:#5a3793;word-break:break-word}.word-tip-ipa{font:13px/1.25 Georgia,serif;color:#85709b}.word-tip-head-btns{display:flex;gap:4px;flex:0 0 auto}.word-tip-head-btns button{width:28px;height:28px;border:1px solid #eadcf4;border-radius:50%;background:#faf6fe;color:#70548d;padding:0;font-size:13px;display:grid;place-items:center}.word-tip-head-btns button:hover{background:#f1e6fa}.word-tip-meaning{margin:6px 0 0;color:#4a3c59;font-size:13.5px;line-height:1.55}.word-tip-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #f3eaf8}.word-tip-actions button{border:0;border-radius:99px;background:#f1e6fa;color:#7046b0;padding:5px 11px;font-size:12px;font-weight:600}.word-tip-actions button:hover{background:#e7d5f7}.word-tip-actions small{color:#9482a6;font-size:11px}.word-tip-active{background:#efe2fb!important;color:#5a2d91!important;border-radius:5px}.reader-word-bar .reader-bar-gloss{color:#6f5b84;font-size:12px;margin-left:2px}
+</style></head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><div><h1>Nora的英语学习工具</h1><small>点卡片翻面，点喇叭听发音。</small></div></div><div class="topmeta"><span id="todayLabel"></span><span class="streak">✦ 连续学习 <b id="streak">1</b> 天</span></div></header>
+<nav class="tabs" aria-label="学习板块"><button class="tab active" data-page="review"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.5-5.8"/><path d="M20 4v6h-6"/></svg></span><span>复习</span></button><button class="tab" data-page="vocab"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Z"/><path d="M12 6v14"/></svg></span><span>单词本</span></button><button class="tab" data-page="test"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span>测试</span></button><button class="tab" data-page="stories"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></span><span>词汇漫读</span></button><button class="tab" data-page="reader"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2ZM20 13h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></svg></span><span>地道读法</span></button></nav>
+<main>
+<section class="page active" id="review"><div class="review-banner" id="reviewBanner">今日新增 10 个单词，加油！</div><div class="review-progress"><div class="progressline"><span id="cardIndex">第 1 / 25 个</span><span>已记住 <b id="reviewRemembered">0</b> / <span id="reviewTotal">25</span></span><span id="reviewDueBadge" class="due-badge"></span></div><div class="track"><span id="reviewProgressBar"></span></div></div><div class="review-layout"><div class="study-card" id="studyCard" title="点击卡片翻面" tabindex="-1"><div class="card-label"><span></span><span class="pill" id="cardState">待复习</span></div><div class="word-face" id="wordFace"></div><div class="card-bottom"><div class="audio-controls"><button class="icon-btn" id="speakWord" title="播放发音">🔊</button><button class="icon-btn" id="recordBtn" title="开始录音">🎙</button><button class="icon-btn replay-btn" id="reviewReplay" title="反复回放录音" disabled>↻</button><select class="speed" id="reviewSpeed" title="调节语速"><option value="0.75">0.75×</option><option value="0.9" selected>0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div><div class="actions"><span id="flipBtn" class="card-hint">点击翻面看中文</span><button type="button" class="secondary" id="reviewPronBtn" hidden>🔗 例句连读</button></div></div></div><div id="reviewPronBox" class="panel review-pron-box" hidden></div><div class="review-controls"><button class="soft" id="prevCard">上一个</button><button class="soft" id="shuffleCard">打乱顺序</button><button class="primary" id="nextCard">下一个</button></div><div class="review-jump-controls"><button class="soft" id="firstCard">回到第一个单词</button><button class="soft" id="resumeCard">继续上次复习</button></div><div class="remember-row"><button class="srs-btn srs-again" id="againBtn" type="button"><span>忘了</span><small id="againHint">今天重来</small></button><button class="srs-btn srs-fuzzy" id="fuzzyBtn" type="button"><span>模糊</span><small id="fuzzyHint">1 天后</small></button><button class="srs-btn srs-good" id="rememberBtn" type="button"><span>熟悉</span><small id="rememberHint">3 天后</small></button></div><details class="daily-details" id="dailyDetails"><summary id="dailySummary">查看今天新增的单词（已自动加入单词本）</summary><div class="daily-controls"><select id="dailyNewTarget" aria-label="每日自动新增词数"><option value="10">每日 10 词</option><option value="8">每日 8 词</option><option value="5">每日 5 词（推荐）</option><option value="3">每日 3 词</option><option value="0">暂停自动新增</option></select><select id="dailyNewTopic" aria-label="新词主题偏好"><option value="mixed">日常 + AI 混搭</option><option value="daily">偏日常口语</option><option value="ai">偏 AI 效率</option></select><button type="button" class="primary-mini" id="addDailyNowBtn">＋ 立即新增到单词本</button></div><p class="daily-pool-hint" id="dailyPoolHint"></p><div id="dailyList"></div></details><section class="panel insights-panel" id="studyInsightsPanel"></section><aside class="side-stack" aria-hidden="true"><div id="totalCount"></div><div id="rememberedCount"></div><div id="todoCount"></div><div id="learnedToday"></div><div id="progressText"></div><div id="progressRing"></div></aside></div></section>
+<section class="page" id="vocab"><div class="section-title"><div><div class="eyebrow">My vocabulary</div><h2>单词本</h2><p>添加单词，留空的内容会自动补全。</p></div><div class="vocab-heading-actions"><button class="soft" id="showKnownWords" type="button">已记住 0 个 · 查看</button><span class="pill" id="vocabCount">0 个词</span></div></div><div class="panel" id="vocabPacksPanel"></div><div class="panel"><div class="form-grid"><div class="field"><label>英文单词</label><input id="newWord" placeholder="英文单词，例如 agent" autocomplete="off"></div><div class="field"><label>音标</label><input id="newIpa" placeholder="音标（留空则自动生成）"></div><div class="field"><label>中文意思</label><input id="newMeaning" placeholder="中文意思（留空则自动生成）"></div><div class="field"><label>例句</label><input id="newExample" placeholder="例句（留空则自动生成）"></div><div class="field"><label>常用搭配</label><input id="newCollocations" placeholder="常用搭配（可写 英文:中文，用 / 分隔，留空自动生成）"></div><div class="field"><label>例句翻译</label><input id="newTranslation" placeholder="例句翻译（留空则自动生成）"></div></div><div class="field-actions"><button class="primary" id="addWordBtn">添加到单词本</button></div></div><div class="panel"><div class="toolbar"><input id="searchWord" placeholder="搜索单词或释义…"><select id="filterWords"><option value="all">全部词汇</option><option value="today">✨ 今日新增</option><option value="known">已经记住</option><option value="new">还在学习</option><option value="due">⏰ 今日待复习</option><option value="pack:daily-phrases">💬 日常高频短语包</option><option value="pack:ai-workflow">🤖 AI 实用工作流词包</option><option value="pack:ai-core">✦ 基础 AI 词库</option><option value="pack:custom">⭐ 手动/划词添加</option></select></div><p class="word-list-count" id="wordListCount" aria-live="polite"></p><div class="word-list" id="wordList"></div></div></section>
+<section class="page" id="test"><div class="section-title"><div><div class="eyebrow">Quick check</div><h2>测试</h2></div></div><div class="panel test-panel"><strong>选择测试内容</strong><p id="quizStatus">词库共 25 个词，其中已记住的 0 个。每次最多 10 题。</p><div class="test-options"><button class="primary" data-quiz="mixed">混合测试（单词 + 例句）</button><button class="soft" data-quiz="word">单词测试：看词选意思、看意思选词</button><button class="soft" data-quiz="sentence">例句测试：句子填空、句子翻译</button><label class="checkline"><input type="checkbox" id="knownOnly"> 只测已经记住的词</label></div><select id="testType" hidden><option value="mixed">mixed</option><option value="word">word</option><option value="sentence">sentence</option></select></div><div class="panel quiz-card" id="quizCard" style="display:none"><div class="quiz-count" id="quizCount"></div><div class="quiz-question" id="quizQuestion"></div><div class="answers" id="answers"></div><div class="quiz-feedback" id="quizFeedback"></div><button class="soft" id="nextQuestion" style="display:none">下一题 →</button></div></section>
+<section class="page" id="stories"><div class="section-title"><div><div class="eyebrow">Read & remember</div><h2>词汇漫读</h2><p>让熟词在故事里自然重逢；点击高亮词可以查看释义。</p></div></div><div class="panel"><div class="story-mode-tabs"><button type="button" class="story-mode-btn active" data-story-mode="story">📖 故事漫读</button><button type="button" class="story-mode-btn" data-story-mode="dialogue">💬 日常对话</button></div><div class="article-config"><div id="storyStdControls"><label>每篇抽取词数</label><select id="storyCount"><option>8</option><option>12</option><option>16</option><option>25</option></select><label class="story-known-only"><input type="checkbox" id="storyKnownOnly"> 只用已经记住的单词</label></div><div id="dialogueSceneWrap" hidden><label for="dialogueScene">对话场景</label><select id="dialogueScene"><option value="daily">☕ 日常闲聊</option><option value="ai">🤖 AI 与效率</option><option value="work">🧭 学习与工作</option></select></div><button class="primary" id="generateStory">✦ 生成一篇故事</button><span class="subtle" id="storyHint">优先复现你标记为待巩固的词</span></div></div><div class="panel" id="storyPanel"><div class="empty">点击“生成一篇文章”，用词汇开启一段新的阅读。</div></div><div class="panel"><h3 style="margin:0 0 12px;font-size:13px">已保存的文章</h3><div class="saved-list" id="savedStories"><span class="subtle">读完并保存的文章会出现在这里。</span></div></div></section>
+<section class="page" id="reader"><div class="section-title"><div><div class="eyebrow">Sound more natural</div><h2>地道读法</h2><p>贴一段英文，观察连读、缩读、弱读和语调，让朗读更自然。</p></div></div><details class="panel reading-lib-panel" id="readingLibraryPanel"><summary>📚 精选「日常交流 + AI」范文库（12 段 · 一键载入练连读）</summary><div class="reading-lib-tabs"><button type="button" data-reading-filter="all">全部 (12)</button><button type="button" data-reading-filter="daily">☕ 日常交流 (6)</button><button type="button" data-reading-filter="ai">🤖 AI 与效率 (6)</button></div><div id="readingLibraryList"></div></details><div class="reader-grid"><div class="panel"><div class="field"><label>英文原文</label><textarea class="reader-input" id="readerText" placeholder="粘贴或输入一段英文……"></textarea></div><div class="reader-toolbar"><button class="primary" id="analyzeReader">分析发音</button><button class="secondary" id="saveReading">💾 保存本次解读</button><button class="secondary" id="playAllReader">▶ 整段朗读</button><button class="secondary" id="pauseAllReader" title="暂停或继续整段朗读" disabled>⏸ 暂停</button><button class="secondary" id="recordReaderAll" title="录制整段跟读">🎙 录音</button><button class="secondary replay-btn" id="replayReaderAll" title="反复回放整段录音" disabled>↻ 回放</button><select class="voice-select" id="voiceSelect" aria-label="选择发音人"><option value="kokoro:af_heart">Kokoro Heart · 参考项目同款（默认）</option></select><button class="secondary" id="previewVoice">🔊 试听</button><button class="secondary" id="tryGoogleVoice">🔊 试听 Google US English</button><select class="speed" id="readerSpeed"><option value="0.75">0.75×</option><option value="0.9" selected>0.9×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></div><p class="subtle" id="voiceStatus" style="font-size:10px;line-height:1.6;margin-top:12px">默认使用参考项目同款 Kokoro Heart：原版非量化模型、0.9× 语速。首次初始化会读取约 326 MB 本地模型。</p></div><div class="panel reader-output" id="readerOutput"><div class="reader-output-head"><h3>地道读法参考</h3><button type="button" class="secondary" id="toggleReaderRules" aria-controls="readerResults" aria-expanded="true">收起全部讲解</button></div><p class="reader-hint">红字标出读法，词下是跟读提示。‿ 表示连着读，↘ 和 ↗ 提示句尾语调。点任意单词可看音标、中文翻译并听音加词；点「＋ 拼后词」、按住 Shift 点尾词或鼠标拖选可组 1–5 词短语。</p><div id="readerWordBar" class="reader-word-bar" hidden></div><div id="readerResults"></div></div></div><div class="panel saved-readings-panel"><h3>已保存的地道读法</h3><div id="savedReadings"><span class="subtle">保存后的发音标注、翻译和讲解会出现在这里。</span></div></div><details class="panel resource-panel" id="freeResourcesPanel"><summary>🌐 免费英语 &amp; AI 学习资源导航（日常听力 · AI 简报 · 查词）</summary><p>遇到喜欢的英文段落，复制回来贴进「地道读法」练连读。</p><div id="freeResourcesList"></div></details></section>
+</main><div class="footer-note">Nora 的英语学习工具 · 学习进度保存在此设备的浏览器中</div></div>
+<div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle">文章已读完</h3><p class="subtle" id="modalText">保存到你的阅读记录，之后还可以重读。</p><div class="modal-foot"><button class="secondary" id="modalCancel">稍后</button><button class="primary" id="modalSave">保存文章</button></div></div></div><div class="toast" id="toast"></div>
+<script src="vocab_packs.js"></script><script src="offline_dict.js"></script><script src="reading_library.js"></script>
+<script>
+let activeStoryMode = 'story';
+window.noraStoryMode = () => activeStoryMode;
+const initialWords=[
+{word:'artificial intelligence',ipa:'/ˌɑːrtɪˈfɪʃəl ɪnˈtelɪdʒəns/',meaning:'人工智能',example:'Artificial intelligence is changing the way we learn.',translation:'人工智能正在改变我们的学习方式。'},
+{word:'prompt',ipa:'/prɑːmpt/',meaning:'提示词；提示',example:'A clear prompt helps the model give a better answer.',translation:'清晰的提示词能帮助模型给出更好的回答。'},
+{word:'algorithm',ipa:'/ˈælɡəˌrɪðəm/',meaning:'算法',example:'The algorithm learns from examples in the data.',translation:'这个算法从数据中的示例里学习。'},
+{word:'data set',ipa:'/ˈdeɪtə set/',meaning:'数据集',example:'The team used a small data set to train the model.',translation:'团队用一个小型数据集训练模型。'},
+{word:'machine learning',ipa:'/məˈʃiːn ˈlɜːrnɪŋ/',meaning:'机器学习',example:'Machine learning helps computers find patterns.',translation:'机器学习帮助计算机发现规律。'},
+{word:'neural network',ipa:'/ˈnʊrəl ˈnetwɜːrk/',meaning:'神经网络',example:'A neural network can recognize objects in a picture.',translation:'神经网络可以识别图片中的物体。'},
+{word:'generate',ipa:'/ˈdʒenəreɪt/',meaning:'生成；产生',example:'The tool can generate a short story from a few ideas.',translation:'这个工具可以根据几个想法生成一个短故事。'},
+{word:'accurate',ipa:'/ˈækjərət/',meaning:'准确的',example:'Always check whether an AI answer is accurate.',translation:'要始终核实 AI 的回答是否准确。'},
+{word:'creative',ipa:'/kriˈeɪtɪv/',meaning:'有创造力的',example:'AI can be a creative partner when you feel stuck.',translation:'当你没有灵感时，AI 可以成为有创意的伙伴。'},
+{word:'reliable',ipa:'/rɪˈlaɪəbəl/',meaning:'可靠的',example:'A reliable system explains where its information comes from.',translation:'可靠的系统会说明信息的来源。'},
+{word:'model',ipa:'/ˈmɑːdəl/',meaning:'模型',example:'The model gets better when it learns from useful examples.',translation:'模型从有用的示例中学习后会变得更好。'},
+{word:'language model',ipa:'/ˈlæŋɡwɪdʒ ˈmɑːdəl/',meaning:'语言模型',example:'A language model predicts what words may come next.',translation:'语言模型会预测接下来可能出现哪些词。'},
+{word:'voice assistant',ipa:'/vɔɪs əˈsɪstənt/',meaning:'语音助手',example:'I asked my voice assistant to set a reminder.',translation:'我让语音助手帮我设了一个提醒。'},
+{word:'recognize',ipa:'/ˈrekəɡnaɪz/',meaning:'识别；认出',example:'The app can recognize speech in several languages.',translation:'这个应用可以识别多种语言的语音。'},
+{word:'privacy',ipa:'/ˈpraɪvəsi/',meaning:'隐私',example:'Privacy matters when we share personal information online.',translation:'在网上分享个人信息时，隐私很重要。'},
+{word:'bias',ipa:'/ˈbaɪəs/',meaning:'偏见；偏差',example:'A biased data set can lead to unfair results.',translation:'有偏差的数据集可能导致不公平的结果。'},
+{word:'conversation',ipa:'/ˌkɑːnvərˈseɪʃən/',meaning:'对话',example:'We had a useful conversation about responsible AI.',translation:'我们就负责任地使用 AI 进行了一次有益的对话。'},
+{word:'efficient',ipa:'/ɪˈfɪʃənt/',meaning:'高效的',example:'The new feature makes the whole process more efficient.',translation:'这个新功能让整个流程更加高效。'},
+{word:'human',ipa:'/ˈhjuːmən/',meaning:'人类；人的',example:'Human judgment is still important when making decisions.',translation:'做决定时，人类的判断仍然很重要。'},
+{word:'technology',ipa:'/tekˈnɑːlədʒi/',meaning:'技术',example:'Technology works best when it helps people do more.',translation:'当技术帮助人们做得更多时，它的效果最好。'},
+{word:'feedback',ipa:'/ˈfiːdbæk/',meaning:'反馈',example:'Your feedback helps improve the learning experience.',translation:'你的反馈有助于改善学习体验。'},
+{word:'improve',ipa:'/ɪmˈpruːv/',meaning:'改善；提高',example:'Reading a little each day can improve your confidence.',translation:'每天读一点可以增强你的信心。'},
+{word:'context',ipa:'/ˈkɑːntekst/',meaning:'语境；上下文',example:'The meaning of a word can change with the context.',translation:'一个词的意思会随着语境而变化。'},
+{word:'predict',ipa:'/prɪˈdɪkt/',meaning:'预测',example:'The system uses patterns to predict likely outcomes.',translation:'系统利用规律来预测可能的结果。'},
+{word:'solve a problem',ipa:'/sɑːlv ə ˈprɑːbləm/',meaning:'解决问题',example:'We can use simple tools to solve a problem step by step.',translation:'我们可以用简单的工具一步步解决问题。'}];
+function normalizeCollocations(value){
+ const splitString=s=>{const text=String(s||'').trim();if(!text)return [];if(/[\/|;；\n]/.test(text))return text.split(/[\/|;；\n]+/);if(!/[:：=—]/.test(text)&&text.includes(','))return text.split(',');return [text]};
+ const raw=Array.isArray(value)?value:splitString(value),out=[],byEn=new Map();
+ for(const entry of raw){let en='',zh='';if(entry&&typeof entry==='object'&&!Array.isArray(entry)){en=String(entry.en||'').trim();zh=String(entry.zh||'').trim()}else{const text=String(entry||'').trim(),m=text.match(/^(.+?)\s*[:：=—]\s*(.+)$/);if(m){en=m[1].trim();zh=m[2].trim()}else en=text}if(!en)continue;const key=en.toLowerCase();if(byEn.has(key)){const prior=out[byEn.get(key)];if(!prior.zh&&zh)prior.zh=zh;continue}byEn.set(key,out.length);out.push({en,zh})}return out.slice(0,4)
+}
+function formatCollocationsInput(list){return normalizeCollocations(list).map(item=>item.zh?item.en+': '+item.zh:item.en).join(' / ')}
+function renderReviewCollocChips(collocations){const list=normalizeCollocations(collocations);if(!list.length)return '';return `<div class="colloc-list colloc-front-list">${list.map(c=>`<button type="button" class="colloc-flip" data-colloc-en="${escapeHtml(c.en)}" title="点击翻转看中文并听发音" aria-pressed="false"><span class="colloc-flip-inner"><span class="colloc-face colloc-front">${escapeHtml(c.en)}</span><span class="colloc-face colloc-back">${escapeHtml(c.zh||'暂无中文翻译')}</span></span></button>`).join('')}</div>`}
+function collocationCatalog(){const all=[...Object.values(window.NORA_INITIAL_COLLOCATIONS||{}).flat(),...(window.NORA_VOCAB_PACKS||[]).flatMap(p=>p.words.flatMap(w=>w.collocations||[]))];return all.map(c=>normalizeCollocations([c])[0]).filter(Boolean)}
+const DAY_MS=24*60*60*1000;const SRS_INTERVALS=[0,1,3,7,15,30];function startOfLocalDay(ts=Date.now()){const d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}function hydrateSrsMeta(words){for(const w of words||[]){w.lapses=Math.max(0,Math.floor(Number(w.lapses)||0));if(w.srsLevel==null||Number.isNaN(Number(w.srsLevel))){if(w.known){w.srsLevel=2;if(!w.nextReviewAt)w.nextReviewAt=startOfLocalDay()+3*DAY_MS}else{w.srsLevel=0;if(!w.nextReviewAt)w.nextReviewAt=startOfLocalDay()}}else w.srsLevel=Math.max(0,Math.min(SRS_INTERVALS.length-1,Math.floor(Number(w.srsLevel))));if(!Number.isFinite(Number(w.nextReviewAt)))w.nextReviewAt=startOfLocalDay()+SRS_INTERVALS[w.srsLevel]*DAY_MS;else w.nextReviewAt=Number(w.nextReviewAt)}}function isWordDue(w,now=Date.now()){return !w.nextReviewAt||Number(w.nextReviewAt)<=now}function daysUntilReview(w,now=Date.now()){return Math.max(0,Math.round((startOfLocalDay(w.nextReviewAt||now)-startOfLocalDay(now))/DAY_MS))}function nextGoodLevel(w){if((Number(w.srsLevel)||0)===0)return (Number(w.lapses)||0)>0||w.lastRating==='again'?1:2;return Math.min(SRS_INTERVALS.length-1,Number(w.srsLevel)+1)}function previewGoodDays(w){return SRS_INTERVALS[nextGoodLevel(w)]}function wordSrsPriority(w,now=Date.now()){if(isWordDue(w,now)&&(w.lastRating==='again'||w.lastRating==='fuzzy'||(w.lapses||0)>0))return 0;if(isWordDue(w,now)&&w.today)return 1;if(isWordDue(w,now))return 2;return 3}function buildReviewQueue(words,daily=dailyWords){const order=new Map(words.map((w,i)=>[w,i])),dailySet=new Set(daily);return [...words].sort((a,b)=>{const pa=wordSrsPriority(a),pb=wordSrsPriority(b);if(pa!==pb)return pa-pb;if(pa===3)return Number(a.nextReviewAt||0)-Number(b.nextReviewAt||0);if(dailySet.has(a)!==dailySet.has(b))return dailySet.has(a)?-1:1;return order.get(a)-order.get(b)})}function defaultStoryHint(){return $('storyKnownOnly').checked?'仅从已记住单词中抽取，优先安排到期或曾遗忘的词':'自动优先安排“忘了/模糊”、今日到期和漫读待巩固的词'}function countStoryPriorityWords(words){return words.filter(item=>item.storyRetry||item.lastRating==='again'||item.lastRating==='fuzzy'||(Number(item.lapses)||0)>0||isWordDue(item)).length}
+function hydrateBuiltInMeta(words){hydrateSrsMeta(words);const catalog=new Map(collocationCatalog().map(c=>[c.en.toLowerCase(),c.zh]));for(const w of words||[]){const key=String(w.word||'').toLowerCase(),pack=(window.NORA_VOCAB_PACKS||[]).flatMap(p=>p.words.map(item=>({...item,pack:p.id}))).find(x=>x.word.toLowerCase()===key),initial=initialWords.find(x=>x.word.toLowerCase()===key);w.collocations=normalizeCollocations(w.collocations?.length?w.collocations:(window.NORA_INITIAL_COLLOCATIONS?.[key]||pack?.collocations));w.collocations.forEach(c=>{if(!c.zh&&catalog.has(c.en.toLowerCase()))c.zh=catalog.get(c.en.toLowerCase())});if(!w.pack)w.pack=initial?'ai-core':pack?.pack||'custom'}}
+const dayKey=new Date().toLocaleDateString('en-CA');
+let data;try{data=JSON.parse(localStorage.getItem('noraStudyV1'))||{words:initialWords.map((w,i)=>({...w,known:false,today:i<10,addedDay:i<10?dayKey:null,dailySeen:i<10,added:Date.now()+i})),saved:[],seen:0,dayKey,dailyAddedDay:dayKey,dailyNewTarget:10,dailyNewTopic:'mixed',dismissedWords:[]}}catch{data={words:initialWords.map((w,i)=>({...w,known:false,today:i<10,addedDay:i<10?dayKey:null,dailySeen:i<10,added:Date.now()+i})),saved:[],seen:0,dayKey,dailyAddedDay:dayKey,dailyNewTarget:10,dailyNewTopic:'mixed',dismissedWords:[]}}
+hydrateBuiltInMeta(data.words);if(data.kokoroQualityVersion!==2){data.voiceURI='kokoro:af_heart';data.kokoroDefaultSet=true;data.kokoroQualityVersion=2}
+function getDailyTarget(state=data){const n=Number(state?.dailyNewTarget);return Number.isFinite(n)?Math.max(0,Math.min(10,Math.floor(n))):10}
+function getDailyTopic(state=data){return ['mixed','daily','ai'].includes(state?.dailyNewTopic)?state.dailyNewTopic:'mixed'}
+function getDailyCandidates(state=data,topic=getDailyTopic(state)){
+  const have=new Set((state?.words||[]).map(w=>String(w.word||'').toLowerCase()));
+  const dismissed=new Set((state?.dismissedWords||[]).map(w=>String(w||'').toLowerCase()));
+  const packs=Array.isArray(window.NORA_VOCAB_PACKS)?window.NORA_VOCAB_PACKS:[];
+  const pickPack=id=>(packs.find(p=>p.id===id)?.words||[]).filter(w=>{const k=String(w.word||'').toLowerCase();return k&&!have.has(k)&&!dismissed.has(k)}).map(w=>({...w,pack:id}));
+  const daily=pickPack('daily-phrases'),ai=pickPack('ai-workflow');
+  const other=packs.filter(p=>p.id!=='daily-phrases'&&p.id!=='ai-workflow').flatMap(p=>p.words.filter(w=>{const k=String(w.word||'').toLowerCase();return k&&!have.has(k)&&!dismissed.has(k)}).map(w=>({...w,pack:p.id})));
+  if(topic==='daily')return [...daily,...ai,...other];
+  if(topic==='ai')return [...ai,...daily,...other];
+  const mixed=[];let i=0,j=0;
+  while(i<daily.length||j<ai.length){if(i<daily.length)mixed.push(daily[i++]);if(i<daily.length)mixed.push(daily[i++]);if(j<ai.length)mixed.push(ai[j++])}
+  return [...mixed,...other];
+}
+function insertDailyWordsIntoVocab(state,rawItems,day=new Date().toLocaleDateString('en-CA'),fallbackPack='daily-ai'){
+  if(!Array.isArray(state.words))state.words=[];
+  const have=new Set(state.words.map(w=>String(w.word||'').toLowerCase()));
+  const created=[];
+  const now=Date.now();
+  for(const raw of rawItems||[]){
+    const word=String(raw?.word||'').trim().replace(/\s+/g,' ');
+    const key=word.toLowerCase();
+    if(!word||have.has(key))continue;
+    have.add(key);
+    created.push({
+      word,
+      ipa:String(raw.ipa||'/ pronunciation /').trim(),
+      meaning:String(raw.meaning||'待补充释义').trim(),
+      collocations:normalizeCollocations(raw.collocations),
+      example:String(raw.example||`I learned the word ${word} in context today.`).trim(),
+      translation:String(raw.translation||`我今天在语境中学习了 ${word}。`).trim(),
+      pack:raw.pack||fallbackPack,
+      known:false,today:true,addedDay:day,custom:false,dailySeen:true,
+      srsLevel:0,lapses:0,nextReviewAt:startOfLocalDay(now),added:now+created.length
+    });
+  }
+  if(created.length){
+    state.words.unshift(...created);
+    const addedKeys=new Set(created.map(w=>w.word.toLowerCase()));
+    if(Array.isArray(state.dismissedWords))state.dismissedWords=state.dismissedWords.filter(k=>!addedKeys.has(String(k).toLowerCase()));
+    state.dailyAddedDay=day;
+  }
+  return created;
+}
+function computeDailyList(state=data,day=new Date().toLocaleDateString('en-CA')){
+  const addedToday=(state?.words||[]).filter(w=>w.addedDay===day);
+  if(addedToday.length)return addedToday;
+  return (state?.words||[]).filter(w=>w.today);
+}
+function applyDailyRollover(state=data,options={}){
+  const day=new Date().toLocaleDateString('en-CA');
+  if(!Array.isArray(state.dismissedWords))state.dismissedWords=[];
+  if(state.dailyNewTarget==null)state.dailyNewTarget=10;
+  if(!state.dailyNewTopic)state.dailyNewTopic='mixed';
+  let added=[];
+  const isNewDay=state.dayKey!==day;
+  if(!state.dayKey){
+    state.dayKey=day;
+    state.words.forEach(w=>{w.dailySeen=!!w.today});
+  }else if(isNewDay){
+    state.words.forEach(w=>{w.today=false});
+    state.dayKey=day;
+    const target=getDailyTarget(state);
+    if(target>0){
+      const picked=getDailyCandidates(state).slice(0,target);
+      added=insertDailyWordsIntoVocab(state,picked,day);
+    }
+  }
+  if(options.forceAdd){
+    const count=Math.max(1,Number(options.count)||getDailyTarget(state)||5);
+    const picked=getDailyCandidates(state,options.topic||getDailyTopic(state)).slice(0,count);
+    added=insertDailyWordsIntoVocab(state,picked,day);
+  }
+  dailyWords=computeDailyList(state,day);
+  return {changed:isNewDay||added.length>0,added,remainingPool:getDailyCandidates(state).length};
+}
+let dailyWords=[];
+applyDailyRollover(data);
+let todayWords=buildReviewQueue(data.words,dailyWords);let current=0,flipped=false,currentArticle=null,quiz=null,quizIndex=0,quizScore=0,articleRead=false,toastTimer,activeRecording=null,activePlayback=null;const recordings=new Map();const savedReviewIndex=()=>{let i=data.reviewWord?todayWords.findIndex(w=>w.word===data.reviewWord):Number(data.reviewIndex||0);return i>=0&&i<todayWords.length?i:0};current=savedReviewIndex();
+const $=id=>document.getElementById(id),escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function renderCollocChips(collocations){const items=normalizeCollocations(collocations);return items.length?`<div class="colloc-list">${items.map(c=>`<button type="button" class="colloc-chip" data-colloc-en="${escapeHtml(c.en)}" title="点击朗读英文搭配"><span class="colloc-en">${escapeHtml(c.en)}</span>${c.zh?`<span class="colloc-zh">${escapeHtml(c.zh)}</span>`:''}</button>`).join('')}</div>`:''}function save(){localStorage.setItem('noraStudyV1',JSON.stringify(data));updateStats()}function notify(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}function go(id){if(typeof hideWordTipPopover==='function')hideWordTipPopover();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));if(id==='vocab')renderWords();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.page));
+let kokoroEnginePromise=null,activeTtsAudio=null,activeTtsUrl=null,activeTtsResolve=null,speechRun=0,speechBusy=false,speechPaused=false;
+const speechAudioCache=new Map();
+let speechAudioCacheBytes=0;
+function cacheSpeechAudio(key,blob){
+  const limit=24*1024*1024;
+  if(blob.size>limit)return;
+  while(speechAudioCacheBytes+blob.size>limit){
+    const oldest=speechAudioCache.keys().next().value;
+    const previous=speechAudioCache.get(oldest);
+    speechAudioCacheBytes-=previous.size;
+    speechAudioCache.delete(oldest);
+  }
+  speechAudioCache.set(key,blob);
+  speechAudioCacheBytes+=blob.size;
+}
+const persistentAudioLimit=100*1024*1024;
+let audioCacheDbPromise=null;
+function openAudioCacheDb(){
+  if(!('indexedDB' in window))return Promise.resolve(null);
+  if(!audioCacheDbPromise)audioCacheDbPromise=new Promise(resolve=>{
+    let request;
+    try{request=indexedDB.open('noraKokoroAudio',1)}
+    catch(error){console.warn('IndexedDB 不可用',error);resolve(null);return}
+    request.onupgradeneeded=()=>{
+      const store=request.result.createObjectStore('audio',{keyPath:'key'});
+      store.createIndex('lastUsed','lastUsed');
+    };
+    request.onsuccess=()=>{
+      const db=request.result;
+      db.onversionchange=()=>db.close();
+      resolve(db);
+    };
+    request.onerror=()=>resolve(null);
+    request.onblocked=()=>resolve(null);
+  });
+  return audioCacheDbPromise;
+}
+function touchStoredAudio(db,key){
+  try{
+    const store=db.transaction('audio','readwrite').objectStore('audio');
+    const request=store.get(key);
+    request.onsuccess=()=>{
+      if(!request.result)return;
+      request.result.lastUsed=Date.now();
+      store.put(request.result);
+    };
+  }catch(error){console.warn('无法更新 Kokoro 缓存时间',error)}
+}
+async function readStoredAudio(key){
+  const db=await openAudioCacheDb();
+  if(!db)return null;
+  return new Promise(resolve=>{
+    try{
+      const request=db.transaction('audio','readonly').objectStore('audio').get(key);
+      request.onsuccess=()=>{
+        const entry=request.result;
+        resolve(entry?.blob||null);
+        if(entry)touchStoredAudio(db,key);
+      };
+      request.onerror=()=>resolve(null);
+    }catch(error){console.warn('无法读取 Kokoro 缓存',error);resolve(null)}
+  });
+}
+async function storeAudio(key,blob){
+  if(blob.size>persistentAudioLimit)return false;
+  const db=await openAudioCacheDb();
+  if(!db)return false;
+  return new Promise(resolve=>{
+    try{
+      const transaction=db.transaction('audio','readwrite');
+      const store=transaction.objectStore('audio');
+      const index=store.index('lastUsed');
+      let total=0;
+      transaction.oncomplete=()=>resolve(true);
+      transaction.onerror=()=>resolve(false);
+      transaction.onabort=()=>resolve(false);
+      store.put({key,blob,size:blob.size,lastUsed:Date.now()});
+      const count=index.openCursor();
+      count.onsuccess=()=>{
+        const cursor=count.result;
+        if(cursor){total+=cursor.value.size||0;cursor.continue();return}
+        if(total<=persistentAudioLimit)return;
+        const remove=index.openCursor();
+        remove.onsuccess=()=>{
+          const oldest=remove.result;
+          if(!oldest||total<=persistentAudioLimit)return;
+          total-=oldest.value.size||0;
+          oldest.delete();
+          oldest.continue();
+        };
+      };
+    }catch(error){console.warn('无法保存 Kokoro 缓存',error);resolve(false)}
+  });
+}
+const originalFetch=window.fetch.bind(window);
+window.fetch=(input,options)=>{const url=typeof input==='string'?input:input?.url||'';if(url.includes('/voices/af_heart.bin'))return originalFetch(new URL('models/kokoro/voices/af_heart.bin',location.href),options);return originalFetch(input,options)};
+function setVoiceStatus(message){const status=$('voiceStatus');if(status)status.textContent=message}
+function setPauseState(){const button=$('pauseAllReader');if(!button)return;button.disabled=!speechBusy;button.textContent=speechPaused?'▶ 继续':'⏸ 暂停'}
+function splitForSpeech(text){const sentences=String(text).match(/[^.!?。！？\n]+[.!?。！？]?/g)||[String(text)];const chunks=[];for(const sentence of sentences){const clean=sentence.trim();if(!clean)continue;if(clean.length<=360)chunks.push(clean);else for(let start=0;start<clean.length;start+=320)chunks.push(clean.slice(start,start+320))}return chunks}
+async function ensureKokoro(){
+  if(location.protocol==='file:')throw new Error('当前是直接打开的 HTML，Kokoro 无法加载；请双击“启动Nora英语工具.command”');
+  if(!kokoroEnginePromise)kokoroEnginePromise=(async()=>{
+    setVoiceStatus('正在读取约 326 MB 的 Kokoro 原版非量化模型，首次初始化请稍候…');
+    notify('⏳ 首次加载美音模型中（约 5–10 秒），加载好后会自动朗读…');
+    const {KokoroTTS,env}=await import('./vendor/kokoro/kokoro.web.js?v=2');
+    env.wasmPaths=new URL('./vendor/kokoro/wasm/',location.href).href;
+    env.localModelPath='/models/';
+    env.allowLocalModels=true;
+    env.allowRemoteModels=false;
+    const engine=await KokoroTTS.from_pretrained('kokoro',{dtype:'fp32',device:'wasm',progress_callback:progress=>{if(progress?.status==='progress'&&progress.total){const percent=Math.round(progress.loaded/progress.total*100);setVoiceStatus(`正在加载原版 Kokoro Heart · ${percent}%`)}}});
+    setVoiceStatus('Kokoro Heart 原版音质已就绪 · 参考项目同款 af_heart');
+    return engine;
+  })().catch(error=>{kokoroEnginePromise=null;throw error});
+  return kokoroEnginePromise;
+}
+let ttsAudioCtx=null,activeAudioSource=null;
+function unlockSafariAudio(){
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(Ctx){
+      if(!ttsAudioCtx)ttsAudioCtx=new Ctx();
+      if(ttsAudioCtx.state==='suspended')ttsAudioCtx.resume().catch(()=>{});
+    }
+  }catch{}
+}
+function playAudioElement(audio,run){return new Promise((resolve,reject)=>{activeTtsAudio=audio;activeTtsResolve=()=>{activeTtsResolve=null;resolve()};audio.onended=activeTtsResolve;audio.onerror=()=>{activeTtsResolve=null;reject(new Error('音频播放失败'))};if(!speechPaused)audio.play().catch(reject);if(run!==speechRun)activeTtsResolve()})}
+function trimKokoroSamples(samples,rate){
+  const threshold=.0025,padding=Math.round(rate*.045);let start=0,end=samples.length;
+  while(start<end&&Math.abs(samples[start])<threshold)start++;
+  while(end>start&&Math.abs(samples[end-1])<threshold)end--;
+  start=Math.max(0,start-padding);end=Math.min(samples.length,end+padding);
+  return samples.slice(start,end);
+}
+function encodePcm16Wav(samples,rate=24000){
+  const wav=new ArrayBuffer(44+samples.length*2),view=new DataView(wav);
+  const text=(position,value)=>{for(let i=0;i<value.length;i++)view.setUint8(position+i,value.charCodeAt(i))};
+  text(0,'RIFF');view.setUint32(4,36+samples.length*2,true);text(8,'WAVE');text(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);
+  view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);text(36,'data');view.setUint32(40,samples.length*2,true);
+  for(let i=0,position=44;i<samples.length;i++,position+=2){
+    const s=Math.max(-1,Math.min(1,samples[i]));
+    view.setInt16(position,s<0?Math.round(s*32768):Math.round(s*32767),true);
+  }
+  return new Blob([wav],{type:'audio/wav'});
+}
+async function ensurePcm16Wav(blob){
+  const bytes=await blob.arrayBuffer(),input=new DataView(bytes);
+  if(input.byteLength<44||input.getUint32(0,false)!==0x52494646||input.getUint16(20,true)!==3||input.getUint16(34,true)!==32)return blob;
+  const rate=input.getUint32(24,true)||24000,length=Math.floor((input.byteLength-44)/4),samples=new Float32Array(length);
+  for(let i=0;i<length;i++)samples[i]=input.getFloat32(44+i*4,true);
+  return encodePcm16Wav(samples,rate);
+}
+function continuousKokoroBlob(results){
+  const rate=results[0]?.sampling_rate||24000;
+  if(results.length===1){
+    if(results[0]?.audio?.length)return encodePcm16Wav(results[0].audio,rate);
+    return results[0].toBlob();
+  }
+  const gapLength=Math.round(rate*.075);
+  const parts=results.map(result=>trimKokoroSamples(result.audio,rate));
+  const total=parts.reduce((sum,part)=>sum+part.length,0)+gapLength*(parts.length-1);
+  const samples=new Float32Array(total);let offset=0;
+  parts.forEach((part,index)=>{samples.set(part,offset);offset+=part.length;if(index<parts.length-1)offset+=gapLength});
+  return encodePcm16Wav(samples,rate);
+}
+async function playKokoroBlob(blob,run){
+  const pcmBlob=await ensurePcm16Wav(blob);
+  if(run!==speechRun)return;
+  if(ttsAudioCtx){
+    try{
+      if(ttsAudioCtx.state==='suspended'&&!speechPaused)await ttsAudioCtx.resume();
+      const buf=await ttsAudioCtx.decodeAudioData(await pcmBlob.arrayBuffer());
+      if(run!==speechRun)return;
+      await new Promise(resolve=>{
+        const src=ttsAudioCtx.createBufferSource();
+        src.buffer=buf;
+        src.connect(ttsAudioCtx.destination);
+        activeAudioSource=src;
+        activeTtsResolve=()=>{activeTtsResolve=null;if(activeAudioSource===src)activeAudioSource=null;resolve()};
+        src.onended=()=>{if(activeTtsResolve)activeTtsResolve()};
+        src.start(0);
+        if(speechPaused)ttsAudioCtx.suspend().catch(()=>{});
+        if(run!==speechRun){try{src.stop()}catch{}if(activeTtsResolve)activeTtsResolve()}
+      });
+      return;
+    }catch(webAudioErr){console.warn('Web Audio 播放回退到 HTMLAudio:',webAudioErr)}
+  }
+  activeTtsUrl=URL.createObjectURL(pcmBlob);
+  const audio=new Audio(activeTtsUrl);
+  try{await playAudioElement(audio,run)}
+  finally{if(activeTtsUrl){URL.revokeObjectURL(activeTtsUrl);activeTtsUrl=null}activeTtsAudio=null}
+}
+async function speakKokoro(text,speed,run){
+  const cacheKey=`kokoro-v2:af_heart:${Number(speed)||1}:${text}`;
+  let blob=speechAudioCache.get(cacheKey);
+  let source=blob?'本次缓存':'新生成';
+  if(blob){
+    speechAudioCache.delete(cacheKey);
+    speechAudioCache.set(cacheKey,blob);
+    setVoiceStatus('正在播放本次打开时已生成的 Kokoro 语音…');
+  }
+  if(!blob){
+    blob=await readStoredAudio(cacheKey);
+    if(run!==speechRun)return;
+    if(blob){
+      blob=await ensurePcm16Wav(blob);
+      cacheSpeechAudio(cacheKey,blob);
+      source='持久缓存';
+      setVoiceStatus('正在播放上次保存的 Kokoro 语音…');
+    }
+  }
+  if(!blob){
+    const engine=await ensureKokoro(),chunks=splitForSpeech(text),results=[];
+    for(let index=0;index<chunks.length;index++){
+      if(run!==speechRun)return;
+      setVoiceStatus(chunks.length>1?`正在准备整篇连续朗读 · ${index+1}/${chunks.length}`:'Kokoro 正在生成语音…');
+      const result=await engine.generate(chunks[index],{voice:'af_heart',speed:Number(speed)||1});
+      if(run!==speechRun)return;
+      results.push(result);
+    }
+    if(run!==speechRun||!results.length)return;
+    blob=continuousKokoroBlob(results);
+    cacheSpeechAudio(cacheKey,blob);
+    storeAudio(cacheKey,blob).then(saved=>{
+      if(!saved)console.warn('Kokoro 语音未能持久保存，仍可正常播放');
+    });
+  }
+  if(run!==speechRun)return;
+  setVoiceStatus(`Kokoro 正在朗读 · ${source}`);
+  await playKokoroBlob(blob,run);
+  if(run===speechRun){speechBusy=false;speechPaused=false;setPauseState();setVoiceStatus('Kokoro Heart 原版音质已就绪 · 参考项目同款 af_heart')}
+}
+function speakNative(text,speed,run,fallbackMode=false){if(!('speechSynthesis'in window))throw new Error('此浏览器不支持设备语音');const utterance=new SpeechSynthesisUtterance(text),voices=speechSynthesis.getVoices();let chosen=fallbackMode?null:voices.find(v=>v.voiceURI===data.voiceURI);if(!chosen&&(fallbackMode||!data.voiceURI||data.voiceURI==='kokoro:af_heart')){chosen=voices.find(v=>/^en[-_]US$/i.test(v.lang)&&/Samantha|Ava|Allison|Google US|Natural/i.test(v.name))||voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null}if(data.voiceURI&&!fallbackMode&&data.voiceURI!=='kokoro:af_heart'&&!chosen)throw new Error('所选发音人当前不可用，请重新选择');utterance.voice=chosen||null;utterance.lang=chosen?.lang||'en-US';utterance.rate=Number(speed)||1;utterance.onend=()=>{if(run===speechRun){speechBusy=false;speechPaused=false;setPauseState()}};utterance.onerror=()=>{if(run===speechRun){speechBusy=false;speechPaused=false;setPauseState();setVoiceStatus('设备语音播放失败，请检查系统音量或更换发音人');notify('设备语音播放失败')}};speechSynthesis.speak(utterance)}
+async function speak(text,speed=1){
+  unlockSafariAudio();
+  stopSpeaking(false);const run=speechRun;speechBusy=true;speechPaused=false;setPauseState();
+  try{if(data.voiceURI==='kokoro:af_heart')await speakKokoro(text,speed,run);else speakNative(text,speed,run)}
+  catch(error){if(run!==speechRun)return;console.error(error);speechBusy=false;speechPaused=false;setPauseState();if(data.voiceURI==='kokoro:af_heart'){if(location.protocol==='file:'){setVoiceStatus('Kokoro 没有播放：请双击“启动Nora英语工具.command”，不要直接打开 index.html。');notify('请使用启动器打开');return}setVoiceStatus(`Kokoro 播放失败：${error?.message||'请重试'}。仍保持 Kokoro Heart，不会切换为设备语音。`);notify('Kokoro 语音生成失败，请重试或检查模型文件')}else notify('设备语音播放失败')}
+}
+function stopSpeaking(showNotice=true){speechRun++;speechBusy=false;speechPaused=false;if('speechSynthesis'in window&&(speechSynthesis.speaking||speechSynthesis.pending)){speechSynthesis.cancel();speechSynthesis.resume()}if(activeAudioSource){try{activeAudioSource.onended=null;activeAudioSource.stop()}catch{}activeAudioSource=null}if(activeTtsAudio){activeTtsAudio.pause();activeTtsAudio.currentTime=0;activeTtsAudio=null}if(activeTtsResolve)activeTtsResolve();if(activeTtsUrl){URL.revokeObjectURL(activeTtsUrl);activeTtsUrl=null}setPauseState();if(showNotice)notify('朗读已停止')}
+function toggleSpeakingPause(){if(!speechBusy)return;if(speechPaused){speechPaused=false;if(activeAudioSource&&ttsAudioCtx)ttsAudioCtx.resume().catch(()=>{});else if(activeTtsAudio)activeTtsAudio.play();else if('speechSynthesis'in window)speechSynthesis.resume();notify('继续朗读')}else{speechPaused=true;if(activeAudioSource&&ttsAudioCtx)ttsAudioCtx.suspend().catch(()=>{});else if(activeTtsAudio)activeTtsAudio.pause();else if('speechSynthesis'in window)speechSynthesis.pause();notify('朗读已暂停')}setPauseState()}
+function recordingButtons(key,compact=false){const small=compact?' record-mini':'';return `<button class="icon-btn${small}" data-record-key="${escapeHtml(key)}" title="开始或结束录音">🎙</button><button class="icon-btn replay-btn${small}" data-replay-key="${escapeHtml(key)}" title="反复回放录音" ${recordings.has(key)?'':'disabled'}>↻</button>`}
+function syncReplayButtons(key){document.querySelectorAll('[data-replay-key]').forEach(button=>{if(button.dataset.replayKey===key)button.disabled=!recordings.has(key)})}
+async function toggleRecording(button,key){
+  if(activeRecording){
+    if(activeRecording.key===key)activeRecording.recorder.stop();
+    else notify('请先结束当前录音');
+    return;
+  }
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){notify('当前浏览器不支持录音');return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const recorder=new MediaRecorder(stream),parts=[];
+    activeRecording={key,recorder,stream,button};
+    recorder.ondataavailable=event=>{if(event.data.size)parts.push(event.data)};
+    recorder.onstop=()=>{
+      stream.getTracks().forEach(track=>track.stop());
+      const previous=recordings.get(key);if(previous)URL.revokeObjectURL(previous.url);
+      const blob=new Blob(parts,{type:recorder.mimeType||'audio/webm'});
+      recordings.set(key,{url:URL.createObjectURL(blob),blob});
+      button.textContent='🎙';button.classList.remove('recording-now');activeRecording=null;
+      syncReplayButtons(key);notify('录音已保存，可以反复回放');
+    };
+    recorder.start();button.textContent='■';button.classList.add('recording-now');notify('正在录音，再点一次结束');
+  }catch{notify('请允许麦克风权限后再试')}
+}
+function replayRecording(key){const saved=recordings.get(key);if(!saved){notify('请先录一段自己的声音');return}if(activePlayback){activePlayback.pause();activePlayback.currentTime=0}activePlayback=new Audio(saved.url);activePlayback.onended=()=>activePlayback=null;activePlayback.play();notify('正在回放你的录音')}
+document.addEventListener('click',event=>{const record=event.target.closest('[data-record-key]');if(record){event.stopPropagation();toggleRecording(record,record.dataset.recordKey);return}const replay=event.target.closest('[data-replay-key]');if(replay){event.stopPropagation();replayRecording(replay.dataset.replayKey)}});
+function populateVoices(){const sel=$('voiceSelect');if(!sel)return;const voices='speechSynthesis'in window?speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang)):[];sel.innerHTML='<option value="kokoro:af_heart">Kokoro Heart · 参考项目同款（默认）</option><option value="">设备原生默认语音</option>'+voices.map(v=>`<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} · ${v.localService?'本地':'网络'}</option>`).join('');if(data.voiceURI&&![...sel.options].some(option=>option.value===data.voiceURI))sel.add(new Option('之前选择的发音人当前不可用',data.voiceURI));sel.value=data.voiceURI||'';localStorage.setItem('noraStudyV1',JSON.stringify(data))}if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=populateVoices;setTimeout(populateVoices,100)}populateVoices();if(location.protocol==='file:')setVoiceStatus('当前是直接打开的 HTML，Kokoro 不会运行，也不会再冒充 Samantha。请双击“启动Nora英语工具.command”。');$('voiceSelect').onchange=()=>{stopSpeaking(false);data.voiceURI=$('voiceSelect').value;localStorage.setItem('noraStudyV1',JSON.stringify(data));setVoiceStatus(data.voiceURI==='kokoro:af_heart'?'参考项目同款 Kokoro Heart：原版非量化模型，建议使用 0.9× 语速。':'已选择设备语音；只有此选项会使用 Samantha 等系统声音。')};$('previewVoice').onclick=()=>speak('Hello! This is a preview of the selected American English voice.',$('readerSpeed').value);const DAILY_GOAL_POINTS=10;function localDayKey(ts=Date.now()){return new Date(ts).toLocaleDateString('en-CA')}function ensureStudyLog(state=data){if(!state||typeof state!=='object')return {};const needsBackfill=!state.studyLog||Object.getPrototypeOf(state.studyLog)!==Object.prototype;if(needsBackfill)state.studyLog={};for(const [key,value] of Object.entries(state.studyLog)){const entry=value&&typeof value==='object'&&!Array.isArray(value)?value:{};state.studyLog[key]={reviews:Number(entry.reviews)||0,remembered:Number(entry.remembered)||0,stories:Number(entry.stories)||0,readings:Number(entry.readings)||0,practice:Number(entry.practice)||0}}if(needsBackfill){for(const w of state.words||[]){if(!w.lastReviewedAt)continue;const key=localDayKey(Number(w.lastReviewedAt)),entry=state.studyLog[key]||={reviews:0,remembered:0,stories:0,readings:0,practice:0};entry.reviews++;if(w.known)entry.remembered++}}return state.studyLog}function logStudyAction(kind,amount=1,shouldSave=false){if(!['reviews','remembered','stories','readings','practice'].includes(kind))return;const log=ensureStudyLog(data),entry=log[localDayKey()]||={reviews:0,remembered:0,stories:0,readings:0,practice:0};entry[kind]=(Number(entry[kind])||0)+(Number(amount)||0);if(shouldSave)save();renderStudyInsights()}window.noraLogStudy=logStudyAction;function dayActivityScore(entry={}){return(Number(entry.reviews)||0)+(Number(entry.stories)||0)*3+(Number(entry.readings)||0)*2+(Number(entry.practice)||0)*3}function computeStudyStats(state=data){const log=ensureStudyLog(state),todayKey=localDayKey(),todayEntry=log[todayKey]||{},keys=Object.keys(log).filter(k=>dayActivityScore(log[k])>0).sort(),set=new Set(keys),today=new Date(),yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);let cursor=set.has(todayKey)?todayKey:localDayKey(yesterday.getTime()),currentStreak=0;while(set.has(cursor)){currentStreak++;const d=new Date(cursor+'T12:00:00');d.setDate(d.getDate()-1);cursor=localDayKey(d.getTime())}let bestStreak=0,run=0,prev=null;for(const key of keys){const d=new Date(key+'T12:00:00');const ordinal=Math.floor(d.getTime()/DAY_MS);if(prev!==null&&ordinal===prev+1)run++;else run=1;bestStreak=Math.max(bestStreak,run);prev=ordinal}const values=Object.values(log),sum=k=>values.reduce((n,e)=>n+(Number(e[k])||0),0),todayPoints=dayActivityScore(todayEntry),words=state.words||[],masteryDist={mastered:0,consolidating:0,weak:0,fresh:0};for(const w of words){if(w.known&&(Number(w.srsLevel)||0)>=3)masteryDist.mastered++;else if((w.known||w.lastRating==='fuzzy'||(Number(w.srsLevel)||0)>=1)&&w.lastRating!=='again')masteryDist.consolidating++;else if(w.lastRating==='again'||((Number(w.lapses)||0)>0&&!w.known))masteryDist.weak++;else masteryDist.fresh++}const stubbornWords=words.filter(w=>(Number(w.lapses)||0)>0||w.lastRating==='again'||w.lastRating==='fuzzy'||w.storyRetry).sort((a,b)=>(Number(b.lapses)||0)-(Number(a.lapses)||0)||(b.lastRating==='again'?3:b.lastRating==='fuzzy'?2:b.storyRetry?1:0)-(a.lastRating==='again'?3:a.lastRating==='fuzzy'?2:a.storyRetry?1:0)||(Number(b.lastReviewedAt)||0)-(Number(a.lastReviewedAt)||0)).slice(0,10);const last7Days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=localDayKey(d.getTime()),entry=log[key]||{},points=dayActivityScore(entry);last7Days.push({key,label:i===0?'今':['周日','周一','周二','周三','周四','周五','周六'][d.getDay()],points,level:points===0?0:points<5?1:points<10?2:3})}return{todayKey,todayEntry,todayPoints,todayGoalDone:todayPoints>=DAILY_GOAL_POINTS,totalActiveDays:keys.length,currentStreak,bestStreak,totalReviews:Math.max(sum('reviews'),Number(state.seen)||0),totalStories:Math.max(sum('stories'),state.saved?.length||0),totalReadings:Math.max(sum('readings'),state.savedReadings?.length||0),totalPractice:sum('practice'),last7Days,masteryDist,stubbornWords}}function renderStudyInsights(){const host=$('studyInsightsPanel');if(!host)return;const s=computeStudyStats(),known=data.words.filter(w=>w.known).length,total=data.words.length,pct=total?Math.round(known/total*100):0,dist=s.masteryDist,denom=Math.max(1,data.words.length),labels=[['mastered','牢记（7天+）','#69b7a0'],['consolidating','巩固中（1–3天）','#af90d0'],['weak','易忘重练','#e4a0b3'],['fresh','待开启','#d7cce2']],reason=w=>(Number(w.lapses)||0)>0?`忘过 ${Number(w.lapses)||0} 次`:w.lastRating==='again'?'忘了':w.lastRating==='fuzzy'?'模糊':w.storyRetry?'漫读查过':'待巩固';$('streak').textContent=s.currentStreak;host.innerHTML=`<div class="insights-head"><div class="insights-title">📊 学习复盘与坚持统计</div><span class="streak-badge">🔥 连续 ${s.currentStreak} 天</span></div><div class="goal-line"><b>今日活力 ${s.todayPoints} / 10</b><span>${s.todayGoalDone?'✓ 今日已达标 🎉':'刷卡/漫读/跟读都计数'}</span></div><div class="goal-track"><span style="width:${Math.min(100,s.todayPoints/10*100)}%"></span></div><div class="stats-grid"><div class="stat-tile"><span>已掌握词汇</span><b>${known} / ${total}</b><small>掌握率 ${pct}%</small></div><div class="stat-tile"><span>累计复习</span><b>${s.totalReviews} 次</b><small>今日 +${Number(s.todayEntry.reviews)||0}</small></div><div class="stat-tile"><span>漫读 &amp; 读法</span><b>${s.totalStories+s.totalReadings} 篇</b><small>漫读 ${s.totalStories} · 读法 ${s.totalReadings}</small></div><div class="stat-tile"><span>累计坚持</span><b>${s.totalActiveDays} 天</b><small>最长连胜 ${s.bestStreak} 天</small></div></div><div class="insights-title" style="font-size:12px">近 7 天学习节奏</div><div class="week-strip">${s.last7Days.map(d=>`<div class="week-cell lvl-${d.level}" title="${d.key}: ${d.points} 活力">${d.label}<b>${d.points>=10?'✓':d.points}</b></div>`).join('')}</div><div class="insights-title" style="font-size:12px">词库记忆分布</div><div class="mastery-bar">${labels.map(([k])=>`<span style="width:${dist[k]/denom*100}%"></span>`).join('')}</div><div class="mastery-legend">${labels.map(([k,l,c])=>`<span><i style="background:${c}"></i>${l} · ${dist[k]}</span>`).join('')}</div><details class="stubborn-details" ${s.stubbornWords.length?'open':''}><summary>🔥 顽固易忘词复盘（${s.stubbornWords.length} 个）</summary>${s.stubbornWords.length?`<button type="button" class="soft stubborn-story-btn" id="stubbornToStory">📖 用这些易忘词生成一篇漫读</button><div class="stubborn-list">${s.stubbornWords.map(w=>`<div class="stubborn-row"><span class="stubborn-word"><strong>${escapeHtml(w.word)}</strong><small>${escapeHtml(w.meaning||'')}</small></span><span class="stubborn-reason">${escapeHtml(reason(w))}</span><span class="stubborn-actions"><button type="button" data-stubborn-speak="${escapeHtml(w.word)}">🔊</button><button type="button" data-stubborn-review="${escapeHtml(w.word)}">复习 →</button></span></div>`).join('')}</div>`:'<p class="subtle">暂无反复遗忘的顽固词 ✨ 刷卡时点「忘了 / 模糊」的词会自动汇集到这里，方便集中攻克。</p>'}</details>`;host.querySelector('#stubbornToStory')?.addEventListener('click',()=>{go('stories');notify('已切到词汇漫读，点生成按钮即可优先复现这些易忘词！');$('stories').scrollIntoView({behavior:'smooth'})});host.querySelectorAll('[data-stubborn-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.stubbornSpeak));host.querySelectorAll('[data-stubborn-review]').forEach(b=>b.onclick=()=>jumpToReviewWord(b.dataset.stubbornReview))}
+function renderDailySection(){
+  const today=localDayKey();
+  const todayAdded=data.words.filter(w=>w.addedDay===today);
+  const shown=todayAdded.length?todayAdded:dailyWords;
+  const remaining=getDailyCandidates(data).length;
+  const target=getDailyTarget(data);
+  const banner=$('reviewBanner');
+  if(banner){
+    if(todayAdded.length){
+      banner.innerHTML=`<span>今日已新增 ${todayAdded.length} 个新词进单词本，加油！</span><button type="button" class="soft-link" id="openTodayVocabBtn">去单词本看 →</button>`;
+      $('openTodayVocabBtn').onclick=()=>{$('filterWords').value='today';$('searchWord').value='';go('vocab')};
+    }else{
+      banner.innerHTML=`<span>今日还未新增词进单词本</span><button type="button" id="bannerAddDailyBtn">＋ 立即新增 ${target||5} 个到单词本</button>`;
+      $('bannerAddDailyBtn').onclick=()=>handleAddDailyNow();
+    }
+  }
+  const summary=$('dailySummary');
+  if(summary)summary.textContent=todayAdded.length?`查看今天新增的 ${todayAdded.length} 个单词（已加入单词本）`:`今日新词管理（点展开可设置数量或立即新增到单词本）`;
+  const targetSel=$('dailyNewTarget');if(targetSel)targetSel.value=String(target);
+  const topicSel=$('dailyNewTopic');if(topicSel)topicSel.value=getDailyTopic(data);
+  const addNowBtn=$('addDailyNowBtn');if(addNowBtn){
+    addNowBtn.disabled=!remaining;
+    addNowBtn.textContent=remaining ? `＋ 新增 ${Math.min(remaining,target||5)} 个到单词本` : '已全部加入单词本';
+  }
+  const hint=$('dailyPoolHint');
+  if(hint)hint.textContent=remaining ? `内置词库还剩 ${remaining} 个词，领取后会直接加入单词本。` : '内置新词已全部加入，你也可以在单词本里手动添加。';
+  const list=$('dailyList');
+  if(list){
+    list.innerHTML=shown.length?shown.map((x,i)=>`<div class="daily-item"><div class="daily-item-main"><b>${i+1}. ${escapeHtml(x.word)}</b><small>${escapeHtml(x.meaning||x.ipa||'新词')}</small></div><div class="daily-item-actions">${x.known?'<span class="daily-item-done">✓ 已记住</span>':''}<button type="button" data-daily-speak="${escapeHtml(x.word)}" title="听发音">🔊</button><button type="button" data-daily-review="${escapeHtml(x.word)}">复习 →</button></div></div>`).join(''):'<div class="subtle">今天还没有新词，点上方按钮即可直接加入单词本。</div>';
+    list.querySelectorAll('[data-daily-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.dailySpeak,$('reviewSpeed').value));
+    list.querySelectorAll('[data-daily-review]').forEach(b=>b.onclick=()=>jumpToReviewWord(b.dataset.dailyReview));
+  }
+}
+function handleAddDailyNow(){
+  const count=Math.max(1,getDailyTarget(data)||5),topic=getDailyTopic(data);
+  if(getDailyCandidates(data,topic).length>0){
+    const res=applyDailyRollover(data,{forceAdd:true,count,topic});
+    if(res.added.length){
+      todayWords=buildReviewQueue(data.words,dailyWords);
+      current=0;flipped=false;
+      save();renderReview();renderWords();renderVocabPacks();
+      $('quizStatus').textContent=`词库共 ${data.words.length} 个词，其中已记住的 ${data.words.filter(w=>w.known).length} 个。每次最多 10 题。`;
+      notify(`已将 ${res.added.length} 个新词直接加入单词本 ✨`);
+      return;
+    }
+  }
+  notify('内置词库暂无新词，可以在单词本中手动添加。');
+}
+$('dailyNewTarget').onchange=()=>{data.dailyNewTarget=Number($('dailyNewTarget').value);save();renderDailySection();notify(data.dailyNewTarget?`已设为每天自动新增 ${data.dailyNewTarget} 个新词进单词本`:'已暂停每天自动新增，仍可随时手动领取')};
+$('dailyNewTopic').onchange=()=>{data.dailyNewTopic=$('dailyNewTopic').value;save();renderDailySection();notify('已更新新词主题偏好')};
+$('addDailyNowBtn').onclick=()=>handleAddDailyNow();
+function updateStats(){const known=data.words.filter(w=>w.known).length;$('totalCount').textContent=data.words.length;$('rememberedCount').textContent=known;$('todoCount').textContent=data.words.length-known;$('vocabCount').textContent=data.words.length+' 个词';$('showKnownWords').textContent=`已记住 ${known} 个 · 查看`;const todayKnown=dailyWords.filter(w=>w.known).length,dailyTotal=Math.max(1,dailyWords.length);$('learnedToday').textContent=todayKnown;$('progressText').textContent=Math.round(todayKnown/dailyTotal*100)+'%';$('progressRing').style.setProperty('--p',Math.round(todayKnown/dailyTotal*100));$('reviewRemembered').textContent=known;$('reviewTotal').textContent=data.words.length;$('reviewProgressBar').style.width=(data.words.length?known/data.words.length*100:0)+'%';renderStudyInsights()}
+function persistReviewPosition(){data.reviewIndex=current;data.reviewWord=todayWords[current]?.word||null;localStorage.setItem('noraStudyV1',JSON.stringify(data))}function renderReview(){renderStudyInsights();renderDailySection();const pronBox=$('reviewPronBox');if(pronBox){pronBox.hidden=true;pronBox.innerHTML=''}if(!todayWords.length)return;current=Math.min(current,todayWords.length-1);const w=todayWords[current];$('cardIndex').textContent=`第 ${current+1} / ${todayWords.length} 个`;$('cardState').textContent=w.known?'已记住':'待复习';$('flipBtn').textContent=flipped?'点击卡片翻回正面':'点击翻面看中文';$('reviewPronBtn').hidden=!flipped;$('cardState').style.background=w.known?'#e6efe4':'';$('wordFace').innerHTML=flipped?`<div class="pill">单词背面</div><div class="word-meaning">${escapeHtml(w.meaning||'待补充释义')}</div><div class="sentence">${wordTokens(w.example||'Add an example sentence.')}</div><div class="translation">${escapeHtml(w.translation||'例句翻译待补充')}</div>`:`<div class="pill">${w.today?'今日新词':'我的词汇'}</div>${renderReviewCollocChips(w.collocations)}<h3>${escapeHtml(w.word)}</h3><div class="ipa">${escapeHtml(w.ipa||'/ pronunciation /')}</div>`;$('rememberBtn').querySelector('span').textContent=w.known&&!isWordDue(w)?'✓ 仍熟悉':'熟悉';$('rememberHint').textContent=`${previewGoodDays(w)} 天后`;$('fuzzyHint').textContent='1 天后';$('againHint').textContent='今天重来';$('cardIndex').textContent=`第 ${current+1} / ${todayWords.length} 个 · ${w.lastRating==='again'?'易忘重练':isWordDue(w)?'今日到期':`${daysUntilReview(w)}天后复习`}`;const dueCount=data.words.filter(x=>isWordDue(x)).length;$('reviewDueBadge').textContent=dueCount?`今日到期 ${dueCount} 个`:'今日到期已清零 🎉';const reviewKey=`review:${flipped?'sentence':'word'}:${w.word}`;$('recordBtn').dataset.recordKey=reviewKey;$('reviewReplay').dataset.replayKey=reviewKey;syncReplayButtons(reviewKey);updateStats()}function wordTokens(s){return escapeHtml(s).split(/(\s+)/).map(part=>{const clean=part.replace(/[’‘]/g,"'").replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,'');return clean?`<button type="button" class="word-token" data-say="${escapeHtml(clean)}">${part}</button>`:part}).join('')}
+const REVIEW_PRON_CACHE_KEY='noraReviewPronCacheV3';
+function readReviewPronCache(){try{return JSON.parse(localStorage.getItem(REVIEW_PRON_CACHE_KEY)||'{}')||{}}catch{return {}}}
+function renderReviewPronPanel(w,aiItem=null,statusText=''){
+  const box=$('reviewPronBox');if(!box||!w)return;
+  const example=String(w.example||'').trim();
+  const reading=annotateReading(example,null,aiItem?.rules||null);
+  const badge=statusText|| (aiItem?`✨ ${aiItem.engine||'AI'} 美式地道连读（已缓存）`:'本地美式发音规则预览');
+  box.innerHTML=`<section class="reader-sentence"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:11px;color:#806d91"><span>${escapeHtml(badge)}</span></div><div class="sentence-line" lang="en-US">${reading.html}</div>${reading.cards.length?`<div class="rules-list">${ruleBoxes(reading.cards)}</div>`:'<p class="subtle" style="margin:8px 0">这句暂无额外连读标记，可直接跟读。</p>'}<div class="review-pron-actions"><button type="button" data-review-speak>🔊 朗读例句</button><button type="button" data-review-send>↗ 在地道读法中查看</button></div></section>`;
+  box.hidden=false;
+  box.querySelector('[data-review-speak]').onclick=e=>{e.stopPropagation();speak(example,$('reviewSpeed').value)};
+  box.querySelector('[data-review-send]').onclick=e=>{
+    e.stopPropagation();
+    $('readerText').value=example;
+    go('reader');
+    const cached=readReviewPronCache()[normalizeReading(example)];
+    if(cached?.rules?.length){renderAiReading(example,{sentences:[cached]})}
+    else{renderReading(example)}
+    $('readerOutput').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+function showReviewPronunciation(w){
+  const example=String(w?.example||'').trim();
+  if(!example)return;
+  const cached=readReviewPronCache()[normalizeReading(example)];
+  renderReviewPronPanel(w,cached?.rules?.length?cached:null);
+}
+function flip(){hideWordTipPopover();flipped=!flipped;renderReview()}$('studyCard').onclick=e=>{if(e.target.closest('button,select,#flipBtn'))return;flip()};$('flipBtn').onclick=flip;$('reviewPronBtn').onclick=e=>{e.stopPropagation();const box=$('reviewPronBox'),w=todayWords[current];if(!w)return;if(box.hidden){showReviewPronunciation(w)}else{box.hidden=true}};$('reviewPronBox').onclick=e=>{const b=e.target.closest('.reader-token');if(b){e.stopPropagation();speak(b.dataset.say,$('reviewSpeed').value);showWordTipPopover(b,b.dataset.say,{speed:$('reviewSpeed').value})}};$('prevCard').onclick=()=>{hideWordTipPopover();current=(current-1+todayWords.length)%todayWords.length;flipped=false;persistReviewPosition();renderReview()};$('nextCard').onclick=()=>{hideWordTipPopover();current=(current+1)%todayWords.length;flipped=false;persistReviewPosition();renderReview()};$('shuffleCard').onclick=()=>{hideWordTipPopover();const first=todayWords[current];todayWords.sort(()=>Math.random()-.5);current=todayWords.indexOf(first);flipped=false;persistReviewPosition();renderReview()};$('firstCard').onclick=()=>{hideWordTipPopover();current=0;flipped=false;renderReview()};$('resumeCard').onclick=()=>{hideWordTipPopover();current=savedReviewIndex();flipped=false;renderReview();notify(`已回到第 ${current+1} 个单词`)};$('againBtn').onclick=()=>{hideWordTipPopover();const now=Date.now(),w=todayWords[current];if(!w)return;w.known=false;w.srsLevel=0;w.lapses=(Number(w.lapses)||0)+1;w.lastRating='again';w.lastReviewedAt=now;logStudyAction('reviews',1,false);w.nextReviewAt=startOfLocalDay(now);if(todayWords.length>1){todayWords.splice(current,1);const insert=Math.min(todayWords.length,current+3);todayWords.splice(insert,0,w);if(current>=todayWords.length-1)current=0}flipped=false;persistReviewPosition();save();renderReview();notify('已标记忘了，稍后还会再考你一次，漫读也会优先复现')};$('fuzzyBtn').onclick=()=>{hideWordTipPopover();const now=Date.now(),w=todayWords[current];if(!w)return;w.known=false;w.srsLevel=1;w.lastRating='fuzzy';w.lastReviewedAt=now;logStudyAction('reviews',1,false);w.nextReviewAt=startOfLocalDay(now)+DAY_MS;if(current<todayWords.length-1)current++;flipped=false;persistReviewPosition();save();renderReview();notify('有点印象！明天再复习，漫读也会优先安排')};$('wordFace').onclick=e=>{const flipChip=e.target.closest('.colloc-flip');if(flipChip){e.stopPropagation();const nowFlipped=flipChip.classList.toggle('is-flipped');flipChip.setAttribute('aria-pressed',String(nowFlipped));if(nowFlipped)speak(flipChip.dataset.collocEn,$('reviewSpeed').value);return}const sayBtn=e.target.closest('[data-say]');if(sayBtn){e.stopPropagation();speak(sayBtn.dataset.say,$('reviewSpeed').value);showWordTipPopover(sayBtn,sayBtn.dataset.say,{speed:$('reviewSpeed').value})}};$('speakWord').onclick=e=>{e.stopPropagation();const w=todayWords[current];speak(flipped?w.example:w.word,$('reviewSpeed').value)};$('rememberBtn').onclick=e=>{e.stopPropagation();hideWordTipPopover();const now=Date.now(),w=todayWords[current];if(!w)return;const wasKnown=!!w.known,wasDue=isWordDue(w,now),nextLv=nextGoodLevel(w),days=SRS_INTERVALS[nextLv];w.known=true;w.srsLevel=nextLv;w.lastRating='good';w.lastReviewedAt=now;logStudyAction('reviews',1,false);logStudyAction('remembered',1,false);w.nextReviewAt=startOfLocalDay(now)+days*DAY_MS;if(!wasKnown||wasDue)data.seen=(data.seen||0)+1;if(current<todayWords.length-1)current++;flipped=false;persistReviewPosition();save();renderReview();notify(`已记牢！${days} 天后再巩固 ✨`)}
+function lookup(word){const key=word.toLowerCase(),initial=initialWords.find(x=>x.word.toLowerCase()===key);if(initial)return {...initial,collocations:normalizeCollocations(NORA_INITIAL_COLLOCATIONS[key]),pack:'ai-core',needsEnrich:false};for(const pack of NORA_VOCAB_PACKS){const found=pack.words.find(x=>x.word.toLowerCase()===key);if(found)return {...found,pack:pack.id,needsEnrich:false}}const off=typeof window.noraOfflineLookup==='function'?window.noraOfflineLookup(word):null;if(off)return {word:off.word,ipa:off.ipa,meaning:off.meaning,collocations:[],example:`I learned the word ${word} in context today.`,translation:`我今天在语境中学习了 ${word}（${off.meaning}）。`,pack:'custom',fromOfflineDict:true,needsEnrich:true};return null}function autoFill(){const word=$('newWord').value.trim();if(!word){notify('先输入一个英文单词');return}const found=lookup(word);if(found){$('newIpa').value=$('newIpa').value.trim()||found.ipa;$('newMeaning').value=$('newMeaning').value.trim()||found.meaning;$('newExample').value=$('newExample').value.trim()||found.example;$('newTranslation').value=$('newTranslation').value.trim()||found.translation;if(found.collocations?.length&&!$('newCollocations').value.trim())$('newCollocations').value=formatCollocationsInput(found.collocations);notify(found.fromOfflineDict?'已通过本地离线词典填入音标与释义':'已从内置词汇库补全')}else{$('newIpa').value=$('newIpa').value||'/ pronunciation /';$('newMeaning').value=$('newMeaning').value||`与 “${word}” 相关的词义（待补全）`;$('newExample').value=$('newExample').value||`I learned the word ${word} in context today.`;$('newTranslation').value=$('newTranslation').value||`我今天在语境中学习了 ${word} 这个词。`;notify('离线词库未收录，请手动填写释义和例句') }}$('newWord').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();autoFill()}};$('addWordBtn').onclick=()=>{const word=$('newWord').value.trim();if(!word){notify('请输入一个英文单词');return}const beforeExample=$('newExample').value.trim();if(!$('newIpa').value.trim()||!$('newMeaning').value.trim()||!beforeExample||!$('newTranslation').value.trim())autoFill();if(data.words.some(w=>w.word.toLowerCase()===word.toLowerCase())){notify('这个词已经在你的词库里');return}const found=lookup(word),today=localDayKey(),exVal=$('newExample').value.trim(),needsEnrich=(!beforeExample&&(!found||!!found.needsEnrich))||/^I learned the word .+ in context today\.$/.test(exVal);data.words.unshift({word,ipa:$('newIpa').value.trim(),meaning:$('newMeaning').value.trim(),example:exVal,translation:$('newTranslation').value.trim(),collocations:normalizeCollocations($('newCollocations').value),pack:found?.pack||'custom',known:false,today:false,addedDay:today,custom:true,dailySeen:false,needsEnrich,srsLevel:0,lapses:0,nextReviewAt:startOfLocalDay(),added:Date.now()});if(Array.isArray(data.dismissedWords))data.dismissedWords=data.dismissedWords.filter(k=>k!==word.toLowerCase());todayWords.push(data.words[0]);save();renderReview();renderWords();['newWord','newIpa','newMeaning','newExample','newTranslation','newCollocations'].forEach(id=>$(id).value='');notify(needsEnrich?'已离线加入单词本':'已加入词库，复习时就能看到')};
+window.noraQuickAddWord=async function(text){
+  const word=String(text||'').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ');
+  if(!/^[A-Za-z]+(?:[ '-][A-Za-z]+){0,4}$/.test(word))return {status:'invalid'};
+  const existing=data.words.find(item=>item.word.toLowerCase()===word.toLowerCase());
+  if(existing){notify('这个词已经在单词本里');return {status:'exists',word:existing.word}}
+  let entry=null,needsEnrich=false;
+  const cachedTip=typeof readWordTipCache==='function'?readWordTipCache()[word.toLowerCase()]:null;
+  if(cachedTip&&cachedTip.ipa&&cachedTip.meaning&&cachedTip.example&&cachedTip.translation){entry={ipa:cachedTip.ipa,meaning:cachedTip.meaning,collocations:cachedTip.collocations||[],example:cachedTip.example,translation:cachedTip.translation};}
+  if(!entry){const found=lookup(word);if(found){entry={ipa:found.ipa,meaning:found.meaning,collocations:found.collocations,pack:found.pack,example:found.example,translation:found.translation};needsEnrich=!!found.needsEnrich;if(found.fromOfflineDict)notify(`已用本地离线词典加入「${word}」：${found.meaning}`)}else{entry={ipa:'/ pronunciation /',meaning:`与 “${word}” 相关的词义（待补全）`,collocations:[],example:`I learned the word ${word} in context today.`,translation:`我今天在语境中学习了 ${word} 这个词。`};needsEnrich=true;notify('已加入单词本，离线词库暂未收录该词')}}
+  const item={word,ipa:entry.ipa,meaning:entry.meaning,example:entry.example,translation:entry.translation,collocations:normalizeCollocations(entry.collocations),pack:entry.pack||lookup(word)?.pack||'custom',known:false,today:false,addedDay:localDayKey(),custom:true,dailySeen:false,needsEnrich,srsLevel:0,lapses:0,nextReviewAt:startOfLocalDay(),added:Date.now()};data.words.unshift(item);if(Array.isArray(data.dismissedWords))data.dismissedWords=data.dismissedWords.filter(k=>k!==word.toLowerCase());todayWords.push(item);save();renderReview();renderWords();$('quizStatus').textContent=`词库共 ${data.words.length} 个词，其中已记住的 ${data.words.filter(w=>w.known).length} 个。每次最多 10 题。`;return {status:'added',word:item};
+};
+const WORD_TIP_CACHE_KEY='noraWordTipCacheV1';
+function readWordTipCache(){try{return JSON.parse(localStorage.getItem(WORD_TIP_CACHE_KEY)||'{}')||{}}catch{return {}}}
+function saveWordTipCache(word,entry){const key=cleanWordKey(word).toLowerCase();if(!key||!entry?.meaning)return;try{const cache=readWordTipCache();cache[key]={ipa:entry.ipa||'',meaning:entry.meaning||'',collocations:entry.collocations||[],example:entry.example||'',translation:entry.translation||'',ts:Date.now()};const keys=Object.keys(cache);if(keys.length>500){keys.sort((a,b)=>(cache[a]?.ts||0)-(cache[b]?.ts||0)).slice(0,keys.length-500).forEach(k=>delete cache[k])}localStorage.setItem(WORD_TIP_CACHE_KEY,JSON.stringify(cache))}catch{}}
+function cleanWordKey(raw){return String(raw||'').replace(/[’‘]/g,"'").trim().replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,'').replace(/\s+/g,' ')}
+function resolveWordTipSync(rawWord,extraWords=[]){
+  const word=cleanWordKey(rawWord),key=word.toLowerCase();
+  if(!key)return null;
+  const vocabExact=data.words.find(item=>item.word.toLowerCase()===key);
+  if(vocabExact)return {word:vocabExact.word,ipa:vocabExact.ipa||'',meaning:vocabExact.meaning||'',inVocab:true,vocabWord:vocabExact.word,source:'vocab',resolved:!!(vocabExact.ipa||vocabExact.meaning)};
+  const extraExact=Array.isArray(extraWords)?extraWords.find(item=>item?.word?.toLowerCase()===key):null;
+  if(extraExact&&(extraExact.ipa||extraExact.meaning))return {word:extraExact.word,ipa:extraExact.ipa||'',meaning:extraExact.meaning||'',inVocab:false,vocabWord:'',source:'story',resolved:true};
+  const cached=readWordTipCache()[key];
+  if(cached&&cached.meaning)return {word,ipa:cached.ipa||'',meaning:cached.meaning,inVocab:false,vocabWord:'',source:'cache',resolved:true};
+  const builtIn=lookup(word);
+  if(builtIn){
+    const off=typeof window.noraOfflineLookup==='function'?window.noraOfflineLookup(word):null;
+    const vocabLemma=off?.lemma?data.words.find(item=>item.word.toLowerCase()===off.lemma):null;
+    return {word,ipa:builtIn.ipa||'',meaning:builtIn.meaning||'',inVocab:!!vocabLemma,vocabWord:vocabLemma?.word||'',source:builtIn.fromOfflineDict?'offline':'pack',resolved:true};
+  }
+  return {word,ipa:'',meaning:'',inVocab:false,vocabWord:'',source:'none',resolved:false};
+}
+let wordTipPopEl=null,wordTipAnchorEl=null,wordTipSeq=0;
+function getWordTipPopover(){
+  if(!wordTipPopEl){
+    wordTipPopEl=document.createElement('div');
+    wordTipPopEl.id='noraWordPopover';
+    wordTipPopEl.className='word-tip-popover';
+    wordTipPopEl.setAttribute('role','dialog');
+    wordTipPopEl.setAttribute('aria-live','polite');
+    wordTipPopEl.hidden=true;
+    document.body.appendChild(wordTipPopEl);
+    document.addEventListener('click',e=>{
+      if(wordTipPopEl.hidden)return;
+      if(wordTipPopEl.contains(e.target))return;
+      if(e.target.closest('.word-token,.story-word-token,#storyPanel mark,.reader-token,#readerWordBar'))return;
+      hideWordTipPopover();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')hideWordTipPopover()});
+    window.addEventListener('scroll',hideWordTipPopover,{passive:true});
+    window.addEventListener('resize',hideWordTipPopover,{passive:true});
+  }
+  return wordTipPopEl;
+}
+function hideWordTipPopover(){
+  wordTipSeq++;
+  if(wordTipAnchorEl){wordTipAnchorEl.classList.remove('word-tip-active');wordTipAnchorEl=null}
+  if(wordTipPopEl){wordTipPopEl.hidden=true;wordTipPopEl.innerHTML=''}
+}
+function positionWordTipPopover(pop,anchorEl){
+  if(!anchorEl||!anchorEl.isConnected)return;
+  pop.hidden=false;
+  const r=anchorEl.getBoundingClientRect(),pr=pop.getBoundingClientRect();
+  const left=Math.max(12,Math.min(window.innerWidth-pr.width-12,r.left+r.width/2-pr.width/2));
+  let top=r.top-pr.height-10;
+  if(top<12)top=Math.min(window.innerHeight-pr.height-12,r.bottom+10);
+  pop.style.left=Math.round(left)+'px';
+  pop.style.top=Math.round(Math.max(12,top))+'px';
+}
+function showWordTipPopover(anchorEl,rawWord,{speed=0.9,extraWords=[],onResolved=null}={}){
+  const word=cleanWordKey(rawWord);
+  if(!word||!anchorEl)return;
+  const pop=getWordTipPopover(),seq=++wordTipSeq;
+  if(wordTipAnchorEl&&wordTipAnchorEl!==anchorEl)wordTipAnchorEl.classList.remove('word-tip-active');
+  wordTipAnchorEl=anchorEl;
+  wordTipAnchorEl.classList.add('word-tip-active');
+  const renderTip=info=>{
+    const ipaText=info.ipa||'';
+    const meaningText=info.meaning||'离线词库暂未收录';
+    const sourceTag=info.source==='vocab'?'单词本':info.source==='cache'||info.source==='ai'?'AI 词典':info.source==='offline'||info.source==='pack'?'离线词典':'';
+    pop.innerHTML=`<div class="word-tip-head"><div class="word-tip-title"><strong>${escapeHtml(info.word)}</strong>${ipaText?`<span class="word-tip-ipa">${escapeHtml(ipaText)}</span>`:''}</div><div class="word-tip-head-btns"><button type="button" data-tip-speak title="听发音" aria-label="听发音">🔊</button><button type="button" data-tip-close title="关闭" aria-label="关闭">✕</button></div></div><div class="word-tip-meaning">${escapeHtml(meaningText)}</div><div class="word-tip-actions">${info.inVocab?`<button type="button" data-tip-review>✓ 已在单词本 · 去复习</button>`:`<button type="button" data-tip-add>＋ 加入单词本</button>`}<small>${escapeHtml(sourceTag)}</small></div>`;
+    pop.querySelector('[data-tip-speak]').onclick=e=>{e.stopPropagation();speak(info.word,speed)};
+    pop.querySelector('[data-tip-close]').onclick=e=>{e.stopPropagation();hideWordTipPopover()};
+    pop.querySelector('[data-tip-review]')?.addEventListener('click',e=>{e.stopPropagation();hideWordTipPopover();jumpToReviewWord(info.vocabWord||info.word)});
+    pop.querySelector('[data-tip-add]')?.addEventListener('click',async e=>{
+      e.stopPropagation();
+      const btn=e.currentTarget;btn.disabled=true;btn.textContent='添加中…';
+      const result=await noraQuickAddWord(info.word);
+      if(seq!==wordTipSeq||pop.hidden)return;
+      if(result.status==='added'||result.status==='exists'){
+        const fresh=resolveWordTipSync(info.word,extraWords);
+        if(fresh)renderTip(fresh);
+      }else{btn.disabled=false;btn.textContent='＋ 加入单词本'}
+    });
+    positionWordTipPopover(pop,anchorEl);
+  };
+  const info=resolveWordTipSync(word,extraWords);
+  if(!info)return;
+  renderTip(info);
+}
+function jumpToReviewWord(word){const index=todayWords.findIndex(w=>w.word===word);if(index<0){notify('这个词暂时不在复习列表中');return}current=index;flipped=false;renderReview();go('review');$('studyCard').focus({preventScroll:true})}function renderWords(){renderVocabPacks();const today=localDayKey(),q=$('searchWord').value.toLowerCase(),f=$('filterWords').value;const arr=data.words.filter(w=>(w.word+' '+w.meaning+' '+normalizeCollocations(w.collocations).map(c=>c.en+' '+c.zh).join(' ')).toLowerCase().includes(q)&&(f==='all'||(f==='today'?(w.addedDay===today||w.today):f==='known'?w.known:f==='new'?!w.known:f==='due'?isWordDue(w):f.startsWith('pack:')?w.pack===f.slice(5):true)));$('wordListCount').textContent=`${$('filterWords').selectedOptions?.[0]?.textContent||'全部词汇'} · 显示 ${arr.length} 个`;$('wordList').innerHTML=arr.length?arr.map((w)=>`<div class="word-row"><div><strong>${escapeHtml(w.word)}</strong>${w.addedDay===today?'<span class="new-day-tag">今日新增</span>':''}${w.needsEnrich?'<span class="enrich-tag">待补例句</span>':''} <small>${escapeHtml(w.ipa||'')}</small><div class="row-meaning">${escapeHtml(w.meaning||'待补充释义')}${renderCollocChips(w.collocations)}</div></div><div class="row-actions"><button class="soft review-word-button" type="button" data-review-word="${escapeHtml(w.word)}" aria-label="复习 ${escapeHtml(w.word)}">复习 →</button><span class="tiny">${w.lastRating==='again'?'易忘 · 今日':w.lastRating==='fuzzy'?`模糊 · ${daysUntilReview(w)?daysUntilReview(w)+'天后':'今日'}`:w.known?(daysUntilReview(w)?`已记住 · ${daysUntilReview(w)}天后`:'到期复习'):'学习中'}</span><button class="icon-btn" data-play="${escapeHtml(w.word)}" title="听发音">🔊</button>${recordingButtons(`word:${w.word}`,true)}<button class="delete-word" data-delete="${escapeHtml(w.word)}" title="删除这个单词" aria-label="删除 ${escapeHtml(w.word)}">✕</button><button class="icon-btn" data-known="${escapeHtml(w.word)}" title="切换记忆状态">✓</button></div></div>`).join(''):'<div class="empty">没有找到匹配的词汇。</div>';document.querySelectorAll('#wordList .colloc-chip').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.collocEn)});document.querySelectorAll('[data-review-word]').forEach(b=>b.onclick=()=>jumpToReviewWord(b.dataset.reviewWord));document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>speak(b.dataset.play));document.querySelectorAll('[data-known]').forEach(b=>b.onclick=()=>{const w=data.words.find(x=>x.word===b.dataset.known);if(!w)return;w.known=!w.known;w.srsLevel=w.known?2:0;w.nextReviewAt=startOfLocalDay()+SRS_INTERVALS[w.srsLevel]*DAY_MS;w.lastReviewedAt=Date.now();w.lastRating=w.known?'good':'again';save();renderReview();renderWords()});document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteWord(b.dataset.delete))}
+function deleteWord(word){const item=data.words.find(w=>w.word===word);if(!item)return;if(!confirm(`确定删除“${word}”吗？它将从单词本、复习、测试和以后生成的文章中移除。`))return;data.words=data.words.filter(w=>w!==item);todayWords=todayWords.filter(w=>w!==item);dailyWords=dailyWords.filter(w=>w!==item);if(!Array.isArray(data.dismissedWords))data.dismissedWords=[];if(!data.dismissedWords.includes(word.toLowerCase()))data.dismissedWords.push(word.toLowerCase());current=Math.min(current,Math.max(0,todayWords.length-1));flipped=false;activeQuestions=[];$('quizCard').style.display='none';data.reviewWord=todayWords[current]?.word||null;data.reviewIndex=current;save();renderReview();renderWords();$('quizStatus').textContent=`词库共 ${data.words.length} 个词，其中已记住的 ${data.words.filter(w=>w.known).length} 个。每次最多 10 题。`;notify(`已删除 ${word}`)}$('searchWord').oninput=renderWords;$('filterWords').onchange=renderWords;$('showKnownWords').onclick=()=>{$('filterWords').value='known';$('searchWord').value='';go('vocab');$('searchWord').focus({preventScroll:true})};
+let activeQuestions=[];function startQuiz(){const knownOnly=$('knownOnly').checked;let pool=data.words.filter(w=>!knownOnly||w.known);if(pool.length<2){notify('符合条件的词太少，请先添加词汇或取消筛选');return}const type=$('testType').value;activeQuestions=pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length)).map(w=>({...w,kind:type==='mixed'?(Math.random()<.5?'word':'sentence'):type}));quizIndex=0;quizScore=0;$('quizCard').style.display='block';$('quizStatus').textContent='测试进行中';showQuestion();$('quizCard').scrollIntoView({behavior:'smooth',block:'center'})}function showQuestion(){const q=activeQuestions[quizIndex];if(!q){$('quizCount').textContent=`测试完成 · ${quizScore} / ${activeQuestions.length} 正确`;$('quizQuestion').textContent='做得好，复习会让记忆更牢。';$('answers').innerHTML='';$('quizFeedback').textContent='';$('nextQuestion').style.display='none';$('quizStatus').textContent='测试完成';return}const sentence=q.kind==='sentence';$('quizCount').textContent=`第 ${quizIndex+1} / ${activeQuestions.length} 题 · ${sentence?'例句理解':'单词释义'}`;$('quizQuestion').textContent=sentence?q.example:q.word;const correct=sentence?q.translation:q.meaning;const distractors=data.words.filter(w=>w.word!==q.word).sort(()=>Math.random()-.5).slice(0,3).map(w=>sentence?w.translation:w.meaning);const opts=[correct,...distractors].sort(()=>Math.random()-.5);$('answers').innerHTML=opts.map((o,i)=>`<button class="answer" data-answer="${i}">${escapeHtml(o||'（释义待补充）')}</button>`).join('');$('quizFeedback').textContent='';$('nextQuestion').style.display='none';document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);if(opts[Number(b.dataset.answer)]===correct){quizScore++;b.classList.add('correct');$('quizFeedback').textContent='回答正确，太棒了！'}else{b.classList.add('wrong');document.querySelectorAll('[data-answer]').forEach(x=>{if(x.textContent===correct)x.classList.add('correct')});$('quizFeedback').textContent=`正确答案：${correct}`} $('nextQuestion').style.display='inline-block'})}document.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{$('testType').value=b.dataset.quiz;startQuiz()});$('nextQuestion').onclick=()=>{quizIndex++;showQuestion()};
+const renderReviewFilled=renderReview;
+renderReview=function(){const pronBox=$('reviewPronBox');if(pronBox){pronBox.hidden=true;pronBox.innerHTML=''}const empty=!todayWords.length;['speakWord','recordBtn','prevCard','nextCard','shuffleCard','firstCard','resumeCard','againBtn','fuzzyBtn','rememberBtn'].forEach(id=>$(id).disabled=empty);if(empty){$('cardIndex').textContent='暂无单词';$('reviewDueBadge').textContent='暂无到期词';$('wordFace').innerHTML='<div class="empty">单词本里还没有单词，先添加一个吧。</div>';$('reviewRemembered').textContent='0';$('reviewTotal').textContent='0';$('reviewProgressBar').style.width='0%';renderDailySection();updateStats();return}renderReviewFilled()};
+function shuffleStoryItems(items) {
+  const result = [...items];
+  for (let end = result.length - 1; end > 0; end--) {
+    const pick = Math.floor(Math.random() * (end + 1));
+    [result[pick], result[end]] = [result[end], result[pick]];
+  }
+  return result;
+}
+
+function chooseStoryWords(count) {
+  const now=Date.now();
+  const pool = data.words.filter(item => item.word && item.meaning && (!$('storyKnownOnly').checked || item.known));
+  const retry=pool.filter(item=>item.storyRetry),weak=pool.filter(item=>!item.storyRetry&&(item.lastRating==='again'||item.lastRating==='fuzzy'||(Number(item.lapses)||0)>0)),due=pool.filter(item=>!item.storyRetry&&!(item.lastRating==='again'||item.lastRating==='fuzzy'||(Number(item.lapses)||0)>0)&&isWordDue(item,now)),familiar=pool.filter(item=>!item.storyRetry&&!(item.lastRating==='again'||item.lastRating==='fuzzy'||(Number(item.lapses)||0)>0)&&!isWordDue(item,now)&&item.known),other=pool.filter(item=>!retry.includes(item)&&!weak.includes(item)&&!due.includes(item)&&!familiar.includes(item));return [...shuffleStoryItems(retry),...shuffleStoryItems(weak),...shuffleStoryItems(due),...shuffleStoryItems(familiar),...shuffleStoryItems(other)].slice(0,count);
+}
+$('storyKnownOnly').checked = !!data.storyKnownOnly;
+$('storyHint').textContent = defaultStoryHint();
+$('storyKnownOnly').onchange = () => {
+  data.storyKnownOnly = $('storyKnownOnly').checked;
+  save();
+  $('storyHint').textContent = defaultStoryHint();
+};
+function storySelectionError(count, words) {
+  if ($('storyKnownOnly').checked && words.length < count) return `已记住的可用单词只有 ${words.length} 个，至少需要 ${count} 个；请先记住更多单词或减少抽取词数`;
+  if (words.length < 2) return '词库还比较少，请先添加几个词';
+  return '';
+}
+
+const builtInStoryWords = new Set(initialWords.map(item => item.word.toLowerCase()));
+
+function storyMarker(item, occurrence) {
+  return `\uE000${item.word.toLowerCase()}|${occurrence}\uE001`;
+}
+
+function translateStorySentence(sentence, words) {
+  const clean = sentence.trim();
+  const custom = words.find(item => item.translation && item.example && clean.includes(item.example.replace(/[.!?]+$/, '')));
+  if (custom) return `Nora 还加入了英语课笔记中的例句：“${custom.translation}”`;
+  const rules = [
+    [/^Nora’s class had/, 'Nora 的班级只有一周时间，为学校科学之夜准备一个导览工具。'],
+    [/^A .* with the caretaker/, '他们和管理员交流后有了一个实用又有创意的想法：利用简单的技术帮助访客，避免大家在走廊里迷路。'],
+    [/^They wanted the guide/, '他们希望导览工具既高效又容易使用，不过 Nora 坚持安排一位工作人员在旁边随时提供帮助。'],
+    [/^The team used/, '团队谨慎地使用人工智能。'],
+    [/^A small /, '一个小型模型在旧平板电脑上运行，语言模型负责缩短冗长的路线说明，语音助手则把说明朗读出来。'],
+    [/^Their work with/, '机器学习帮助他们整理问题，神经网络负责检查路标照片。'],
+    [/^Their .* contained every room/, '数据集收录了每个房间，算法会从中选择合适的路线。'],
+    [/^When Nora entered/, '当 Nora 输入清晰的提示词并提供足够的语境时，工具便能预测访客的需要、识别房间名称并生成简洁地图。'],
+    [/^Before testing it/, '测试前，他们逐一核对距离，确保路线准确，并准备了可靠的纸质箭头作为备用方案。'],
+    [/^They protected/, '他们注意保护隐私、检查可能存在的偏差，还设置了反馈按钮，让真实访客帮助他们继续改进工具。'],
+    [/^Nora also added/, 'Nora 还加入了英语课笔记中的一个例句。'],
+    [/^On Friday afternoon/, '星期五下午，Nora 和 Leo 在开门前走遍了每一条走廊。'],
+    [/^The first trial/, '第一次测试总体顺利，不过婴儿车无法通过一个狭窄的拐角，嘈杂的体育馆也让一些语音问题难以识别。'],
+    [/^They checked each distance/, '他们再次核对距离，保持路线准确，并把纸质箭头作为可靠的备用方案放在平板旁。'],
+    [/^To protect/, '为了保护隐私，工具不保存姓名。一位轮椅使用者还帮助他们发现路线过度偏向楼梯的问题。'],
+    [/^The .* showed the team/, '访客的反馈让团队知道应该怎样改进地图。'],
+    [/^With better/, '有了更充分的语境，算法能够预测拥挤的走廊，数据集也补充了所有开放的门。'],
+    [/^The revised/, '修改后的模型利用机器学习理解更多问题。'],
+    [/^Its /, '神经网络能够读取手写路标，语言模型让回答更加清楚，语音助手也能在无需打字的情况下生成路线。'],
+    [/^One short/, '只需要一条简短提示，人工智能便真正发挥了作用。'],
+    [/^When the science night began/, '科学之夜开始后，这套简单的技术让队伍高效地向前移动。'],
+    [/^A .* volunteer/, '一位志愿者欢迎仍然需要帮助的访客，友好的交流往往比屏幕更能解决问题。'],
+    [/^A child offered/, '一个孩子为最难辨认的拐角画了一张有创意的图。'],
+    [/^Nora used it/, 'Nora 用这张图解决了舞台附近的问题，然后看着一家人顺利沿着箭头走向星空表演。'],
+    [/^Their final notes/, '他们在最后的记录中写下了有效的方法、仍需注意的地方，以及下一届同学可以继续尝试的办法。'],
+    [/^Nora closed/, '天花板上亮起第一颗星星时，Nora 合上了平板电脑。'],
+    [/^Before going home/, '回家前，Nora 再次复习了这个词，并用当晚的故事重新解释了一遍。']
+  ];
+  return rules.find(([pattern]) => pattern.test(clean))?.[1] || '这句话请结合英文原文和上下文理解。';
+}
+
+function translateStoryParagraphs(paragraphs, words) {
+  return paragraphs.map(paragraph => {
+    const sentences = paragraph.match(/[^.!?]+[.!?]+[””']?/g) || [paragraph];
+    return sentences.map(sentence => translateStorySentence(sentence, words)).join('');
+  });
+}
+
+function buildNaturalStory(words) {
+  const selected = new Map(words.map(item => [item.word.toLowerCase(), item]));
+  const hasAny = keys => keys.some(key => selected.has(key));
+  const include = (keys, sentence) => hasAny(keys) ? sentence : '';
+  const term = (key, fallback, occurrence) => {
+    const item = selected.get(key);
+    return item ? storyMarker(item, occurrence) : fallback;
+  };
+  const first = key => term(key, {
+    'conversation': 'brief meeting', 'creative': 'practical', 'technology': 'equipment',
+    'solve a problem': 'guide visitors', 'efficient': 'easy to use', 'human': 'trained',
+    'artificial intelligence': 'software', 'model': 'program', 'language model': 'writing tool',
+    'voice assistant': 'speaker', 'machine learning': 'pattern matching', 'neural network': 'image reader',
+    'data set': 'room list', 'algorithm': 'route finder', 'prompt': 'question', 'context': 'background information',
+    'predict': 'work out', 'recognize': 'read', 'generate': 'draw', 'accurate': 'correct',
+    'reliable': 'dependable', 'privacy': 'personal information', 'bias': 'unfair routing',
+    'feedback': 'visitor comments', 'improve': 'refine'
+  }[key] || key, 0);
+  const again = key => term(key, {
+    'conversation': 'talk', 'creative': 'colorful', 'technology': 'equipment',
+    'solve a problem': 'fix the issue', 'efficient': 'smooth', 'human': 'student',
+    'artificial intelligence': 'software', 'model': 'program', 'language model': 'writing tool',
+    'voice assistant': 'speaker', 'machine learning': 'pattern matching', 'neural network': 'image reader',
+    'data set': 'room list', 'algorithm': 'route finder', 'prompt': 'question', 'context': 'visual clues',
+    'predict': 'anticipate', 'recognize': 'understand', 'generate': 'create', 'accurate': 'correct',
+    'reliable': 'dependable', 'privacy': 'personal information', 'bias': 'unfair routing',
+    'feedback': 'visitor comments', 'improve': 'refine'
+  }[key] || key, 1);
+
+  const phases = [
+    [
+      `Nora’s class had one week to prepare a guide for the school science night.`,
+      include(['conversation', 'creative', 'technology', 'solve a problem'], `A ${first('conversation')} with the caretaker gave them a ${first('creative')} idea: use simple ${first('technology')} to ${first('solve a problem')} instead of leaving families lost in the hall.`),
+      include(['efficient', 'human'], `They wanted the guide to be ${first('efficient')}, but Nora insisted that a ${first('human')} helper should always be close by.`)
+    ].filter(Boolean),
+    [
+      include(['artificial intelligence', 'model', 'language model', 'voice assistant'], `The team used ${first('artificial intelligence')} carefully. A small ${first('model')} ran on an old tablet, while a ${first('language model')} shortened long directions and a ${first('voice assistant')} read them aloud.`),
+      include(['machine learning', 'neural network', 'data set', 'algorithm'], `Their work with ${first('machine learning')} helped sort questions, and a ${first('neural network')} checked photographs of the signs. Their ${first('data set')} contained every room, and their ${first('algorithm')} chose a route.`),
+      include(['prompt', 'context', 'predict', 'recognize', 'generate'], `When Nora entered a clear ${first('prompt')} with enough ${first('context')}, the guide could ${first('predict')} what a visitor needed, ${first('recognize')} a room name, and ${first('generate')} a simple map.`),
+      include(['accurate', 'reliable', 'privacy', 'bias', 'feedback', 'improve'], `Before testing it, they checked every distance so the directions were ${first('accurate')} and kept paper arrows as a ${first('reliable')} backup. They protected ${first('privacy')}, looked for ${first('bias')}, and added a button for ${first('feedback')} so real visitors could help them ${first('improve')} the guide.`)
+    ].filter(Boolean),
+    [
+      `On Friday afternoon, Nora and Leo walked every hallway before the doors opened. The first trial went well, but a stroller could not pass one narrow corner, and the noisy gym made several spoken questions hard to understand.`
+    ],
+    [
+      include(['accurate', 'reliable', 'privacy', 'bias'], `They checked each distance so the directions stayed ${again('accurate')} and kept paper arrows beside the tablet as a ${again('reliable')} backup. To protect ${again('privacy')}, the guide stored no names, and a wheelchair user helped them notice ${again('bias')} toward routes with stairs.`),
+      include(['feedback', 'improve', 'context', 'algorithm', 'predict', 'data set'], `The ${again('feedback')} showed the team how to ${again('improve')} the map. With better ${again('context')}, the ${again('algorithm')} could ${again('predict')} crowded hallways, and the ${again('data set')} now included every open door.`),
+      include(['model', 'machine learning', 'recognize', 'neural network', 'language model', 'voice assistant', 'generate'], `The revised ${again('model')} used ${again('machine learning')} to ${again('recognize')} more questions. Its ${again('neural network')} read handwritten signs, the ${again('language model')} made the answers clearer, and the ${again('voice assistant')} could ${again('generate')} a route without asking anyone to type.`),
+      include(['prompt', 'artificial intelligence'], `One short ${again('prompt')} was enough, and the ${again('artificial intelligence')} finally felt useful instead of showy.`)
+    ].filter(Boolean),
+    [
+      include(['technology', 'efficient', 'human', 'conversation'], `When the science night began, the simple ${again('technology')} kept the line moving in a ${again('efficient')} way. A ${again('human')} volunteer welcomed anyone who still needed help, and a warm ${again('conversation')} often solved more than the screen could.`),
+      include(['creative', 'solve a problem'], `A child offered a ${again('creative')} drawing for the hardest turn. Nora used it to ${again('solve a problem')} near the stage, then watched a family follow the arrows to the star show.`),
+      `Their final notes described what worked, what still needed attention, and what the next class could try. Nora closed the tablet just as the first stars appeared on the ceiling.`
+    ].filter(Boolean)
+  ];
+
+  const custom = words.filter(item => !builtInStoryWords.has(item.word.toLowerCase()));
+  for (const item of custom) {
+    const example = (item.example || '').trim();
+    const firstMarker = storyMarker(item, 0);
+    const secondMarker = storyMarker(item, 1);
+    if (example && storyWordOffset(example, item.word) >= 0) {
+      const markedExample = example.replace(new RegExp(item.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), firstMarker);
+      phases[1].push(`Nora also added a note from her English class: “${markedExample}”`);
+    } else {
+      phases[1].push(`One extra note on Nora’s screen was labeled ${firstMarker}, with a picture beside it to make the meaning clear.`);
+    }
+    phases[4].push(`Before going home, Nora returned to ${secondMarker} and explained it again in the story of their busy evening.`);
+  }
+
+  // Shuffle independent story beats twice, so the second appearance follows a
+  // different order while the setup, turning point and ending stay coherent.
+  phases[1] = shuffleStoryItems(phases[1]);
+  phases[3] = shuffleStoryItems(phases[3]);
+  const closingIndex = phases[4].findIndex(sentence => sentence.startsWith('Their final notes'));
+  const closing = closingIndex >= 0 ? phases[4].splice(closingIndex, 1)[0] : '';
+  phases[4] = [...shuffleStoryItems(phases[4]), closing].filter(Boolean);
+
+  const paragraphCount = words.length <= 8 ? 2 : words.length <= 16 ? 3 : 5;
+  const paragraphForPhase = phase => Math.min(paragraphCount - 1, Math.floor(phase * paragraphCount / 5));
+  const paragraphSentences = Array.from({length: paragraphCount}, () => []);
+  phases.forEach((sentences, phase) => {
+    paragraphSentences[paragraphForPhase(phase)].push(...sentences);
+  });
+
+  const markerPattern = /\uE000([^|]+)\|(\d)\uE001/g;
+  const highlights = Array.from({length: paragraphCount}, () => []);
+  const paragraphs = paragraphSentences.map((sentences, paragraphIndex) => {
+    const source = sentences.join(' ');
+    let text = '', cursor = 0;
+    for (const match of source.matchAll(markerPattern)) {
+      text += source.slice(cursor, match.index);
+      const item = selected.get(match[1]);
+      if (item) {
+        highlights[paragraphIndex].push({word: item.word, start: text.length});
+        text += item.word;
+      }
+      cursor = match.index + match[0].length;
+    }
+    return text + source.slice(cursor);
+  });
+  return {title: 'The Guide at the School Gate', paragraphs, highlights, translations: translateStoryParagraphs(paragraphs, words)};
+}
+
+function storyWordOffset(text, word) {
+  const haystack = text.toLowerCase();
+  const needle = word.toLowerCase();
+  if (!needle) return -1;
+  let at = haystack.indexOf(needle);
+  while (at >= 0) {
+    const before = text.slice(Math.max(0, at - 1), at);
+    const after = text.charAt(at + word.length);
+    if (!/\w/.test(before) && !/\w/.test(after)) return at;
+    at = haystack.indexOf(needle, at + 1);
+  }
+  return -1;
+}
+
+function composeStory(words) {
+  return buildNaturalStory(shuffleStoryItems(words));
+}
+function drawMarks(text,words){const sorted=[...words].sort((a,b)=>b.word.length-a.word.length);let out='',i=0;while(i<text.length){let match=sorted.find(w=>text.slice(i,i+w.word.length).toLowerCase()===w.word.toLowerCase()&&(i===0||!/\w/.test(text[i-1]))&&(i+w.word.length===text.length||!/\w/.test(text[i+w.word.length])));if(match){out+=`<mark data-word="${escapeHtml(match.word)}">${escapeHtml(text.slice(i,i+match.word.length))}</mark>`;i+=match.word.length}else{out+=escapeHtml(text[i]);i++}}return out}function drawPlannedMarks(text, highlights) {
+  let html = '', cursor = 0;
+  for (const {word, start} of highlights) {
+    const original = text.slice(start, start + word.length);
+    if (start < cursor || original.toLowerCase() !== word.toLowerCase()) continue;
+    html += escapeHtml(text.slice(cursor, start));
+    html += `<mark data-word="${escapeHtml(word)}">${escapeHtml(original)}</mark>`;
+    cursor = start + word.length;
+  }
+  return html + escapeHtml(text.slice(cursor));
+}
+
+function renderStory(words, title, text, saved = false, highlights = null, translations = null) {
+  const paragraphs = Array.isArray(text) ? text : String(text).split(/\n\s*\n/).filter(Boolean);
+  const fullText = paragraphs.join('\n\n');
+  const storyKey = `story:${title}:${words.map(item=>item.word).join('|')}`;
+  const translatedParagraphs = Array.isArray(translations) ? translations : [];
+  currentArticle = {words, title, text: fullText, paragraphs, highlights, translations: translatedParagraphs};
+  articleRead = false;
+  const article = paragraphs.map((p, i) => {
+    // Older records store plain text and lack the exact positions used by new articles.
+    const speaker = p.match(/^([A-Z][a-z]{1,12}):\s+/);
+    const body = speaker ? p.slice(speaker[0].length) : p;
+    let html = Array.isArray(highlights?.[i]) ? drawPlannedMarks(body, highlights[i]) : drawMarks(body, words);
+    html=html.replace(/(<mark\b[^>]*>[\s\S]*?<\/mark>)|([^<]+)/g,(all,mark,text)=>mark||text.replace(/\b[A-Za-z]+(?:['-][A-Za-z]+)*\b/g,word=>`<button type="button" class="story-word-token" data-story-word="${escapeHtml(word)}">${escapeHtml(word)}</button>`));
+    if (speaker) html = `<span class="speaker-tag">${escapeHtml(speaker[1])}</span> ` + html;
+    return `<p>${html}</p>`;
+  }).join('');
+  const translationHtml = translatedParagraphs.length ? translatedParagraphs.map(text=>`<p>${escapeHtml(text)}</p>`).join('') : '<p>这篇旧文章保存时没有生成翻译，请重新生成文章查看全文翻译。</p>';
+  $('storyPanel').innerHTML = `<div class="article-head"><div><h3>${escapeHtml(title)}</h3><span class="subtle">${words.length} 个词汇 · 点击任意单词即可查看音标和中文翻译</span></div><div class="audio-controls"><button class="secondary" id="sendStoryToReader">🎧 送去地道读法</button><button class="secondary" id="storySpeak">▶ 朗读文章</button><button class="secondary" id="storyStop">■ 停止</button>${recordingButtons(storyKey,true)}<button class="secondary" id="translateStory">译 全文翻译</button><button class="soft" id="finishRead">${saved ? '已保存' : '✓ 阅读完成并保存'}</button><button class="secondary" id="exportStoryHtml">⬇ 下载可分享 HTML</button></div></div><div class="article">${article}</div><div class="story-translation" id="storyTranslation" hidden>${translationHtml}</div><div class="lookup" id="wordLookup" style="display:none"></div>`;
+  $('storySpeak').onclick = () => speak(fullText, .95);
+  $('sendStoryToReader').onclick=()=>{const readerText=paragraphs.map(p=>p.replace(/^[A-Z][a-z]{1,12}:\s+/, '')).join('\n\n');$('readerText').value=readerText;go('reader');renderReading(readerText);$('readerOutput').scrollIntoView({behavior:'smooth',block:'start'});notify('已送到地道读法，可逐句练连读和跟读')};
+  $('storyStop').onclick = stopSpeaking;
+  $('translateStory').onclick = () => {const box=$('storyTranslation'),show=box.hidden;box.hidden=!show;$('translateStory').textContent=show?'收起翻译':'译 全文翻译'};
+  $('finishRead').onclick = () => {
+    if (saved) return notify('这篇文章已经保存啦');
+    $('modalBg').classList.add('open');
+  };
+  document.querySelectorAll('#storyPanel .story-word-token').forEach(button=>button.onclick=e=>{
+    e.stopPropagation();
+    const word=button.dataset.storyWord,entry=data.words.find(item=>item.word.toLowerCase()===word.toLowerCase());
+    speak(word);
+    const box=$('wordLookup');box.style.display='flex';
+    const renderLookup=(item,added=false)=>{box.innerHTML=`<div><strong>${escapeHtml(item.word)}</strong> <small>${escapeHtml(item.ipa||'')}</small><p>${escapeHtml(item.meaning||'')}</p></div>${added?'<span class="subtle">已加入单词本</span>':entry?`<button type="button" class="soft" data-lookup-review>去复习</button>`:`<button type="button" class="soft" data-lookup-add>＋ 加入单词本</button>`}`;box.querySelector('[data-lookup-review]')?.addEventListener('click',()=>jumpToReviewWord(entry.word));box.querySelector('[data-lookup-add]')?.addEventListener('click',async()=>{const result=await noraQuickAddWord(word);if(result.status==='added')renderLookup(result.word,true);else if(result.status==='exists'){const found=data.words.find(x=>x.word.toLowerCase()===word.toLowerCase());renderLookup(found)}})};
+    const resolved=resolveWordTipSync(word,words);
+    renderLookup(entry||{word,ipa:resolved?.ipa||'',meaning:resolved?.meaning||'尚未加入单词本'});
+    showWordTipPopover(button,word,{speed:0.95,extraWords:words,onResolved:updated=>renderLookup({word:updated.word,ipa:updated.ipa,meaning:updated.meaning})});
+  });
+  document.querySelectorAll('#storyPanel mark').forEach(mark => {
+    mark.onclick = e => {
+      e.stopPropagation();
+      const key = mark.dataset.word.toLowerCase();
+      const entry = data.words.find(item => item.word.toLowerCase() === key);
+      const w = entry || words.find(item => item.word.toLowerCase() === key);
+      if (!w) return;
+      speak(w.word);
+      if (entry) {
+        entry.storyRetry = true;
+        save();
+      }
+      const box = $('wordLookup');
+      box.style.display = 'flex';
+      box.innerHTML = `<div class="audio-controls"><button class="icon-btn" data-say="${escapeHtml(w.word)}">🔊</button>${recordingButtons(`story-word:${w.word}`,true)}</div><div><strong>${escapeHtml(w.word)}</strong> <small>${escapeHtml(w.ipa)}</small><p>${escapeHtml(w.meaning)}</p></div><span class="subtle">${w.known ? '已记住' : '待巩固'}${entry ? ' · 已加入下次文章优先词汇' : ''}</span>`;
+      box.querySelector('[data-say]').onclick = () => speak(w.word);
+      showWordTipPopover(mark, w.word, { speed: 0.95, extraWords: words });
+    };
+  });
+}
+
+function composeDialogue(words, scene) {
+  const contexts = {daily:'weekend plans and a busy day',ai:'using an AI tool to plan the day',work:'a school project and shared tasks'};
+  const topic = contexts[scene] || contexts.daily;
+  const terms = words.map(w=>w.word);
+  const turns = [];
+  const count = terms.length >= 15 ? 8 : 6;
+  for (let i=0;i<count;i++) {
+    const a=terms[i%terms.length], b=terms[(i+1)%terms.length];
+    const lines = [
+      `Maya: How is your ${topic} going? I tried to ${a} the plan before lunch.`,
+      `Leo: Pretty well. I can ${a} the next step, and ${b} might help too.`,
+      `Maya: That sounds useful. Yesterday I had to ${b} when things changed.`,
+      `Leo: Same here. If we ${a} first, we can save time and stay calm.`,
+      `Maya: Good idea. I will ${b} after class and tell you what works.`,
+      `Leo: Great. We can ${a} again tomorrow and share a better routine.`,
+      `Maya: Let’s keep it simple and check in later.`,
+      `Leo: Deal. I’m glad we made a clear plan.`
+    ];
+    turns.push(lines[i]);
+  }
+  // Ensure every target spelling occurs twice, across distinct turns.
+  words.forEach((w,i)=>{const term=w.word; turns[i%turns.length] += ` I can ${term} today.`; turns[(i+2)%turns.length] += ` We can ${term} tomorrow.`;});
+  return {title:'A Quick Conversation', paragraphs:turns, translations:turns.map(t=>t.replace(/^Maya:/,'Maya：').replace(/^Leo:/,'Leo：').replace(/How is your .+? going\?/,'你最近怎么样？').replace(/I tried to .+?\./,'我试着先处理了一下计划。').replace(/Pretty well\./,'挺顺利的。').replace(/Same here\./,'我也是。').replace(/Good idea\./,'好主意。').replace(/Great\./,'太好了。').replace(/Let’s keep it simple and check in later\./,'我们把事情简单化，晚些再联系。').replace(/Deal\./,'一言为定。'))};
+}
+function createStory() {
+  const count = Number($('storyCount').value);
+  const words = chooseStoryWords(count);
+  const selectionError = storySelectionError(count, words);
+  if (selectionError) {
+    notify(selectionError);
+    return;
+  }
+  const {title, paragraphs, highlights, translations} = composeStory(words);
+  const prio=countStoryPriorityWords(words);
+  for (const item of words) delete item.storyRetry;
+  logStudyAction('stories',1,false);
+  save();
+  renderStory(words, title, paragraphs, false, highlights, translations);
+  $('storyHint').textContent = `本篇共 ${words.length} 个词${prio?`（含 ${prio} 个易忘/到期优先词）`:''}，分 ${paragraphs.length} 段，每个重点词会在后文再次出现。`;
+  $('storyPanel').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function setStoryMode(mode) {
+  activeStoryMode = mode;
+  document.querySelectorAll('.story-mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.storyMode===mode));
+  $('dialogueSceneWrap').hidden=mode!=='dialogue';
+  $('generateStory').textContent={story:'✦ 生成一篇故事',dialogue:'✦ 生成一段对话'}[mode];
+  $('storyHint').textContent={story:defaultStoryHint(),dialogue:'用自然对话复现易忘和到期词'}[mode];
+}
+document.querySelectorAll('.story-mode-btn').forEach(b=>b.onclick=()=>setStoryMode(b.dataset.storyMode));
+$('generateStory').onclick=()=>{if(activeStoryMode==='story')return createStory();const count=Number($('storyCount').value),words=chooseStoryWords(count),err=storySelectionError(count,words);if(err)return notify(err);const result=composeDialogue(words,$('dialogueScene').value),prio=countStoryPriorityWords(words);words.forEach(w=>delete w.storyRetry);logStudyAction('stories',1,false);save();renderStory(words,result.title,result.paragraphs,false,null,result.translations);$('storyHint').textContent=`已生成 ${result.paragraphs.length} 轮对话（优先复现 ${prio} 个易忘/到期词）。`;};$('modalCancel').onclick=()=>$('modalBg').classList.remove('open');$('modalSave').onclick=()=>{if(!currentArticle)return;$('modalBg').classList.remove('open');data.saved.unshift({...currentArticle,created:new Date().toLocaleDateString('zh-CN')});data.saved=data.saved.slice(0,30);currentArticle=null;save();renderSaved();notify('文章已保存到阅读记录')};function renderSaved(){$('savedStories').innerHTML=data.saved?.length?data.saved.map((x,i)=>`<button class="saved-chip" data-saved="${i}">📖 ${escapeHtml(x.title)} · ${escapeHtml(x.created||'已保存')}</button>`).join(''):'<span class="subtle">读完并保存的文章会出现在这里。</span>';document.querySelectorAll('[data-saved]').forEach(b=>b.onclick=()=>{const x=data.saved[Number(b.dataset.saved)];go('stories');renderStory(x.words,x.title,x.paragraphs || x.text,true,x.highlights,x.translations)})}
+const readingExamples = [
+  ["Listen.", "听好了。", "listen"],
+  ["You don’t have to be perfect to start.", "你不必等到完美才开始。", "perfect start"],
+  ["You just have to start.", "你只需要迈出第一步。", "just start"],
+  ["Every day, you’re getting a little bit better, even when it doesn’t feel like it.", "你每天都在一点点进步，即使有时自己感觉不到。", "every day getting little better feel"],
+  ["So don’t give up on yourself.", "所以，别放弃自己。", "don't give up yourself"],
+  ["Keep showing up, keep learning, and keep going.", "坚持参与，坚持学习，继续前进。", "keep showing up learning going"],
+  ["One year from now, you’re gonna be so glad you didn’t quit today.", "一年后，你会很庆幸自己今天没有放弃。", "one year now glad quit today"],
+  ["You’ve got this.", "你能做到。", "got this"],
+  ["Now let’s get to work.", "现在，开始干活吧。", "now work"]
+];
+const sampleText = readingExamples.map(([sentence]) => sentence).join(' ');
+const normalizeReading = text => text.toLowerCase().replace(/[’]/g, "'").trim();
+const sampleByText = new Map(readingExamples.map(example => [normalizeReading(example[0]), example]));
+
+// Each cue has a short spelling for the line and a fuller explanation for the card.
+const wordCues = {
+  listen: ["吞音", "LIS-n", "重读第一音节。字母 t 不发音，s 后轻轻带出 n。"],
+  every: ["吞音", "EV-ree", "日常美式读法常用两个音节。重读 EV，直接接轻短的 ree。"],
+  getting: ["闪音", "GEH-ding", "重读 GEH。中间的 t 可读成闪音 /ɾ/，舌尖轻弹一下，再接 -ing。"],
+  little: ["闪音", "LI-dl", "在一种常见美式读法里，t 轻弹一下，直接滑到词尾的 l。"],
+  better: ["闪音", "BEH-der", "第一音节读重。两个元音中间的 t 可以轻弹成 /ɾ/，第二音节读轻。"],
+  water: ["闪音", "WAH-der", "第一音节读重。美式口语中的 t 可一带而过，听起来接近很轻的 d。"],
+  later: ["闪音", "LAY-der", "重音在 LAY，t 位于重读元音和非重读元音之间，可以轻弹。"],
+  city: ["闪音", "SI-dee", "重音落在第一音节，t 在第二音节前可以读成闪音。"],
+  "you're": ["缩读", "yer", "you are 合成一个音节。在句中不强调时，可轻轻带过。"],
+  "you've": ["缩读", "yoov", "you have 合成一个音节，末尾保留轻短的 v 音。"],
+  "i'm": ["缩读", "aim", "I am 合读成一个音节，末尾双唇轻合，收在 m 音上。"],
+  "we're": ["缩读", "weer", "we are 常合成一个音节，r 接在元音后面。"],
+  "i'll": ["缩读", "ail", "I will 合成一个音节，元音后直接收在 l 音上。"],
+  "we'll": ["缩读", "weel", "we will 合成一个音节，保留词尾的 l。"],
+  "i've": ["缩读", "aiv", "I have 合成一个音节，元音后轻轻接 v。"],
+  "let's": ["缩读", "lets", "let us 表示提议时可以合读成一个音节，词尾连着读出 ts。"],
+  "they're": ["缩读", "thair", "they are 常合成一个音节。"],
+  "he's": ["缩读", "heez", "he is 或 he has 在口语中缩成一个音节，具体意思由上下文判断。"],
+  "she's": ["缩读", "sheez", "she is 或 she has 在口语中缩成一个音节。"],
+  "that's": ["缩读", "thats", "that is 合成一个音节，末尾的 ts 连续带出。"],
+  "there's": ["缩读", "thairz", "there is 合成一个音节，末尾保留轻短的 z 音。"],
+  "can't": ["缩读", "kant", "can not 缩成 can’t。美式口语里末尾的 t 常只做收音，不明显爆破。"],
+  "don't": ["缩读", "dohnt", "do not 缩成 don’t。接辅音时，末尾 t 常不单独爆破。"],
+  "doesn't": ["缩读", "DUHZ-nt", "does not 缩成 doesn’t，第二部分读得短而轻。"],
+  "didn't": ["缩读", "DID-nt", "did not 缩成 didn’t。接辅音时，末尾 t 可以不明显爆破。"],
+  "won't": ["缩读", "wohnt", "will not 缩成 won’t，元音与 want 不同。"],
+  "wouldn't": ["缩读", "WOOD-nt", "would not 缩成 wouldn’t，第二音节很轻。"],
+  "couldn't": ["缩读", "COOD-nt", "could not 缩成 couldn’t，字母 l 不发音。"],
+  "shouldn't": ["缩读", "SHOOD-nt", "should not 缩成 shouldn’t，字母 l 不发音。"],
+  gonna: ["缩读", "GUH-nə", "表示打算做某事时，going to 在随意口语中可缩为 gonna。"],
+  wanna: ["缩读", "WAH-nə", "want to 在随意口语中可缩为 wanna，第二音节短而轻。"],
+  a: ["弱读", "ə", "作冠词且不强调时，嘴巴放松，短短地读一个 ə。"],
+  an: ["弱读", "ən", "作冠词且不强调时，元音读轻，保留词尾的 n。"],
+  the: ["弱读", "thə", "后面接辅音音素时，the 通常读成轻短的 thə。"],
+  can: ["弱读", "kən", "can 作助动词且不强调时，元音常弱化成 ə。否定或强调时要读清楚。"],
+  are: ["弱读", "ər", "are 在句中不强调时常弱化为 ər，并顺势连到前后词。"],
+  was: ["弱读", "wəz", "was 在句中不强调时，元音常弱化为 ə。"],
+  were: ["弱读", "wər", "were 在句中不强调时通常读得短而轻。"],
+  as: ["弱读", "əz", "as 不强调时，元音常弱化成 ə。"],
+  at: ["弱读", "ət", "at 不强调时常读成 ət，重音落在后面的内容词。"],
+  or: ["弱读", "ər", "or 在选择结构中不强调时常弱化为 ər。"],
+  from: ["弱读", "frəm", "不强调来源时，from 的元音可弱化为 ə。"],
+  and: ["弱读", "ən", "在并列成分之间带过时，元音可弱化为 ə，末尾的 d 也可省去。"],
+  of: ["弱读", "əv", "不强调时用轻短的 ə 开头，直接接 v。"],
+  for: ["弱读", "fər", "不强调时将元音读轻，重音通常落在后面的内容词上。"],
+  your: ["弱读", "yər", "your 不强调时常读成轻短的 yər。"],
+  our: ["弱读", "ər", "our 不强调时常压缩成一个轻音节 ər。"],
+  him: ["弱读", "im", "him 位于动词后且不强调时，开头的 h 常变弱或省去。"],
+  her: ["弱读", "ər", "her 位于动词后且不强调时，开头的 h 常变弱或省去。"]
+};
+const phraseCues = {
+  "have to": ["缩读", "HAF-tə", "表示“不得不”时，have 末尾的 v 常读成 f，再接轻短的 tə。"],
+  "has to": ["缩读", "HAS-tə", "has to 在自然语流中常读得紧凑，to 弱读成 tə。"],
+  "want to": ["缩读", "wanna", "后接动作时，两个词在非正式口语里可以读得紧凑，近似 wanna。"],
+  "going to": ["缩读", "gonna", "后面接动词、表示将来或打算时，可以读成 gonna。"],
+  "got to": ["缩读", "GOT-tə", "got to 在快速口语中读得很紧，to 弱读成 tə。"],
+  "used to": ["弱读", "YOOS-tə", "表示过去习惯时，used to 常读成 YOOS-tə，to 很轻。"],
+  "kind of": ["弱读", "KIN-də", "kind of 在随意口语中常压缩成 KIN-də。"],
+  "sort of": ["弱读", "SOR-də", "sort of 在随意口语中常读得紧凑，of 弱化。"],
+  "let me": ["弱化", "LEM-ee", "let me 在快速口语中常连成 LEM-ee，中间的 t 很弱。"],
+  "give me": ["弱化", "GIM-ee", "give me 在快速口语中常读成 GIM-ee。"],
+  "did you": ["音变", "DIJ-oo", "did 的 d 与 you 的 y 相遇，常融合成类似 j 的声音。"],
+  "would you": ["音变", "WOOD-jə", "would 的 d 与 you 的 y 相遇，常融合成 j，you 同时弱读。"],
+  "could you": ["音变", "COOD-jə", "could 的 d 与 you 的 y 相遇，常融合成 j。"],
+  "don't you": ["音变", "DOHN-chə", "don’t 末尾的 t 与 you 的 y 相遇，常融合成 ch。"],
+  "won't you": ["音变", "WOHN-chə", "won’t 末尾的 t 与 you 的 y 相遇，常融合成 ch。"]
+};
+const vowelStart = /^(?:honest|hour|heir|[aeiou])/i;
+const consonantStartExceptions = /^(?:one($|s$)|once|uni(corn|form|que|t|vers)|use|user|usual|euro)/i;
+const startsWithVowelSound = word => vowelStart.test(word) && !consonantStartExceptions.test(word);
+const commonBaseVerbs = new Set(('ask be begin bring build buy call change check choose clean come cook do draw drink drive eat enjoy feel find finish follow forget get give go grow happen have hear help hope improve join keep know learn leave listen live look lose love make meet move need open pay pick plan play practice prepare put rain read remember run say see send share show sing sit sleep speak spend stand start stay stop study take talk teach tell think travel try turn understand use visit wait wake walk want watch win work write').split(' '));
+const functionWords = new Set(('a an the and or but to of for from at as can could should would will was were are is am be been being do does did have has had i you he she it we they me him her us them my your his our their this that these those').split(' '));
+const stopSound = /(?:p|b|t|d|k|g)$/;
+const simpleLinks = new Map([
+  ['give up', 'gi-vup'], ['up on', 'u-pon'], ['like it', 'lai-kit'],
+  ['when it', 'we-nit'], ['take it', 'tay-kit'], ['pick up', 'pi-kup'],
+  ['turn off', 'tur-noff'], ['turn on', 'tur-non'], ['read it', 'ree-ɾit'],
+  ['look at', 'loo-kat'], ['look up', 'loo-kup'], ['put it', 'pu-ɾit'],
+  ['get it', 'ge-ɾit'], ['get up', 'ge-ɾup'], ['it is', 'i-ɾiz'],
+  ['about it', 'ə-bau-ɾit'], ['an apple', 'ən‿apple'], ['showing up', 'showing‿up']
+]);
+
+function linkSound(first, second, pair) {
+  if (!pair) return '';
+  if (simpleLinks.has(pair)) return simpleLinks.get(pair);
+  // Estimate the final sound from spelling for common American-English linking.
+  const silentEEnding = /[bcdfgklmnprstvxz]e$/.test(first.key) && !/^(?:he|she|we|me|be|the)$/.test(first.key);
+  const consonantEnding = silentEEnding || /(?:[bcdfghjklmnpqrstvwxyz]|ng|sh|ch|th|ck)$/.test(first.key);
+  if (!consonantEnding || /^(?:debris|ballet|debut|rapport|faux)$/.test(first.key)) return '';
+  return startsWithVowelSound(second.key) ? first.text + '‿' + second.text : '';
+}
+
+function contextualWordCue(token, previous, next) {
+  if (Object.hasOwn(wordCues, token.key)) {
+    if (token.key === 'the' && next && startsWithVowelSound(next.key)) {
+      return ["弱读", "thee", "the 后面接元音音素时常读成 thee，让两个元音之间更容易衔接。"];
+    }
+    if ((token.key === 'him' || token.key === 'her') && !previous) return null;
+    return wordCues[token.key];
+  }
+  if (/^(?:writer|writing|waiting|meeting|party|pretty|matter|letter|little|bottle|total|totaled)$/.test(token.key)) {
+    return ["美式闪音", token.text.replace(/t/i, 'd'), "美式英语中，重读元音后的 t 位于两个元音之间时，常变成舌尖轻弹的 /ɾ/，听起来接近很轻的 d。"];
+  }
+  if (/^(?:castle|whistle|often|soften|christmas)$/.test(token.key)) {
+    return ["不发音", token.text.replace(/t/i, ''), "这个词里的字母 t 在常见读法中不单独发音。"];
+  }
+  return null;
+}
+
+function contextualBoundaryCue(first, second, pair) {
+  if (!pair) return null;
+  const link = linkSound(first, second, pair);
+  if (link) {
+    if (/[td]$/.test(first.key) && /^(?:a|an|it|is|in|on|at|up|out|over|again)$/.test(second.key)) {
+      return ["闪音 · 连读", link, "词尾的 t 或 d 在轻读元音前常变成美式闪音 /ɾ/，并直接连到下一个词。"];
+    }
+    return ["连读", link, "前一个词以辅音结尾，后一个词以元音音素开头。把辅音顺势带到后面的元音，中间不要停顿。"];
+  }
+  if (stopSound.test(first.key) && !startsWithVowelSound(second.key)) {
+    if (first.key.at(-1) === second.key.at(0)) {
+      return ["辅音合并", `${first.text}‿${second.text}`, "相同或相近的辅音碰在一起时，只保持一次阻塞，再进入下一个词，不要重复爆破。"];
+    }
+    return ["失去爆破", `${first.text.slice(0, -1)}(${first.text.at(-1)})`, "词尾爆破音后面紧接另一个辅音时，先做出口形和收音动作，通常不把爆破声完全放出来。"];
+  }
+  return null;
+}
+
+// IPA-backed General American phonological engine (no arbitrary rule cap; strictly authentic US rules).
+const ALLOWED_3WORD_CHUNKS = new Set(['a lot of', 'kind of a', 'sort of a', 'out of it', 'pick it up', 'figure it out', 'check it out', 'work it out', 'one of the', 'most of the', 'all of a']);
+const GLOTTAL_T_WORDS = new Map([
+  ['important', ['im-POR-ʔn', '美式口语中 t 在鼻音 n 前常发喉塞音 /ʔ/，气在喉部短暂停顿后直接从鼻腔发出 n。']],
+  ['certain', ['SER-ʔn', 't 在 n 前发喉塞音 /ʔ/，不清晰爆破，舌尖直接贴上齿龈出鼻音。']],
+  ['certainly', ['SER-ʔn-lee', '中间 t 发美式喉塞音 /ʔ/，顺接鼻音 n 和轻读的 lee。']],
+  ['mountain', ['MOUN-ʔn', '美式读法里 t 在 n 前常变喉塞音 /ʔ/，听起来像短暂收气后直接出 n。']],
+  ['button', ['BUH-ʔn', '双写 t 在词尾 n 前发喉塞音 /ʔ/，不爆破，直接鼻腔出音。']],
+  ['written', ['RI-ʔn', '美式口语里 t 在 n 前发喉塞音 /ʔ/，收气停顿一下直接接 n。']],
+  ['partner', ['PAR-ʔner', '美式口语中 t 在 n 前常收成喉塞音 /ʔ/，不把 t 单独爆破出来。']],
+  ['sentence', ['SEN-ʔns', 't 在 n 前发轻短的喉塞音 /ʔ/，舌尖顺势滑向后面的 ns。']],
+  ['cotton', ['KAH-ʔn', 't 在 n 前发美式喉塞音 /ʔ/，直接收进鼻音 n。']],
+  ['curtain', ['KER-ʔn', 't 在 n 前发美式喉塞音 /ʔ/，直接收进鼻音 n。']],
+  ['forgotten', ['fər-GAH-ʔn', '重音后的 t 在 n 前发喉塞音 /ʔ/，不爆破。']],
+  ['gotten', ['GAH-ʔn', '美式高频词，t 在 n 前发喉塞音 /ʔ/，顺接鼻音 n。']],
+  ['fitness', ['FIʔ-nəs', 't 后紧接鼻音 n，美式口语常收成喉塞音 /ʔ/，不爆破。']],
+  ['witness', ['WIʔ-nəs', 't 后紧接鼻音 n，美式口语常收成喉塞音 /ʔ/，不爆破。']],
+]);
+const NT_REDUCTION_WORDS = new Map([
+  ['internet', ['IN-ner-net', '美式日常口语中重读音节后的 nt 常弱化省去 t，听起来接近 IN-ner-net。']],
+  ['interview', ['IN-ner-view', '重读音节后的 nt 在美式口语中常弱化省去 t，读得更顺滑。']],
+  ['international', ['in-ner-NA-shə-nl', '美式口语中 inter- 里的 t 常被弱化带过。']],
+  ['twenty', ['TWEN-ee', '美式高频读法中 n 后的 t 常省略不发，直接滑向 ee。']],
+  ['center', ['SEN-ner', '重读元音后的 nt 在自然美式口语里常把 t 弱化带过。']],
+  ['wanted', ['WAH-nid', '美式口语中 n 后的 t 常弱化省去，直接连向 -ed。']],
+  ['printer', ['PRIN-ner', '美式口语中重读后的 nt 常弱化省去 t。']],
+  ['winter', ['WIN-ner', '美式口语中重读后的 nt 常弱化省去 t。']],
+  ['advantage', ['əd-VAN-ij', '美式口语里重读音节后的 nt 常弱化，听起来接近 əd-VAN-ij。']],
+  ['identity', ['ai-DEN-ə-dee', '美式口语里第一个 nt 常弱化带过，后面的 t 轻弹成闪音。']],
+]);
+const CURATED_FLAP_WORDS = new Map([
+  ['creative', ['kree-AY-div', '美式英语中，重读元音后的 t 夹在两个元音之间，常轻弹成闪音 /ɾ/（接近轻 d）。']],
+  ['data', ['DAY-də', '美式口语中，重读元音后的 t 在轻读元音前常变成闪音 /ɾ/，听起来像轻 d。']],
+  ['computer', ['kəm-PYOO-der', '重读元音后的 t 位于两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['ability', ['ə-BI-lə-dee', '词尾 -ty 的 t 在两个元音之间，美式口语常轻弹成闪音 /ɾ/。']],
+  ['community', ['kə-MYOO-nə-dee', '词尾 -ty 的 t 在两个元音之间，美式口语常轻弹成闪音 /ɾ/。']],
+  ['quality', ['KWAH-lə-dee', '词尾 -ty 的 t 在两个元音之间，美式口语常轻弹成闪音 /ɾ/。']],
+  ['opportunity', ['ah-pər-TOO-nə-dee', '词尾 -ty 的 t 夹在两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['native', ['NAY-div', '重读元音后的 t 在非重读元音前，美式口语常读成闪音 /ɾ/。']],
+  ['positive', ['PAH-zə-div', '两个元音之间的 t 在美式口语里常轻弹成闪音 /ɾ/。']],
+  ['automatic', ['aw-də-MA-dik', '非重读音节间的 t 在美式口语中常轻弹成闪音 /ɾ/。']],
+  ['priority', ['prai-OR-ə-dee', '词尾 -ty 的 t 在美式口语中常轻弹成闪音 /ɾ/。']],
+  ['reality', ['ree-A-lə-dee', '词尾 -ty 的 t 在美式口语中常轻弹成闪音 /ɾ/。']],
+  ['activity', ['ak-TI-və-dee', '词尾 -ty 的 t 在美式口语中常轻弹成闪音 /ɾ/。']],
+  ['digital', ['DI-jə-dl', '重读后的 t 在轻读音节前，美式常轻弹成闪音 /ɾ/。']],
+  ['notice', ['NOH-dis', '重读元音后的 t 位于两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['started', ['STAR-did', 'r 和非重读元音之间的 t，美式口语常轻弹成闪音 /ɾ/。']],
+  ['thirty', ['THER-dee', 'r 与元音之间的 t，美式口语常轻弹成闪音 /ɾ/。']],
+  ['forty', ['FOR-dee', 'r 与元音之间的 t，美式口语常轻弹成闪音 /ɾ/。']],
+  ['bottom', ['BAH-dəm', '双写 t 夹在重读与非重读元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['pretty', ['PRI-dee', '双写 t 夹在重读与非重读元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['party', ['PAR-dee', 'r 与元音之间的 t，美式口语常轻弹成闪音 /ɾ/。']],
+  ['meeting', ['MEE-ding', '重读元音后的 t 位于两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['waiting', ['WAY-ding', '重读元音后的 t 位于两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['writing', ['RAI-ding', '重读元音后的 t 位于两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['matter', ['MA-der', '双写 t 夹在两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['letter', ['LE-der', '双写 t 夹在两个元音之间，美式常轻弹成闪音 /ɾ/。']],
+  ['bottle', ['BAH-dl', '美式口语里 t 轻弹一下直接滑到词尾 l。']],
+  ['total', ['TOH-dl', '美式口语里 t 轻弹成闪音 /ɾ/，顺接词尾 l。']],
+]);
+const EXTRA_PHRASE_CUES = {
+  'out of': ['闪音 · 连读', 'OU-dəv', 'out 末尾的 t 在元音前变成美式闪音 /ɾ/，并顺接弱读的 of。'],
+  'lot of': ['闪音 · 连读', 'LAH-dəv', 'lot 末尾的 t 在元音前轻弹成闪音 /ɾ/，连读成 LAH-dəv（随意口语可省 v）。'],
+  'bit of': ['闪音 · 连读', 'BI-dəv', 'bit 末尾的 t 在元音前轻弹成闪音 /ɾ/，直接连向弱读的 of。'],
+  'what a': ['闪音 · 连读', 'WAH-də', 'what 末尾的 t 夹在元音之间，美式常轻弹成闪音并连读 a。'],
+  'not a': ['闪音 · 连读', 'NAH-də', 'not 末尾的 t 在弱读 a 前轻弹成闪音 /ɾ/，合读成 NAH-də。'],
+  'at a': ['闪音 · 连读', 'ə-də', 'at 弱读且词尾 t 在元音前轻弹成闪音，顺滑连向 a。'],
+  'got you': ['音变', 'GOT-chə', 'got 末尾的 t 遇上 you 的 y，美式口语常同化成 ch 音。'],
+  'meet you': ['音变', 'MEE-chə', 'meet 末尾的 t 遇上 you 的 y，常自然同化成 ch 音。'],
+  'let you': ['音变', 'LE-chə', 'let 末尾的 t 遇上 you 的 y，常自然同化成 ch 音。'],
+  'what you': ['音变', 'WAH-chə', 'what 末尾的 t 遇上 you 的 y，美式口语常同化成 ch 音。'],
+  'about you': ['音变', 'ə-BOU-chə', 'about 末尾的 t 遇上 you 的 y，常自然同化成 ch 音。'],
+  'that you': ['音变', 'THA-chə', 'that 末尾的 t 遇上 you 的 y，常自然同化成 ch 音。'],
+  'should you': ['音变', 'SHOOD-jə', 'should 末尾的 d 遇上 you 的 y，常同化成 j 音并弱读 you。'],
+  'told you': ['音变', 'TOHL-jə', 'told 末尾的 d 遇上 you 的 y，常自然同化成 j 音。'],
+  'need you': ['音变', 'NEE-jə', 'need 末尾的 d 遇上 you 的 y，常自然同化成 j 音。'],
+  'glad you': ['音变', 'GLA-jə', 'glad 末尾的 d 遇上 you 的 y，常自然同化成 j 音。'],
+  'miss you': ['音变', 'MI-shoo', 'miss 末尾的 s 遇上 you 的 y，美式口语常自然同化成 sh 音。'],
+  'bless you': ['音变', 'BLE-shoo', 'bless 末尾的 s 遇上 you 的 y，常同化成 sh 音。'],
+  'as you': ['音变', 'a-zhoo', 'as 末尾的 z 遇上 you 的 y，常自然融合为 zh 音。'],
+  'when you': ['弱读 · 连读', 'wen‿yə', 'you 不强调时弱读成 yə，when 末尾的 n 直接顺接过去。'],
+  'if you': ['弱读 · 连读', 'if‿yə', 'you 不强调时弱读成 yə，if 末尾的 f 直接顺接过去。'],
+  'should have': ['缩读', 'SHOO-dəv', '助动词后的 have 不强调时弱读成 əv，d 与 ə 顺滑连读。'],
+  'would have': ['缩读', 'WOO-dəv', '助动词后的 have 不强调时弱读成 əv，d 与 ə 顺滑连读。'],
+  'could have': ['缩读', 'COO-dəv', '助动词后的 have 不强调时弱读成 əv，d 与 ə 顺滑连读。'],
+  'must have': ['缩读', 'MUS-təv', 'have 弱读成 əv，must 末尾的 t 顺接过去。'],
+  'might have': ['缩读', 'MAI-dəv', 'have 弱读成 əv，might 末尾的 t 夹在元音间常轻弹成闪音。'],
+  "don't know": ['缩读', 'dohn-NOH', '美式口语里 don’t 末尾的 t 在 n 前常不爆破或省略，与 know 顺接。'],
+};
+const IPA_VOWEL_CHARS = 'aæɑɒɔəɜɛeɪiɨʊuʌo';
+const IPA_VOWEL_RE = new RegExp(`[${IPA_VOWEL_CHARS}]`);
+const IPA_STOP_RE = /[pbtdkg]$/;
+const HOMORGANIC_PAIRS = new Set(['pb', 'bp', 'td', 'dt', 'kg', 'gk']);
+const CONTINUANT_MERGE_SET = new Set(['s', 'z', 'f', 'v', 'm', 'n', 'l', 'r', 'θ', 'ð', 'ʃ']);
+
+function lookupGeneralAmericanIpa(key) {
+  if (!key) return '';
+  let raw = '';
+  try {
+    if (typeof window !== 'undefined' && typeof window.noraOfflineLookup === 'function') {
+      const off = window.noraOfflineLookup(key);
+      if (off && off.lemma === key && off.ipa) raw = off.ipa;
+    }
+    if (!raw && typeof data !== 'undefined' && Array.isArray(data?.words)) {
+      const hit = data.words.find(w => String(w?.word || '').toLowerCase() === key && w.ipa);
+      if (hit) raw = hit.ipa;
+    }
+    if (!raw && typeof initialWords !== 'undefined' && Array.isArray(initialWords)) {
+      const hit = initialWords.find(w => String(w?.word || '').toLowerCase() === key && w.ipa);
+      if (hit) raw = hit.ipa;
+    }
+  } catch {}
+  if (!raw) return '';
+  // Pick first variant if multiple separated by comma or slash
+  const clean = String(raw).split(/[,;]/)[0].replace(/^[^/]*\/|\/[^/]*$/g, '').replace(/[()\[\]]/g, '').trim();
+  return clean;
+}
+function ipaStartsWithVowel(key) {
+  if (key === 'ai') return true;
+  const ipa = lookupGeneralAmericanIpa(key);
+  if (ipa) {
+    const first = ipa.replace(/^[ˈˌ\s]+/, '');
+    if (!first) return startsWithVowelSound(key);
+    if (first[0] === 'ɚ') return true;
+    return IPA_VOWEL_RE.test(first[0]);
+  }
+  return startsWithVowelSound(key);
+}
+function ipaVowelGlideType(key) {
+  if (/^(?:he|she|we|me|be|the|see|free|my|try|why|by|day|way|say|may|play|stay|ai|i|they)$/.test(key)) return 'y';
+  if (/^(?:to|do|you|who|go|so|no|know|grow|show|slow|how|now|new|too|two|blue|true)$/.test(key)) return 'w';
+  const ipa = lookupGeneralAmericanIpa(key);
+  if (ipa) {
+    const s = ipa.replace(/[ː\s]+$/g, '');
+    if (/(?:eɪ|aɪ|ɔɪ|i|ɪ)$/.test(s)) return 'y';
+    if (/(?:oʊ|aʊ|u|ʊ)$/.test(s)) return 'w';
+    if (IPA_VOWEL_RE.test(s.at(-1) || '')) return 'v';
+    return '';
+  }
+  if (/[bcdfgklmnprstvxz]e$/.test(key)) return '';
+  if (/(?:ee|ay|ey|oy|y)$/.test(key)) return 'y';
+  if (/(?:oo|ow|ew)$/.test(key)) return 'w';
+  return /(?:a|i|o|u)$/.test(key) ? 'v' : '';
+}
+function ipaFinalPhoneme(key) {
+  const ipa = lookupGeneralAmericanIpa(key);
+  if (ipa) {
+    const s = ipa.replace(/[ː\s]+$/g, '');
+    if (/(?:tʃ|dʒ)$/.test(s)) return s.slice(-2);
+    if (s.endsWith('ɚ')) return 'r';
+    return s.at(-1) || '';
+  }
+  if (ipaVowelGlideType(key)) return '';
+  if (/(?:ch|tch)$/.test(key)) return 'tʃ';
+  if (/(?:ge|dge)$/.test(key)) return 'dʒ';
+  if (/(?:sh)$/.test(key)) return 'ʃ';
+  if (/(?:th)$/.test(key)) return 'θ';
+  if (/(?:ng)$/.test(key)) return 'ŋ';
+  if (/(?:ck)$/.test(key)) return 'k';
+  if (/([bcdfgklmnprstvxz])e$/.test(key)) {
+    const c = key.at(-2);
+    if (c === 'c') return 's';
+    if (c === 's' && /(?:use|close|choose|lose|cause|pause|please|wise|rise|these|those)$/.test(key)) return 'z';
+    return c;
+  }
+  if (key.endsWith('s') && key.length > 2 && !/(?:ss|us|is|as|os)$/.test(key)) {
+    return /[ptkf]s$/.test(key) ? 's' : 'z';
+  }
+  if (key.endsWith('ed') && key.length > 3) {
+    if (/[td]ed$/.test(key)) return 'd';
+    if (/(?:p|k|f|s|sh|ch|x)ed$/.test(key)) return 't';
+    return 'd';
+  }
+  return key.at(-1) || '';
+}
+function ipaInitialPhoneme(key) {
+  const ipa = lookupGeneralAmericanIpa(key);
+  if (ipa) {
+    const s = ipa.replace(/^[ˈˌ\s]+/, '');
+    if (/^(?:tʃ|dʒ)/.test(s)) return s.slice(0, 2);
+    return s[0] || '';
+  }
+  if (ipaStartsWithVowel(key)) return '';
+  if (/^ch/.test(key)) return 'tʃ';
+  if (/^sh/.test(key)) return 'ʃ';
+  if (/^th/.test(key)) return 'θ';
+  if (/^(?:kn|gn)/.test(key)) return 'n';
+  if (/^wr/.test(key)) return 'r';
+  if (/^(?:ph)/.test(key)) return 'f';
+  if (/^(?:use|user|usual|uni|euro)/.test(key)) return 'j';
+  if (/^(?:one|once)/.test(key)) return 'w';
+  return key[0] || '';
+}
+function ipaEndsWithConsonant(key) {
+  if (/^(?:debris|ballet|debut|rapport|faux)$/.test(key)) return false;
+  const fin = ipaFinalPhoneme(key);
+  return !!fin && !IPA_VOWEL_RE.test(fin);
+}
+function ipaEndsWithStop(key) {
+  const fin = ipaFinalPhoneme(key);
+  return fin.length === 1 && IPA_STOP_RE.test(fin) ? fin : '';
+}
+function ipaHasWordInternalFlap(key) {
+  if (GLOTTAL_T_WORDS.has(key) || NT_REDUCTION_WORDS.has(key)) return false;
+  if (CURATED_FLAP_WORDS.has(key)) return true;
+  const ipa = lookupGeneralAmericanIpa(key);
+  if (!ipa) return false;
+  // Stressed vowel (+ optional r) + t + unstressed vowel/syllabic l (excluding nt before ən)
+  if (/nt[əɪ]?n/.test(ipa)) return false;
+  return new RegExp(`ˈ[^\\s]*[${IPA_VOWEL_CHARS}ː]r?t(?:[ɪəiɚ]|əl)`).test(ipa);
+}
+function isClauseFinalToken(tokens, idx, sentence) {
+  if (idx >= tokens.length - 1) return true;
+  const between = sentence.slice(tokens[idx].end, tokens[idx + 1].start);
+  return /[.,!?;:…—–\n]/.test(between);
+}
+function buildCvLinkSound(w1, w2, pair, isFlapLink = false) {
+  if (simpleLinks.has(pair)) return simpleLinks.get(pair);
+  const weak2 = w2.key === 'a' ? 'ə' : w2.key === 'an' ? 'ən' : w2.key === 'of' ? 'əv' : w2.text;
+  if (isFlapLink && /^[a-z]+$/.test(w1.key) && w1.key.length >= 2) {
+    const base = w1.text.replace(/[td]e?$/i, '');
+    if (base) return `${base}ɾ‿${weak2}`;
+  }
+  return `${w1.text}‿${weak2}`;
+}
+function isVagueReadingNote(note) {
+  const s = String(note || '').trim();
+  return s.length < 9 || /^(?:注意|正确发音|使用连贯).{0,16}(?:连读|发音)/.test(s) || /(?:无连读|没有连读|不连读)/.test(s);
+}
+function checkTrueBoundary(w1, w2, pair) {
+  if (!pair) return null;
+  if (Object.hasOwn(phraseCues, pair)) {
+    const [type, sound, note] = phraseCues[pair];
+    return { kind: 'phrase', type, sound, note, linking: true };
+  }
+  if (Object.hasOwn(EXTRA_PHRASE_CUES, pair)) {
+    const [type, sound, note] = EXTRA_PHRASE_CUES[pair];
+    return { kind: 'phrase', type, sound, note, linking: true };
+  }
+  const fin1 = ipaFinalPhoneme(w1.key);
+  const init2 = ipaInitialPhoneme(w2.key);
+  const w1Cons = ipaEndsWithConsonant(w1.key);
+  const w2Vowel = ipaStartsWithVowel(w2.key);
+  // 1. H-dropping on unstressed him/her/them after a consonant-ending verb/preposition
+  if (w1Cons && /^(?:him|her|them)$/.test(w2.key) && !/^(?:and|or|but|with|for|to|at|in|on|from|of|by)$/.test(w1.key) || (w1Cons && /^(?:for|with|at|from|of|about|around)$/.test(w1.key) && /^(?:him|her|them)$/.test(w2.key))) {
+    const drop = w2.key === 'him' ? 'im' : w2.key === 'her' ? 'ər' : 'əm';
+    return { kind: 'hdrop', type: '击穿连读', sound: `${w1.text}‿${drop}`, note: `不强调的 ${w2.text} 在口语中常省去开头 h（或 th），前词尾辅音直接顺接过去。`, linking: true };
+  }
+  // 2. True C + V linking (and Flap linking when t/d precedes an unstressed vowel)
+  if (w1Cons && w2Vowel) {
+    const isFlapLink = (fin1 === 't' || fin1 === 'd') && !/[nmlskpf]t$/i.test(w1.key) && !/[nml]d$/i.test(w1.key) && /^(?:a|an|it|is|in|on|at|up|out|over|again|of|about|around|away|into|onto|off|all|us|every|after|always)$/.test(w2.key);
+    const sound = buildCvLinkSound(w1, w2, pair, isFlapLink);
+    if (isFlapLink) {
+      return { kind: 'flap_link', type: '闪音 · 连读', sound, note: `前词尾的 ${fin1} 夹在元音间变成美式闪音 /ɾ/（轻弹舌尖），直接滑向 ${w2.text}。`, linking: true };
+    }
+    const extraWeak = w2.key === 'a' ? '，同时 a 弱读成 ə' : (w2.key === 'an' ? '，同时 an 弱读成 ən' : '');
+    return { kind: 'cv_link', type: '连读', sound, note: `前词以辅音结尾、后词以元音开头，把尾辅音顺滑带入后词${extraWeak}。`, linking: true };
+  }
+  // 3. Palatalization with you/your
+  if (/^(?:you|your|you're|you've)$/.test(w2.key) && /^(?:d|t|s|z)$/.test(fin1)) {
+    const map = { d: ['j', 'd 遇上 you 的 y 常同化成 j 音'], t: ['ch', 't 遇上 you 的 y 常同化成 ch 音'], s: ['sh', 's 遇上 you 的 y 常同化成 sh 音'], z: ['zh', 'z 遇上 you 的 y 常同化成 zh 音'] };
+    const [res, desc] = map[fin1];
+    return { kind: 'assim', type: '音变', sound: `${w1.text}‿(${res})yə`, note: `${w1.text} 末尾的 ${desc}，you 同时弱读成 yə。`, linking: true };
+  }
+  // 4. V + V natural glide (y-glide or w-glide); keep 'the' as its own 'thee' cue so following content words keep internal rules
+  const glide = ipaVowelGlideType(w1.key);
+  if (glide && w2Vowel && w1.key !== 'the') {
+    const gChar = glide === 'y' ? 'y' : (glide === 'w' ? 'w' : '');
+    const weak2 = w2.key === 'a' ? 'ə' : w2.text;
+    const w2HasInternal = GLOTTAL_T_WORDS.has(w2.key) || NT_REDUCTION_WORDS.has(w2.key) || CURATED_FLAP_WORDS.has(w2.key) || ipaHasWordInternalFlap(w2.key);
+    if (gChar) {
+      return { kind: w2HasInternal ? 'vv_glide_single' : 'vv_glide', type: '元音连读', sound: w2HasInternal ? `${w1.text}‿${gChar}` : `${w1.text}‿${gChar}${weak2}`, note: `两个元音相邻时，美式口语会自然带出极轻的 /${gChar}/ 滑音衔接，不要生硬断开。`, linking: true };
+    }
+  }
+  // 5. Unreleased stop / homorganic stop transition / identical continuant merge
+  const stop1 = ipaEndsWithStop(w1.key);
+  if (stop1 && !w2Vowel && init2) {
+    if (stop1 === init2 || HOMORGANIC_PAIRS.has(stop1 + init2)) {
+      const organ = (stop1 === 'p' || stop1 === 'b') ? '双唇先闭合阻塞' : ((stop1 === 't' || stop1 === 'd') ? '舌尖先抵上齿龈阻塞' : '舌后部先阻塞');
+      const desc = stop1 === init2 ? `相同爆破音 /${stop1}/ 相遇，${organ}一次后直接释放进后词，不要发两遍。` : `前词尾 /${stop1}/ 与后词首 /${init2}/ 发音部位相同，/${stop1}/ ${organ}不爆破，直接过渡到 ${w2.text}。`;
+      return { kind: 'stop_merge', type: '失去爆破', sound: `${w1.text.replace(/e$/i, '').slice(0, -1)}(${stop1})‿${w2.text}`, note: desc, linking: false };
+    }
+    return { kind: 'stop_unrel', type: '失去爆破', sound: `${w1.text.replace(/e$/i, '').slice(0, -1)}(${stop1})`, note: `词尾爆破音 /${stop1}/ 后紧接辅音，先做口形收住不放气，顺势进入 ${w2.text}。`, linking: false };
+  }
+  if (fin1 && fin1 === init2 && CONTINUANT_MERGE_SET.has(fin1)) {
+    return { kind: 'cons_merge', type: '辅音合并', sound: `${w1.text}‿${w2.text}`, note: `两个词交界处是相同的 /${fin1}/ 音，合在一起稍微拉长一次即可，不要断开重发。`, linking: true };
+  }
+  return null;
+}
+
+function validateAiRuleCandidate(tokens, sentence, firstIdx, lastIdx, rule) {
+  const spanLen = lastIdx - firstIdx + 1;
+  const w1 = tokens[firstIdx], w2 = tokens[lastIdx];
+  const rawType = String(rule.type || '连读').trim();
+  const sound = String(rule.sound || '').trim().slice(0, 18);
+  const note = String(rule.note || '').trim();
+  if (!sound || !note || spanLen > 3 || /(?:无连读|没有连读|不连读)/.test(note)) return null;
+  const phrase = sentence.slice(w1.start, w2.end);
+  const norm = tokens.slice(firstIdx, lastIdx + 1).map(t => t.key).join(' ');
+  if (spanLen === 3) {
+    if (!ALLOWED_3WORD_CHUNKS.has(norm)) return null;
+    return { first: firstIdx, last: lastIdx, phrase, type: rawType, sound, note, linking: true, source: 'ai' };
+  }
+  if (spanLen === 1) {
+    if (rawType === '连读') return null;
+    const clauseEnd = isClauseFinalToken(tokens, firstIdx, sentence);
+    if (/闪音/.test(rawType)) {
+      if (!ipaHasWordInternalFlap(w1.key) && !/[a-z][td]{1,2}[a-z]/i.test(w1.key)) return null;
+      if (GLOTTAL_T_WORDS.has(w1.key)) {
+        const [gs, gn] = GLOTTAL_T_WORDS.get(w1.key);
+        return { first: firstIdx, last: firstIdx, phrase, type: '喉塞音', sound: gs, note: gn, linking: false, source: 'ai' };
+      }
+      const cur = CURATED_FLAP_WORDS.get(w1.key);
+      return { first: firstIdx, last: firstIdx, phrase, type: '闪音', sound: cur && isVagueReadingNote(note) ? cur[0] : sound, note: cur && isVagueReadingNote(note) ? cur[1] : note, linking: false, source: 'ai' };
+    }
+    if (/喉塞/.test(rawType)) {
+      if (!GLOTTAL_T_WORDS.has(w1.key) && !/t[aeio]?n/.test(w1.key)) return null;
+      return { first: firstIdx, last: firstIdx, phrase, type: '喉塞音', sound, note, linking: false, source: 'ai' };
+    }
+    if (/缩读/.test(rawType)) {
+      if (!w1.key.includes("'") && !Object.hasOwn(wordCues, w1.key)) return null;
+      return { first: firstIdx, last: firstIdx, phrase, type: '缩读', sound, note, linking: false, source: 'ai' };
+    }
+    if (/弱读/.test(rawType)) {
+      if (clauseEnd || (!functionWords.has(w1.key) && !Object.hasOwn(wordCues, w1.key))) return null;
+      const localWord = contextualWordCue(w1, tokens[firstIdx - 1], tokens[firstIdx + 1]);
+      return { first: firstIdx, last: firstIdx, phrase, type: '弱读', sound, note: localWord && isVagueReadingNote(note) ? localWord[2] : note, linking: false, source: 'ai' };
+    }
+    if (/吞音|不发音|失去爆破|音变/.test(rawType)) {
+      return { first: firstIdx, last: firstIdx, phrase, type: rawType, sound, note, linking: false, source: 'ai' };
+    }
+    return null;
+  }
+  // 2-word candidate: must be adjacent with no punctuation break, and must pass General American phonological validation!
+  if (!/^\s+$/.test(sentence.slice(w1.end, w2.start))) return null;
+  const pair = w1.key + ' ' + w2.key;
+  const verified = checkTrueBoundary(w1, w2, pair);
+  if (!verified) return null;
+  // If AI mislabeled a stop+consonant unreleased stop as vowel linking, correct type/sound/note cleanly!
+  if (verified.kind === 'stop_merge' || verified.kind === 'stop_unrel') {
+    const cleanNote = (!/爆破|吞音|收音|阻塞|闭唇|合并/.test(note) || isVagueReadingNote(note)) ? verified.note : note;
+    const cleanSound = !sound.includes('(') ? verified.sound : sound;
+    return { first: firstIdx, last: lastIdx, phrase, type: verified.type, sound: cleanSound, note: cleanNote, linking: false, source: 'ai' };
+  }
+  const cleanNote = isVagueReadingNote(note) ? verified.note : note;
+  const cleanSound = /[^\x20-\x7Eəɪʊɔɑæɛʌɾʔ‿·]/.test(sound) ? verified.sound : sound;
+  return { first: firstIdx, last: lastIdx, phrase, type: verified.type, sound: cleanSound, note: cleanNote, linking: verified.linking, source: 'ai' };
+}
+
+function collectAuthenticLocalRules(tokens, sentence) {
+  const out = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const first = tokens[i], after = tokens[i + 1];
+    const pair = after && /^\s+$/.test(sentence.slice(first.end, after.start)) ? first.key + ' ' + after.key : '';
+    const nextKey = tokens[i + 2]?.key;
+    const clauseEnd = isClauseFinalToken(tokens, i, sentence);
+    const phraseNeedsVerb = pair === 'want to' || pair === 'going to';
+    if (pair && (Object.hasOwn(phraseCues, pair) || Object.hasOwn(EXTRA_PHRASE_CUES, pair)) && (!phraseNeedsVerb || commonBaseVerbs.has(nextKey))) {
+      const [type, sound, note] = Object.hasOwn(phraseCues, pair) ? phraseCues[pair] : EXTRA_PHRASE_CUES[pair];
+      out.push({ first: i, last: i + 1, phrase: sentence.slice(first.start, after.end), type, sound, note, linking: true, source: 'local', weight: 5 });
+      continue;
+    }
+    if (pair) {
+      const b = checkTrueBoundary(first, after, pair);
+      if (b) {
+        const spanTwo = b.kind !== 'stop_unrel' && b.kind !== 'vv_glide_single';
+        out.push({
+          first: i,
+          last: spanTwo ? i + 1 : i,
+          phrase: spanTwo ? sentence.slice(first.start, after.end) : first.text,
+          cardPhrase: pair,
+          type: b.type,
+          sound: b.sound,
+          note: b.note,
+          linking: b.linking,
+          source: 'local',
+          weight: b.kind === 'flap_link' ? 4.8 : (b.kind === 'stop_unrel' ? 3 : 4.5),
+        });
+      }
+    }
+    // Context-aware word-internal rules (never weaken clause-final function words)
+    if (GLOTTAL_T_WORDS.has(first.key)) {
+      const [sound, note] = GLOTTAL_T_WORDS.get(first.key);
+      out.push({ first: i, last: i, phrase: first.text, type: '喉塞音', sound, note, linking: false, source: 'local', weight: 4.65 });
+      continue;
+    }
+    if (NT_REDUCTION_WORDS.has(first.key)) {
+      const [sound, note] = NT_REDUCTION_WORDS.get(first.key);
+      out.push({ first: i, last: i, phrase: first.text, type: '吞音', sound, note, linking: false, source: 'local', weight: 4.6 });
+      continue;
+    }
+    if (CURATED_FLAP_WORDS.has(first.key)) {
+      const [sound, note] = CURATED_FLAP_WORDS.get(first.key);
+      out.push({ first: i, last: i, phrase: first.text, type: '闪音', sound, note, linking: false, source: 'local', weight: 4.4 });
+      continue;
+    }
+    if (ipaHasWordInternalFlap(first.key)) {
+      out.push({ first: i, last: i, phrase: first.text, type: '闪音', sound: first.text.replace(/tt|t/i, 'd'), note: '重读元音后的 t 夹在两个元音之间，美式口语常轻弹成闪音 /ɾ/（接近轻 d）。', linking: false, source: 'local', weight: 4.2 });
+      continue;
+    }
+    if (first.key === 'to' && pair && !clauseEnd) {
+      const vowelNext = ipaStartsWithVowel(after.key);
+      out.push({
+        first: i, last: i, phrase: first.text, type: '弱读',
+        sound: vowelNext ? 'tu' : 'tə',
+        note: vowelNext ? '后接元音时，to 弱读成轻短的 tu 并带轻 w 滑音顺接后词。' : '不强调的 to 在辅音前弱读成轻短的 tə，重音留给后面的实词。',
+        linking: true, source: 'local', weight: 3.5,
+      });
+      continue;
+    }
+    if (pair.startsWith('perfect ') && !ipaStartsWithVowel(after.key)) {
+      out.push({ first: i, last: i, phrase: first.text, type: '失去爆破', sound: 'PER-fek(t)', note: '后接辅音时，perfect 末尾的 t 只做收音不爆破。', linking: false, source: 'local', weight: 3.6 });
+      continue;
+    }
+    if (first.key === "didn't" && pair && !ipaStartsWithVowel(after.key)) {
+      out.push({ first: i, last: i, phrase: first.text, type: '吞音', sound: 'DID-n(t)', note: '后接辅音时，didn’t 末尾的 t 常不爆破，保留鼻音顺接后词。', linking: false, source: 'local', weight: 3.8 });
+      continue;
+    }
+    if (!clauseEnd) {
+      const wordCue = contextualWordCue(first, tokens[i - 1], after);
+      if (wordCue) {
+        const [type, sound, note] = wordCue;
+        out.push({ first: i, last: i, phrase: first.text, type, sound, note, linking: false, source: 'local', weight: /闪音|不发音|缩读|吞音/.test(type) ? 4.1 : 3.2 });
+      }
+    }
+  }
+  return out;
+}
+
+function selectAuthenticReadingRules(tokens, sentence, aiRules) {
+  if (!tokens.length) return new Map();
+  // 1. Keep ALL phonetically verified AI rules (no arbitrary count cap!).
+  const aiVerified = [];
+  if (Array.isArray(aiRules) && aiRules.length) {
+    const usedAi = new Set();
+    for (const rule of aiRules) {
+      const words = String(rule?.phrase || '').match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || [];
+      if (!words.length) continue;
+      const keys = words.map(normalizeReading);
+      for (let i = 0; i <= tokens.length - keys.length; i++) {
+        if (tokens.slice(i, i + keys.length).some((t, j) => usedAi.has(i + j) || t.key !== keys[j])) continue;
+        const cand = validateAiRuleCandidate(tokens, sentence, i, i + keys.length - 1, rule);
+        if (cand) {
+          for (let k = i; k < i + keys.length; k++) usedAi.add(k);
+          aiVerified.push({ ...cand, weight: (cand.last > cand.first ? 5.5 : 4.6) });
+        }
+        break;
+      }
+    }
+  }
+  // 2. Collect ALL authentic IPA-verified General American rules and merge without token overlap (so multi-word rules like "solve a" absorb "a" cleanly without duplicate cards).
+  const localAuthentic = collectAuthenticLocalRules(tokens, sentence);
+  const allCandidates = [...aiVerified, ...localAuthentic];
+  allCandidates.sort((a, b) => (b.weight - a.weight) || ((b.last - b.first) - (a.last - a.first)) || (a.first - b.first));
+  const usedTokens = new Set();
+  const byStart = new Map();
+  for (const cand of allCandidates) {
+    let overlaps = false;
+    for (let k = cand.first; k <= cand.last; k++) {
+      if (usedTokens.has(k)) { overlaps = true; break; }
+    }
+    if (overlaps) continue;
+    for (let k = cand.first; k <= cand.last; k++) usedTokens.add(k);
+    byStart.set(cand.first, cand);
+  }
+  return byStart;
+}
+
+function annotateReading(sentence, example, aiRules = null) {
+  const pattern = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
+  const tokens = Array.from(sentence.matchAll(pattern), match => ({
+    text: match[0], key: normalizeReading(match[0]), start: match.index, end: match.index + match[0].length
+  }));
+  const stress = new Set(example ? example[2].split(' ') : tokens.filter(token => !functionWords.has(token.key)).map(token => token.key));
+  const rising = /\?["”’')\]]*\s*$/.test(sentence) && !/^(?:who|what|when|where|why|how|which)\b/i.test(sentence.trim());
+  const cards = new Map();
+  const chosenByStart = selectAuthenticReadingRules(tokens, sentence, aiRules);
+  let html = '', cursor = 0;
+  for (let index = 0; index < tokens.length; index++) {
+    const first = tokens[index];
+    const picked = chosenByStart.get(index);
+    const lastIdx = picked ? picked.last : index;
+    const last = tokens[lastIdx];
+    const cue = picked ? [picked.type, picked.sound, picked.note] : null;
+    if (picked) {
+      const label = picked.cardPhrase || picked.phrase;
+      cards.set(normalizeReading(label), { phrase: label, cue });
+    }
+    // Keep punctuation, link marks and the tone arrow with their word when lines wrap.
+    const punctuation = sentence.slice(last.end).match(/^[.,!?;:…’”")\]]+/u)?.[0] || '';
+    const gap = sentence.slice(cursor, first.start);
+    html += escapeHtml(gap);
+    const tokenButton = token => '<button type="button" class="reader-token" data-say="' + escapeHtml(token.text) + '">' + escapeHtml(token.text) + '</button>';
+    let face = tokenButton(first);
+    for (let t = index; t < lastIdx; t++) {
+      const between = escapeHtml(sentence.slice(tokens[t].end, tokens[t + 1].start));
+      face += (picked?.linking ? '<span aria-hidden="true" class="reading-mark link-mark">‿</span>' : '') + between + tokenButton(tokens[t + 1]);
+    }
+    face += escapeHtml(punctuation);
+    const classes = ['pron-unit'];
+    if (cue) classes.push('with-rule');
+    if (stress.has(first.key)) classes.push('is-stressed');
+    const end = lastIdx === tokens.length - 1;
+    const outerLink = !!picked?.linking && lastIdx === index && !end;
+    const mark = end ? (rising ? '↗' : '↘') : (outerLink ? '‿' : '');
+    html += '<span class="reading-group"><span class="' + classes.join(' ') + '"><span class="pron-face">' + face + '</span>';
+    if (cue) html += '<span class="pron-under">' + escapeHtml(cue[0] + ' ' + cue[1]) + '</span>';
+    const markClass = mark === '‿' ? 'reading-mark link-mark' : 'reading-mark';
+    html += '</span>' + (mark ? '<span aria-hidden="true" class="' + markClass + '">' + mark + '</span>' : '') + '</span>';
+    cursor = last.end + punctuation.length;
+    index = lastIdx;
+  }
+  return { html: html + escapeHtml(sentence.slice(cursor)), cards: [...cards.values()] };
+}
+
+function ruleBoxes(cards) {
+  return cards.map(({phrase, cue: [type, sound, note]}) =>
+    '<div class="rule-box"><span class="rule-tag">' + escapeHtml(type) + '</span><strong>' +
+    escapeHtml(phrase + ' → ' + sound) + '</strong><div>' + escapeHtml(note) + '</div></div>'
+  ).join('');
+}
+
+function roughTranslate(s){const map={'you':'你','i':'我','we':'我们','they':'他们','he':'他','she':'她','have to':'必须','perfect':'完美','start':'开始','every day':'每天','better':'更好','feel':'感觉','like':'像','give up':'放弃','yourself':'你自己','keep':'继续','learning':'学习','going':'前进','year':'年','from now':'从现在起','glad':'庆幸','quit':'放弃','today':'今天','got this':'你可以的','let us':'让我们','work':'工作','because':'因为','and':'并且','the':'','a':'','an':'','to':'','of':'','in':'在','on':'在','with':'和','is':'是','are':'是','can':'可以','will':'将会','AI':'人工智能','artificial intelligence':'人工智能','model':'模型','data':'数据','learn':'学习','help':'帮助','people':'人们','technology':'技术','makes':'使得','change':'改变','world':'世界','small':'小的','idea':'想法','today':'今天'};let out=s.toLowerCase().replace(/[.,!?]/g,'').split(/\s+/).map(w=>map[w]||'').filter(Boolean).join('');if(out.length<3)return '语境理解：'+s;return out+'。 （简要词义参考，具体翻译请结合上下文。）'}
+let currentReading=null,activePhrase=null;
+function hideReaderWordBar(){hideWordTipPopover();readerResults.querySelectorAll('.selected-phrase').forEach(token=>token.classList.remove('selected-phrase'));const bar=$('readerWordBar');bar.hidden=true;bar.innerHTML='';activePhrase=null}
+function showReaderWordBar(word,tokens=activePhrase){const bar=$('readerWordBar'),found=data.words.find(item=>item.word.toLowerCase()===word.toLowerCase()),tip=resolveWordTipSync(word);bar.hidden=false;const line=tokens?.at(-1)?.closest('.sentence-line'),all=line?[...line.querySelectorAll('.reader-token')]:[],last=all.indexOf(tokens?.at(-1)),next=all[last+1];const append=tokens?.length<5&&!!next;const gloss=tip&&(tip.ipa||tip.meaning)?`<span class="reader-bar-gloss">${escapeHtml([tip.ipa,tip.meaning].filter(Boolean).join(' '))}</span>`:'';bar.innerHTML=`<strong>${escapeHtml(word)}</strong>${gloss}${append?'<button type="button" data-reader-append>＋ 拼后词</button>':''}<button type="button" data-reader-speak>🔊 发音</button>${found?'<button type="button" data-reader-review>✓ 已在单词本 · 去复习</button>':'<button type="button" data-reader-add>＋ 加入单词本</button>'}<button type="button" data-reader-close aria-label="关闭">✕</button>`;bar.querySelector('[data-reader-append]')?.addEventListener('click',e=>{e.stopPropagation();setPhrase([...activePhrase,next])});bar.querySelector('[data-reader-speak]').onclick=()=>speak(word,$('readerSpeed').value);bar.querySelector('[data-reader-review]')?.addEventListener('click',()=>jumpToReviewWord(found.word));bar.querySelector('[data-reader-add]')?.addEventListener('click',async()=>{const result=await noraQuickAddWord(word);if(result.status==='added')showReaderWordBar(word);else if(result.status==='exists')showReaderWordBar(result.word)});bar.querySelector('[data-reader-close]').onclick=hideReaderWordBar}
+function readingAudioControls(sentence,recordingKey){return `<span class="sentence-audio-controls"><button type="button" class="icon-btn" data-read="${escapeHtml(sentence)}" title="朗读这句" aria-label="朗读这句">🔊</button>${recordingButtons(recordingKey,true)}</span>`}
+function renderReading(raw) {
+  hideReaderWordBar();
+  const sentences = raw.match(/[^.!?。！？\n]+(?:[.!?。！？]+[”"’')\]]*)?/g)?.map(s => s.trim()).filter(Boolean) || [];
+  const wholeKey=`reader:all:${raw}`;$('recordReaderAll').dataset.recordKey=wholeKey;$('replayReaderAll').dataset.replayKey=wholeKey;syncReplayButtons(wholeKey);
+  $('readerResults').innerHTML = sentences.map(sentence => {
+    const example = sampleByText.get(normalizeReading(sentence));
+    const reading = annotateReading(sentence, example);
+    const translation = example ? example[1] : roughTranslate(sentence);
+    const recordingKey=`reader:sentence:${sentence}`;
+    return '<section class="reader-sentence"><div class="sentence-line" lang="en-US">' + reading.html +
+      readingAudioControls(sentence,recordingKey) + '</div><div class="gloss">' + escapeHtml(translation) + '</div>' +
+      (reading.cards.length ? '<div class="rules-list">' + ruleBoxes(reading.cards) + '</div>' : '') + '</section>';
+  }).join('');
+  currentReading={kind:'local',text:raw};
+}
+function renderAiReadingLine(item){
+  const reading=annotateReading(item.sentence,null,item.rules||[]),key=`reader:sentence:${item.sentence}`;
+  return `<section class="reader-sentence"><div class="sentence-line" lang="en-US">${reading.html}${readingAudioControls(item.sentence,key)}</div><div class="gloss">${escapeHtml(item.translation||'')}</div>${reading.cards.length?`<div class="rules-list">${ruleBoxes(reading.cards)}</div>`:''}</section>`;
+}
+function renderAiReading(raw,result){
+  hideReaderWordBar();
+  if(!Array.isArray(result?.sentences)||!result.sentences.length||result.sentences.some(item=>typeof item.sentence!=='string'))throw new Error('保存的地道读法内容不完整');
+  $('readerResults').innerHTML=result.sentences.map(renderAiReadingLine).join('');
+  const wholeKey=`reader:all:${raw}`;
+  $('recordReaderAll').dataset.recordKey=wholeKey;
+  $('replayReaderAll').dataset.replayKey=wholeKey;
+  syncReplayButtons(wholeKey);
+  currentReading={kind:'ai',text:raw,result};
+}
+function renderSavedReadings(){
+  const items=Array.isArray(data.savedReadings)?data.savedReadings:[];
+  $('savedReadings').innerHTML=items.length?items.map((item,index)=>{
+    const title=String(item.text||'').replace(/\s+/g,' ').slice(0,55)||'无标题';
+    const date=new Date(item.created||Date.now()).toLocaleDateString('zh-CN');
+    return `<div class="saved-reading-row"><button class="saved-chip" data-open-reading="${index}" title="${escapeHtml(title)}">📖 ${escapeHtml(title)} · ${escapeHtml(date)}</button><button class="delete-word" data-delete-reading="${index}" title="删除这条记录" aria-label="删除 ${escapeHtml(title)}">✕</button></div>`;
+  }).join(''):'<span class="subtle">保存后的发音标注、翻译和讲解会出现在这里。</span>';
+}
+$('saveReading').onclick=()=>{
+  const text=$('readerText').value.trim();
+  if(!currentReading||!text||text!==currentReading.text){notify('请先分析当前英文，再保存本次解读');return}
+  const previous=Array.isArray(data.savedReadings)?data.savedReadings:[];
+  const entry={...currentReading,voiceURI:data.voiceURI,speed:$('readerSpeed').value,created:Date.now()};
+  data.savedReadings=[entry,...previous].slice(0,30);
+  try{save()}catch(error){data.savedReadings=previous;console.error(error);notify('保存失败：浏览器存储空间不足');return}
+  renderSavedReadings();
+  notify('地道读法已保存，之后可直接打开');
+};
+$('savedReadings').onclick=event=>{
+  const remove=event.target.closest('[data-delete-reading]');
+  if(remove){
+    const index=Number(remove.dataset.deleteReading);
+    const item=data.savedReadings?.[index];
+    if(!item||!confirm('确定删除这条已保存的地道读法吗？'))return;
+    data.savedReadings.splice(index,1);
+    save();renderSavedReadings();notify('已删除保存记录');return;
+  }
+  const open=event.target.closest('[data-open-reading]');
+  if(!open)return;
+  const item=data.savedReadings?.[Number(open.dataset.openReading)];
+  if(!item||typeof item.text!=='string')return;
+  try{
+    $('readerText').value=item.text;
+    if(item.kind==='ai')renderAiReading(item.text,item.result);
+    else renderReading(item.text);
+    if(item.speed)$('readerSpeed').value=item.speed;
+    if(item.voiceURI!==undefined){data.voiceURI=item.voiceURI;populateVoices();save()}
+    $('readerOutput').scrollIntoView({behavior:'smooth',block:'start'});
+    notify('已打开保存的地道读法');
+  }catch(error){console.error(error);notify('这条保存记录无法打开')}
+};
+const readerResults = $('readerResults');
+const toggleReaderRules=$('toggleReaderRules');
+toggleReaderRules.onclick=()=>{const expanded=readerResults.classList.toggle('rules-collapsed')===false;toggleReaderRules.textContent=expanded?'收起全部讲解':'展开全部讲解';toggleReaderRules.setAttribute('aria-expanded',String(expanded))};
+let readerSelectionTimer;
+function setPhrase(tokens, say = true) {
+  readerResults.querySelectorAll('.selected-phrase').forEach(t => t.classList.remove('selected-phrase'));
+  tokens.forEach(t => t.classList.add('selected-phrase'));
+  activePhrase = tokens;
+  const phrase = tokens.map(t => t.dataset.say).join(' ');
+  showReaderWordBar(phrase, tokens);
+  if (tokens[0]) {
+    showWordTipPopover(tokens[0], phrase, {
+      speed: $('readerSpeed').value,
+      onResolved: () => {
+        if (activePhrase && activePhrase[0] === tokens[0]) showReaderWordBar(phrase, tokens);
+      },
+    });
+  }
+  if (say) speak(phrase, $('readerSpeed').value);
+}
+readerResults.onclick = event => {
+  const button = event.target.closest('button[data-say],button[data-read]');
+  if (!button) return;
+  if (button.classList.contains('reader-token')) {
+    const line = button.closest('.sentence-line');
+    if (event.shiftKey && activePhrase?.length && activePhrase[0].closest('.sentence-line') === line) {
+      const all = [...line.querySelectorAll('.reader-token')];
+      const a = all.indexOf(activePhrase[0]), b = all.indexOf(button);
+      if (a >= 0 && b >= 0) {
+        const span = all.slice(Math.min(a, b), Math.max(a, b) + 1);
+        if (span.length > 5) notify('短语最多 5 个词');
+        else setPhrase(span, true);
+        event.preventDefault();
+        return;
+      }
+    }
+    setPhrase([button], true);
+    return;
+  }
+  speak(button.dataset.say || button.dataset.read, $('readerSpeed').value);
+};
+function updateReaderSelection() {
+  clearTimeout(readerSelectionTimer);
+  readerSelectionTimer = setTimeout(() => {
+    const sel = getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
+    const line = anchorEl?.closest('.sentence-line');
+    if (!line || !readerResults.contains(line)) return;
+    const range = sel.getRangeAt(0);
+    const tokens = [...line.querySelectorAll('.reader-token')].filter(t => {
+      try { return sel.containsNode(t, true) && range.intersectsNode(t); } catch { return false; }
+    });
+    if (tokens.length && tokens.length <= 5) setPhrase(tokens, false);
+  }, 100);
+}
+readerResults.addEventListener('mouseup', updateReaderSelection);
+readerResults.addEventListener('touchend', updateReaderSelection);
+document.addEventListener('selectionchange', () => {
+  const node = getSelection()?.anchorNode;
+  if (node && readerResults.contains(node)) updateReaderSelection();
+});
+$('analyzeReader').onclick = () => {
+  const raw = $('readerText').value.trim();
+  if (raw) renderReading(raw);
+  else notify('先粘贴或输入一段英文');
+};
+$('playAllReader').onclick = () => {
+  const raw = $('readerText').value.trim();
+  if (raw) speak(raw, $('readerSpeed').value);
+  else notify('先输入一段英文');
+};
+$('pauseAllReader').onclick = toggleSpeakingPause;
+$('readerText').value = sampleText;
+renderReading(sampleText);
+$('tryGoogleVoice').onclick = async () => {
+  if (!('speechSynthesis' in window)) {
+    notify('当前浏览器不支持设备语音');
+    return;
+  }
+  const findVoice = () => speechSynthesis.getVoices().find(voice =>
+    /^en[-_]US$/i.test(voice.lang) && /Google US English/i.test(voice.name));
+  let voice = findVoice();
+  if (!voice) {
+    await new Promise(resolve => {
+      const done = () => { speechSynthesis.removeEventListener('voiceschanged', done); resolve(); };
+      speechSynthesis.addEventListener('voiceschanged', done);
+      setTimeout(done, 1200);
+    });
+    voice = findVoice();
+  }
+  if (!voice) {
+    setVoiceStatus('当前浏览器没有提供 Google US English；请选用列表中可用的发音人。');
+    notify('当前浏览器没有 Google US English');
+    return;
+  }
+  stopSpeaking(false);
+  data.voiceURI = voice.voiceURI;
+  populateVoices();
+  save();
+  setVoiceStatus(`已选用 ${voice.name} · ${voice.localService ? '本地' : '浏览器远程'}语音`);
+  notify(`正在试听 ${voice.name}`);
+  speak('Hello! Let us learn English together, one step at a time.', $('readerSpeed').value);
+};
+
+function renderVocabPacks(){const panel=$('vocabPacksPanel');if(!panel)return;panel.innerHTML='<strong>内置词包 · 一键导入</strong>'+NORA_VOCAB_PACKS.map(p=>{const have=new Set(data.words.map(w=>w.word.toLowerCase())),count=p.words.filter(w=>have.has(w.word.toLowerCase())).length,done=count===p.words.length;return `<div class="pack-card"><div>${p.icon} <b>${escapeHtml(p.name)}</b><div class="subtle">${escapeHtml(p.description)}</div><small>已导入 ${count} / ${p.words.length}</small></div><button type="button" class="soft" data-import-pack="${escapeHtml(p.id)}" ${done?'disabled':''}>${done?'✓ 已全部导入':'＋ 一键导入'}</button></div>`}).join('');panel.querySelectorAll('[data-import-pack]').forEach(b=>b.onclick=()=>{const p=NORA_VOCAB_PACKS.find(x=>x.id===b.dataset.importPack),have=new Set(data.words.map(w=>w.word.toLowerCase())),today=localDayKey();let added=0;const skipped=p.words.length-p.words.filter(w=>!have.has(w.word.toLowerCase())).length;p.words.forEach((w,idx)=>{if(have.has(w.word.toLowerCase()))return;const item={...w,collocations:normalizeCollocations(w.collocations),known:false,today:false,addedDay:today,custom:false,dailySeen:false,srsLevel:0,lapses:0,nextReviewAt:startOfLocalDay(),pack:p.id,added:Date.now()+idx};data.words.push(item);todayWords.push(item);if(Array.isArray(data.dismissedWords))data.dismissedWords=data.dismissedWords.filter(k=>k!==w.word.toLowerCase());added++});save();renderReview();renderWords();renderVocabPacks();$('quizStatus').textContent=`词库共 ${data.words.length} 个词，其中已记住的 ${data.words.filter(w=>w.known).length} 个。每次最多 10 题。`;notify('已导入 '+added+' 个新词'+(skipped?'（跳过 '+skipped+' 个已有词）':''))})}
+
+function renderReadingLibrary(filter='all'){document.querySelectorAll('[data-reading-filter]').forEach(b=>b.classList.toggle('active',b.dataset.readingFilter===filter));const host=document.getElementById('readingLibraryList');if(!host)return;host.className='reading-lib-list';host.innerHTML=window.NORA_READING_SAMPLES.filter(x=>filter==='all'||x.category===filter).map(x=>`<article class="reading-lib-card" data-reading-id="${escapeHtml(x.id)}"><h4>${escapeHtml(x.title)}</h4><p>${escapeHtml(x.tip)}</p><button type="button" data-load-reading="${escapeHtml(x.id)}">载入练习</button></article>`).join('');const loadSample=id=>{const sample=window.NORA_READING_SAMPLES.find(x=>x.id===id);if(!sample)return;logStudyAction('readings',1,true);$('readerText').value=sample.text;renderAiReading(sample.text,{sentences:sample.sentences.map(s=>({sentence:s.sentence,translation:s.translation,rules:[]}))});$('readerOutput').scrollIntoView({behavior:'smooth',block:'start'});notify('已载入范文（含地道中文翻译），可直接跟读')};host.querySelectorAll('[data-load-reading]').forEach(b=>b.onclick=e=>{e.stopPropagation();loadSample(b.dataset.loadReading)});host.querySelectorAll('[data-reading-id]').forEach(card=>card.onclick=e=>{if(!e.target.closest('button'))loadSample(card.dataset.readingId)})}document.querySelectorAll('[data-reading-filter]').forEach(b=>b.onclick=()=>renderReadingLibrary(b.dataset.readingFilter));renderReadingLibrary();document.getElementById('freeResourcesList').innerHTML='<div class="resource-groups">'+window.NORA_FREE_RESOURCES.map(g=>`<section class="resource-group"><h4>${escapeHtml(g.title)}</h4>${g.links.map(x=>`<a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.name)}<small>${escapeHtml(x.desc)}</small></a>`).join('')}</section>`).join('')+'</div>';
+function init(){const d=new Date();$('todayLabel').textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});$('streak').textContent=Math.max(1,Math.min(18,Math.floor((data.seen||0)/3)+1));$('quizStatus').textContent=`词库共 ${data.words.length} 个词，其中已记住的 ${data.words.filter(w=>w.known).length} 个。每次最多 10 题。`;renderReview();renderWords();renderVocabPacks();renderSaved();renderSavedReadings();localStorage.setItem('noraStudyV1',JSON.stringify(data));}init();
+</script><script src="live_poster.js"></script><script src="offline_review.js?v=public1"></script><script src="live_recap.js"></script></body></html>

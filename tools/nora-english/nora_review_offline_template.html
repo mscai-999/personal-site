@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8059c1">
+<title>__NORA_PACK_TITLE__ · Nora 离线复习</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ff;color:#332344;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",Arial,sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+button,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{width:min(100% - 24px,450px);margin:16px auto calc(36px + env(safe-area-inset-bottom,0px))}
+.top{text-align:center;margin-bottom:14px}
+.top h1{margin:0;font-size:21px;color:#3c2a50}
+.top p{margin:5px 0 0;font-size:12px;color:#887a99}
+.banner{padding:9px 12px;border-radius:12px;background:#f2e5fb;color:#8059c1;text-align:center;font-size:12px;font-weight:700;margin-bottom:11px}
+.progressline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;color:#8c7c9a;font-size:12px;margin-bottom:7px}
+.due-badge{font-size:11px;color:#8059c1;background:#f5ecfb;border-radius:99px;padding:3px 8px;font-weight:700;white-space:nowrap}
+.track{height:7px;background:#f0e9f6;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.track span{display:block;height:100%;width:0;background:#9b77d0;border-radius:99px;transition:width .25s}
+.study-card{background:#fff;border:1px solid #eddef5;border-radius:25px;box-shadow:0 12px 28px #9a64cd18;padding:18px 18px 15px;min-height:290px;display:flex;flex-direction:column;cursor:pointer;user-select:none}
+.word-face{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:6px 0}
+.word-face h3{font:700 37px Arial,sans-serif;letter-spacing:-.7px;color:#8059c1;margin:4px 0 7px;line-height:1.2;overflow-wrap:anywhere}
+.ipa{font:19px Georgia,serif;color:#75667d}
+.word-meaning{font-size:22px;font-weight:700;color:#8059c1;margin:0 0 11px}
+.sentence{font:18px/1.7 Georgia,serif;margin:5px 0;color:#393145;overflow-wrap:anywhere}
+.translation{font-size:13px;color:#897b93;line-height:1.65;margin-top:4px}
+.word-token{border:0;background:transparent;padding:0 1px;color:inherit;border-bottom:1px dotted #c5b4d6}
+.word-token:hover{color:#8059c1}
+.colloc-front-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 14px;width:100%}
+.colloc-flip{perspective:800px;border:0;padding:0;background:transparent;max-width:100%}
+.colloc-flip-inner{display:grid;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.colloc-flip.is-flipped .colloc-flip-inner{transform:rotateX(180deg)}
+.colloc-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.colloc-front{background:#f3eafa;color:#734cb5;border:1px solid #e4d3f5}
+.colloc-back{background:#8059c1;color:#fff;border:1px solid #8059c1;transform:rotateX(180deg)}
+.card-bottom{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+.audio-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.icon-btn{width:44px;height:44px;border:0;border-radius:50%;color:#fff;background:linear-gradient(145deg,#df94d1,#a271d6);box-shadow:0 4px 12px #a879cf3d;font-size:18px}
+.icon-btn:disabled{opacity:.38;cursor:not-allowed}
+.icon-btn.recording-now{background:#d34c69}
+.speed{background:#fff;border:1px solid #eadcf2;color:#8059c1;border-radius:99px;padding:8px 11px;font-size:12px;font-weight:700}
+.card-hint{font-size:12px;color:#9689a0}
+.review-controls{display:flex;justify-content:center;gap:8px;margin:13px 0 10px}
+.review-controls button{flex:1;border:0;border-radius:99px;padding:10px 10px;background:#f1e6fa;color:#8059c1;font-weight:700;font-size:13px}
+.review-controls .primary{background:#8059c1;color:#fff}
+.remember-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.srs-btn{border-radius:14px;padding:10px 8px;font-weight:700;font-size:13px}
+.srs-btn small{font-size:10px;opacity:.84;display:block;margin-top:2px;font-weight:600}
+.srs-again{background:#fff0f4;color:#c03b60;border:1px solid #f4cdd8}
+.srs-fuzzy{background:#f5ecfb;color:#7c52bd;border:1px solid #e4d2f4}
+.srs-good{background:#69b7a0;color:#fff;border:0}
+.panel{background:#fff;border:1px solid #eddef5;border-radius:18px;padding:14px 15px;margin-top:12px;box-shadow:0 2px 8px #8059c109}
+.panel h2{margin:0 0 6px;font-size:14px;color:#70548d}
+.subtle{margin:0;font-size:12px;color:#887a99;line-height:1.55}
+.sync-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sync-actions button{flex:1;min-width:130px;border:0;border-radius:99px;padding:10px 12px;font-weight:700;font-size:12px;background:#f1e6fa;color:#8059c1}
+.sync-actions button.primary{background:#8059c1;color:#fff}
+.sync-details{margin-top:9px;font-size:12px;color:#8059c1}
+.sync-details summary{cursor:pointer;font-weight:700}
+.sync-details textarea{width:100%;min-height:76px;margin-top:8px;padding:9px;border:1px solid #eddef5;border-radius:11px;background:#faf7fd;color:#443350;font-size:11px;word-break:break-all}
+.add-word-details{margin-top:12px}
+.add-word-details summary{cursor:pointer;font-weight:700;color:#8059c1;font-size:13px}
+.add-word-form{display:grid;gap:7px;margin-top:9px}
+.add-word-form input{width:100%;padding:9px 11px;border:1px solid #eddef5;border-radius:11px;background:#faf7fd;color:#332344;font-size:12px}
+.add-word-form button{border:0;border-radius:99px;padding:10px 12px;background:#8059c1;color:#fff;font-weight:700;font-size:12px}
+.example-add-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#70548d}
+.example-add-bar button{border:0;border-radius:99px;background:#f1e6fa;color:#8059c1;padding:4px 9px;font-size:11px;font-weight:700}
+.word-nav-details{margin-top:12px}
+.word-nav-details summary{cursor:pointer;font-weight:700;color:#8059c1;font-size:12px}
+.word-mini-list{margin-top:8px;display:grid;gap:6px}
+.word-mini-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:11px;background:#fcfaff;border:1px solid #efe5f6;font-size:12px}
+.word-mini-row.active{border-color:#8059c1;background:#f5ecfb}
+.word-mini-row small{display:block;color:#897b93;font-size:10px}
+.word-mini-row button{border:0;border-radius:99px;background:#f1e6fa;color:#8059c1;padding:4px 9px;font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#63418c;color:#fff;padding:10px 16px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{margin-top:16px;text-align:center;font-size:11px;color:#9a8ba4;line-height:1.6}
+@media(max-width:390px){.study-card{padding:15px}.word-face h3{font-size:33px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>Nora 离线复习卡片</h1>
+    <p id="packSubtitle">__NORA_PACK_TITLE__</p>
+  </header>
+  <div class="banner" id="audioBadge">离线卡片已就绪 · 点击卡片翻面，点击短语翻看中文</div>
+  <div class="progressline">
+    <span id="cardIndex">第 1 / 1 个</span>
+    <span id="reviewSummary">已记住 <b>0</b> / 0</span>
+    <span id="dueBadge" class="due-badge">待复习 0</span>
+  </div>
+  <div class="track"><span id="progressBar"></span></div>
+
+  <div class="study-card" id="studyCard" tabindex="0">
+    <div class="word-face" id="wordFace"></div>
+    <div class="card-bottom">
+      <div class="audio-controls">
+        <button type="button" class="icon-btn" id="speakBtn" title="播放发音">🔊</button>
+        <button type="button" class="icon-btn" id="recordBtn" title="录音跟读">🎙</button>
+        <button type="button" class="icon-btn" id="replayBtn" title="回放录音" disabled>↻</button>
+        <select class="speed" id="speedSel" aria-label="朗读语速">
+          <option value="0.75">0.75×</option>
+          <option value="0.9">0.9×</option>
+          <option value="1">1×</option>
+          <option value="1.15">1.15×</option>
+          <option value="1.3">1.3×</option>
+        </select>
+      </div>
+      <span class="card-hint" id="cardHint">点击卡片翻面看中文</span>
+    </div>
+  </div>
+
+  <div class="review-controls">
+    <button type="button" id="prevBtn">上一个</button>
+    <button type="button" id="shuffleBtn">打乱顺序</button>
+    <button type="button" class="primary" id="nextBtn">下一个</button>
+  </div>
+  <div class="remember-row">
+    <button type="button" class="srs-btn srs-again" id="againBtn"><span>忘了</span><small>今天重来</small></button>
+    <button type="button" class="srs-btn srs-fuzzy" id="fuzzyBtn"><span>模糊</span><small>1 天后</small></button>
+    <button type="button" class="srs-btn srs-good" id="goodBtn"><span>熟悉</span><small id="goodHint">3 天后</small></button>
+  </div>
+
+  <details class="panel add-word-details" id="addWordPanel">
+    <summary>➕ 离线随手记新词（同步回电脑自动入单词本）</summary>
+    <div class="add-word-form">
+      <input id="offlineNewWord" placeholder="输入英文单词或短语，例如 figure out" autocomplete="off">
+      <input id="offlineNewMeaning" placeholder="中文释义（留空将自动查内置离线词典，或回电脑补全）">
+      <input id="offlineNewExample" placeholder="例句或备注（可选）">
+      <button type="button" id="addOfflineWordBtn">＋ 加入离线复习并等待同步回电脑</button>
+    </div>
+  </details>
+
+  <section class="panel" id="syncPanel">
+    <h2>📤 同步复习进度回电脑</h2>
+    <p class="subtle" id="syncStatus">本次尚未打分；复习完后点下方按钮复制同步码，回到电脑端粘贴即可无损合并进度。</p>
+    <div class="sync-actions">
+      <button type="button" class="primary" id="copySyncBtn">📋 一键复制同步码</button>
+      <button type="button" id="downloadSyncBtn">⬇ 下载进度 (.json)</button>
+    </div>
+    <details class="sync-details">
+      <summary>查看 / 手动全选同步码</summary>
+      <textarea id="syncCodeBox" readonly></textarea>
+    </details>
+  </section>
+
+  <details class="panel word-nav-details">
+    <summary id="listSummary">📋 查看本包全部单词</summary>
+    <div class="word-mini-list" id="wordMiniList"></div>
+  </details>
+
+  <audio id="noraPlayer" preload="none" style="display:none"></audio>
+  <p class="foot">Nora 离线复习单文件版 · 进度自动保存在当前浏览器中，可随时同步回电脑版 Nora。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="nora-review-data">__NORA_REVIEW_DATA_JSON__</script>
+<script type="application/json" id="nora-review-audio">__NORA_REVIEW_AUDIO_JSON__</script>
+<script type="application/json" id="nora-review-dict">__NORA_REVIEW_DICT_JSON__</script>
+<script>
+(() => {
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const SRS_INTERVALS = [0, 1, 3, 7, 15, 30];
+  const $ = id => document.getElementById(id);
+  const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const startOfLocalDay = (ts = Date.now()) => { const d = new Date(ts); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  const localDayKey = (ts = Date.now()) => new Date(ts).toLocaleDateString('en-CA');
+
+  const payload = JSON.parse($('nora-review-data').textContent || '{}');
+  const clips = JSON.parse($('nora-review-audio').textContent || '{}');
+  const miniDict = JSON.parse($('nora-review-dict')?.textContent || '{}');
+  const baseSpeed = Number(payload.baseSpeed || __NORA_BASE_SPEED__ || 0.9);
+  const storageKey = 'noraOfflineReview:' + (payload.packId || 'default');
+
+  function dictLookup(raw) {
+    const k = String(raw || '').trim().toLowerCase();
+    if (!k) return null;
+    if (miniDict[k]) return { ipa: miniDict[k][0], meaning: miniDict[k][1] };
+    const stems = [];
+    if (k.endsWith('ies') && k.length > 4) stems.push(k.slice(0, -3) + 'y');
+    if (k.endsWith('es') && k.length > 3) stems.push(k.slice(0, -2), k.slice(0, -1));
+    if (k.endsWith('s') && k.length > 2) stems.push(k.slice(0, -1));
+    if (k.endsWith('ed') && k.length > 3) stems.push(k.slice(0, -2), k.slice(0, -1));
+    if (k.endsWith('ing') && k.length > 4) stems.push(k.slice(0, -3), k.slice(0, -3) + 'e');
+    for (const s of stems) if (miniDict[s]) return { ipa: miniDict[s][0], meaning: miniDict[s][1] + `（原型：${s}）` };
+    return null;
+  }
+
+  let words = (Array.isArray(payload.words) ? payload.words : []).map(w => ({
+    ...w,
+    collocations: Array.isArray(w.collocations) ? w.collocations : [],
+    srsLevel: Number.isFinite(Number(w.srsLevel)) ? Math.max(0, Math.min(5, Math.floor(Number(w.srsLevel)))) : (w.known ? 2 : 0),
+    lapses: Math.max(0, Math.floor(Number(w.lapses) || 0)),
+    nextReviewAt: Number.isFinite(Number(w.nextReviewAt)) ? Number(w.nextReviewAt) : startOfLocalDay(),
+    lastReviewedAt: Number(w.lastReviewedAt) || 0,
+    touched: false,
+    isNewWord: false,
+  }));
+  let studyLog = {};
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved && Array.isArray(saved.words)) {
+      const byKey = new Map(words.map(item => [String(item.word || '').toLowerCase(), item]));
+      for (const prev of saved.words) {
+        const key = String(prev?.word || '').toLowerCase();
+        if (!key) continue;
+        const existing = byKey.get(key);
+        if (existing) {
+          if ((Number(prev.lastReviewedAt) || 0) >= (Number(existing.lastReviewedAt) || 0)) {
+            existing.known = !!prev.known;
+            existing.srsLevel = Number(prev.srsLevel) || 0;
+            existing.nextReviewAt = Number(prev.nextReviewAt) || existing.nextReviewAt;
+            existing.lastReviewedAt = Number(prev.lastReviewedAt) || 0;
+            existing.lapses = Math.max(existing.lapses, Number(prev.lapses) || 0);
+            existing.lastRating = prev.lastRating || existing.lastRating;
+            existing.touched = !!prev.touched;
+          }
+        } else if (prev.isNewWord) {
+          words.unshift({ ...prev, collocations: Array.isArray(prev.collocations) ? prev.collocations : [] });
+          byKey.set(key, words[0]);
+        }
+      }
+      if (saved.studyLog && typeof saved.studyLog === 'object') studyLog = saved.studyLog;
+    }
+  } catch {}
+
+  let current = 0, flipped = false, toastTimer = null, pickedToken = '';
+  let activeUrl = null, recorder = null, activeStream = null;
+  const recordings = new Map();
+  const player = $('noraPlayer');
+  $('speedSel').value = String([0.75, 0.9, 1, 1.15, 1.3].includes(baseSpeed) ? baseSpeed : 0.9);
+  const clipCount = Object.keys(clips).length;
+  $('audioBadge').textContent = clipCount
+    ? `已内嵌 ${clipCount} 段 Kokoro 美音 · 断网可刷卡听音`
+    : '本文件没有内置 Kokoro 语音，请从 Nora 重新导出';
+
+  function notify(msg) {
+    $('toast').textContent = msg;
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2100);
+  }
+  function isDue(w) { return !w.nextReviewAt || Number(w.nextReviewAt) <= Date.now(); }
+  function nextGoodLevel(w) {
+    if ((Number(w.srsLevel) || 0) === 0) return (Number(w.lapses) || 0) > 0 || w.lastRating === 'again' ? 1 : 2;
+    return Math.min(SRS_INTERVALS.length - 1, Number(w.srsLevel) + 1);
+  }
+  function saveLocal() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        words: words.map(w => ({
+          word: w.word, ipa: w.ipa, meaning: w.meaning, example: w.example, translation: w.translation,
+          collocations: w.collocations || [],
+          known: !!w.known, srsLevel: w.srsLevel, nextReviewAt: w.nextReviewAt,
+          lastReviewedAt: w.lastReviewedAt, lapses: w.lapses, lastRating: w.lastRating,
+          touched: !!w.touched, isNewWord: !!w.isNewWord, addedDay: w.addedDay || null
+        })),
+        studyLog
+      }));
+    } catch {}
+  }
+
+  function buildSyncPayload() {
+    return {
+      v: 1,
+      exportedAt: Date.now(),
+      source: 'offline-html',
+      words: words.filter(w => !w.isNewWord && w.touched && w.lastReviewedAt > 0).map(w => ({
+        word: w.word, known: !!w.known, srsLevel: w.srsLevel, nextReviewAt: w.nextReviewAt,
+        lastReviewedAt: w.lastReviewedAt, lapses: w.lapses, lastRating: w.lastRating
+      })),
+      newWords: words.filter(w => w.isNewWord).map(w => ({
+        word: w.word, ipa: w.ipa || '', meaning: w.meaning || '', example: w.example || '',
+        translation: w.translation || '', known: !!w.known, srsLevel: w.srsLevel,
+        nextReviewAt: w.nextReviewAt, lastReviewedAt: w.lastReviewedAt, lapses: w.lapses,
+        lastRating: w.lastRating || null, addedDay: w.addedDay || localDayKey()
+      })),
+      studyLog
+    };
+  }
+  function encodeSyncCode(obj) {
+    const json = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return 'NORA-SYNC-v1:' + btoa(bin);
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    const speed = Number($('speedSel').value) || baseSpeed;
+    const clip = clips[text] || clips[text.trim()];
+    if (clip) {
+      try {
+        player.pause();
+        const b64 = clip.slice(clip.indexOf(',') + 1);
+        const bin = atob(b64), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const nextUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+        if (activeUrl) URL.revokeObjectURL(activeUrl);
+        activeUrl = nextUrl;
+        player.src = nextUrl;
+        player.playbackRate = Math.max(0.5, Math.min(2, speed / baseSpeed));
+        if ('preservesPitch' in player) player.preservesPitch = true;
+        player.play().catch(() => notify('请再点一次喇叭播放语音'));
+        return;
+      } catch {}
+    }
+    notify(`「${text}」没有内置 Kokoro 语音，请从 Nora 重新导出完整语音包`);
+  }
+
+  function wordTokens(s) {
+    return String(s || '').split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/g).map(part =>
+      /^[A-Za-z]+(?:['’][A-Za-z]+)*$/.test(part)
+        ? `<button type="button" class="word-token" data-say="${escapeHtml(part)}">${escapeHtml(part)}</button>`
+        : escapeHtml(part)
+    ).join('');
+  }
+  function renderCollocs(list) {
+    if (!list?.length) return '';
+    return `<div class="colloc-front-list">${list.map(c =>
+      `<button type="button" class="colloc-flip" data-colloc-en="${escapeHtml(c.en)}" aria-pressed="false"><span class="colloc-flip-inner"><span class="colloc-face colloc-front">${escapeHtml(c.en)}</span><span class="colloc-face colloc-back">${escapeHtml(c.zh || '暂无中文')}</span></span></button>`
+    ).join('')}</div>`;
+  }
+
+  function updateSyncBox() {
+    const syncObj = buildSyncPayload();
+    const totalRev = Object.values(studyLog).reduce((sum, e) => sum + (Number(e?.reviews) || 0), 0);
+    const hasChanges = syncObj.words.length || syncObj.newWords.length;
+    $('syncStatus').textContent = hasChanges
+      ? `已离线复习 ${totalRev} 次（更新 ${syncObj.words.length} 词 · 新增 ${syncObj.newWords.length} 个生词），回电脑复制同步码一键写入单词本。`
+      : '本次尚未打分或新增词；刷卡或随手记新词后，这里会自动生成同步码。';
+    $('syncCodeBox').value = encodeSyncCode(syncObj);
+  }
+
+  function addOfflineWord(rawWord, rawMeaning = '', rawExample = '') {
+    const word = String(rawWord || '').trim().replace(/\s+/g, ' ');
+    if (!/^[A-Za-z]+(?:[ '-][A-Za-z]+){0,4}$/.test(word)) {
+      notify('请输入 1–5 个英文单词（如 figure out）');
+      return false;
+    }
+    if (words.some(w => w.word.toLowerCase() === word.toLowerCase())) {
+      notify(`「${word}」已经在当前复习包里了`);
+      return false;
+    }
+    const found = dictLookup(word);
+    const meaning = String(rawMeaning || '').trim() || found?.meaning || '待回电脑补全释义';
+    const ipa = found?.ipa || '/ pronunciation /';
+    const example = String(rawExample || '').trim() || `I learned the word ${word} in context today.`;
+    const translation = found ? `我今天在语境中学习了 ${word}（${found.meaning}）。` : `我今天记下了 ${word}（回电脑可一键 AI 补全例句）。`;
+    const now = Date.now();
+    words.unshift({
+      word, ipa, meaning, collocations: [], example, translation,
+      known: false, srsLevel: 0, lapses: 0, nextReviewAt: startOfLocalDay(now),
+      lastReviewedAt: 0, lastRating: null, touched: true, isNewWord: true, addedDay: localDayKey(now)
+    });
+    current = 0; flipped = false; pickedToken = '';
+    saveLocal();
+    render();
+    notify(`已离线记下「${word}」${found ? '：' + found.meaning : ''}，同步回电脑自动入单词本 ✨`);
+    return true;
+  }
+
+  function render() {
+    if (!words.length) {
+      $('wordFace').innerHTML = '<p class="subtle">此离线包中没有单词。</p>';
+      return;
+    }
+    current = Math.max(0, Math.min(current, words.length - 1));
+    const w = words[current];
+    const knownCount = words.filter(x => x.known).length;
+    const dueCount = words.filter(isDue).length;
+    $('cardIndex').textContent = `第 ${current + 1} / ${words.length} 个`;
+    $('reviewSummary').innerHTML = `已记住 <b>${knownCount}</b> / ${words.length}`;
+    $('dueBadge').textContent = dueCount ? `剩余到期 ${dueCount} 个` : '本包已清零 🎉';
+    $('progressBar').style.width = `${Math.round(knownCount / words.length * 100)}%`;
+    $('cardHint').textContent = flipped ? '点击卡片翻回正面' : '点击卡片翻面看中文';
+    $('goodHint').textContent = `${SRS_INTERVALS[nextGoodLevel(w)]} 天后`;
+    $('goodBtn').querySelector('span').textContent = w.known && !isDue(w) ? '✓ 仍熟悉' : '熟悉';
+    const pickedInDeck = pickedToken && words.some(x => x.word.toLowerCase() === pickedToken.toLowerCase());
+    const tokenBar = flipped && pickedToken
+      ? `<div class="example-add-bar"><span>已点：<b>${escapeHtml(pickedToken)}</b>${dictLookup(pickedToken) ? ' · ' + escapeHtml(dictLookup(pickedToken).meaning) : ''}</span>${pickedInDeck ? '<span>（已在词包中）</span>' : `<button type="button" data-quick-add="${escapeHtml(pickedToken)}">＋ 收入生词本</button>`}</div>`
+      : '';
+    $('wordFace').innerHTML = flipped
+      ? `<div class="word-meaning">${escapeHtml(w.meaning || '待补充释义')}</div><div class="sentence">${wordTokens(w.example || '')}</div><div class="translation">${escapeHtml(w.translation || '')}</div>${tokenBar}`
+      : `${renderCollocs(w.collocations)}<h3>${escapeHtml(w.word)}</h3><div class="ipa">${escapeHtml(w.ipa || '')}</div>`;
+    const recKey = `${flipped ? 'sent' : 'word'}:${w.word}`;
+    $('replayBtn').disabled = !recordings.has(recKey);
+    $('listSummary').textContent = `📋 查看本包全部单词（${words.length} 个）`;
+    $('wordMiniList').innerHTML = words.map((item, idx) =>
+      `<div class="word-mini-row ${idx === current ? 'active' : ''}"><div><b>${idx + 1}. ${escapeHtml(item.word)}</b><small>${escapeHtml(item.meaning || '')}${item.known ? ' · ✓ 已记住' : ''}</small></div><button type="button" data-jump="${idx}">跳转</button></div>`
+    ).join('');
+    $('wordMiniList').querySelectorAll('[data-jump]').forEach(btn => {
+      btn.onclick = () => { current = Number(btn.dataset.jump); flipped = false; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    });
+    updateSyncBox();
+  }
+
+  function recordRating(kind) {
+    const w = words[current];
+    if (!w) return;
+    const now = Date.now(), day = localDayKey(now);
+    const logEntry = studyLog[day] || (studyLog[day] = { reviews: 0, remembered: 0, stories: 0, readings: 0, practice: 0 });
+    logEntry.reviews++;
+    w.lastReviewedAt = now;
+    w.touched = true;
+    if (kind === 'again') {
+      w.known = false; w.srsLevel = 0; w.lapses = (Number(w.lapses) || 0) + 1;
+      w.lastRating = 'again'; w.nextReviewAt = startOfLocalDay(now);
+      if (words.length > 1) {
+        words.splice(current, 1);
+        words.splice(Math.min(words.length, current + 3), 0, w);
+        if (current >= words.length - 1) current = 0;
+      }
+      notify('已记为忘了，稍后再考一次');
+    } else if (kind === 'fuzzy') {
+      w.known = false; w.srsLevel = 1; w.lastRating = 'fuzzy'; w.nextReviewAt = startOfLocalDay(now) + DAY_MS;
+      if (current < words.length - 1) current++;
+      notify('有点印象！明天继续巩固');
+    } else {
+      const nextLv = nextGoodLevel(w), days = SRS_INTERVALS[nextLv];
+      w.known = true; w.srsLevel = nextLv; w.lastRating = 'good'; w.nextReviewAt = startOfLocalDay(now) + days * DAY_MS;
+      logEntry.remembered++;
+      if (current < words.length - 1) current++;
+      notify(`已记牢！${days} 天后再巩固 ✨`);
+    }
+    flipped = false;
+    saveLocal();
+    render();
+  }
+
+  $('studyCard').onclick = e => { if (e.target.closest('button,select')) return; flipped = !flipped; render(); };
+  $('wordFace').onclick = e => {
+    const qAdd = e.target.closest('[data-quick-add]');
+    if (qAdd) { e.stopPropagation(); addOfflineWord(qAdd.dataset.quickAdd); return; }
+    const chip = e.target.closest('.colloc-flip');
+    if (chip) {
+      e.stopPropagation();
+      const on = chip.classList.toggle('is-flipped');
+      chip.setAttribute('aria-pressed', String(on));
+      if (on) speakText(chip.dataset.collocEn);
+      return;
+    }
+    const say = e.target.closest('[data-say]');
+    if (say) { e.stopPropagation(); pickedToken = say.dataset.say; speakText(say.dataset.say); render(); }
+  };
+  $('addOfflineWordBtn').onclick = () => {
+    if (addOfflineWord($('offlineNewWord').value, $('offlineNewMeaning').value, $('offlineNewExample').value)) {
+      $('offlineNewWord').value = ''; $('offlineNewMeaning').value = ''; $('offlineNewExample').value = '';
+    }
+  };
+  $('offlineNewWord').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('addOfflineWordBtn').click(); } };
+  $('speakBtn').onclick = e => { e.stopPropagation(); const w = words[current]; if (w) speakText(flipped ? (w.example || w.word) : w.word); };
+  $('prevBtn').onclick = () => { current = (current - 1 + words.length) % words.length; flipped = false; render(); };
+  $('nextBtn').onclick = () => { current = (current + 1) % words.length; flipped = false; render(); };
+  $('shuffleBtn').onclick = () => {
+    const cur = words[current];
+    for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
+    current = Math.max(0, words.indexOf(cur));
+    flipped = false; render(); notify('已打乱卡片顺序');
+  };
+  $('againBtn').onclick = () => recordRating('again');
+  $('fuzzyBtn').onclick = () => recordRating('fuzzy');
+  $('goodBtn').onclick = () => recordRating('good');
+
+  $('recordBtn').onclick = async e => {
+    e.stopPropagation();
+    const w = words[current]; if (!w) return;
+    const recKey = `${flipped ? 'sent' : 'word'}:${w.word}`;
+    if (recorder) { recorder.stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { notify('当前离线浏览方式暂不支持麦克风录音'); return; }
+    try {
+      activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const parts = [];
+      recorder = new MediaRecorder(activeStream);
+      recorder.ondataavailable = ev => { if (ev.data.size) parts.push(ev.data); };
+      recorder.onstop = () => {
+        activeStream.getTracks().forEach(t => t.stop()); activeStream = null;
+        const prev = recordings.get(recKey); if (prev) URL.revokeObjectURL(prev);
+        recordings.set(recKey, URL.createObjectURL(new Blob(parts, { type: recorder.mimeType || 'audio/webm' })));
+        recorder = null;
+        $('recordBtn').textContent = '🎙'; $('recordBtn').classList.remove('recording-now');
+        $('replayBtn').disabled = false;
+        notify('录音完成，点 ↻ 回放');
+      };
+      recorder.start();
+      $('recordBtn').textContent = '■'; $('recordBtn').classList.add('recording-now');
+      notify('正在录音，再点一次停止');
+    } catch { notify('无法开启麦克风权限'); }
+  };
+  $('replayBtn').onclick = e => {
+    e.stopPropagation();
+    const w = words[current]; if (!w) return;
+    const url = recordings.get(`${flipped ? 'sent' : 'word'}:${w.word}`);
+    if (url) new Audio(url).play();
+  };
+
+  $('copySyncBtn').onclick = async () => {
+    const code = $('syncCodeBox').value;
+    try {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(code); notify('同步码已复制！回到电脑粘贴即可合并 ✨'); return; }
+    } catch {}
+    const ta = document.createElement('textarea');
+    ta.value = code; ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+    document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); notify('同步码已复制！回到电脑粘贴即可合并 ✨'); }
+    catch { notify('请展开下方「查看同步码」手动全选复制'); }
+    ta.remove();
+  };
+  $('downloadSyncBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = `Nora-离线进度-${localDayKey()}.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    notify('已下载离线复习进度文件');
+  };
+
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); flipped = !flipped; render(); }
+    else if (e.key === 'ArrowRight') { current = (current + 1) % words.length; flipped = false; render(); }
+    else if (e.key === 'ArrowLeft') { current = (current - 1 + words.length) % words.length; flipped = false; render(); }
+    else if (e.key === '1') recordRating('again');
+    else if (e.key === '2') recordRating('fuzzy');
+    else if (e.key === '3') recordRating('good');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
