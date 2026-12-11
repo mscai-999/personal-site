@@ -30,7 +30,6 @@
   // ==================== 1. 渲染首页 ====================
   function renderHome() {
     const h = data.hero;
-    const previewArticles = data.articles.items.slice(0, 3);
     const previewVideos = data.videos.items.slice(0, 3);
     const previewProducts = data.products.items.slice(0, 2);
 
@@ -58,33 +57,6 @@
           <div class="hero-avatar-card">
             <img src="${esc(h.avatar)}" alt="${esc(h.name)}" />
           </div>
-        </div>
-      </div>
-
-      <!-- 精选文章 -->
-      <div class="home-section">
-        <div class="section-header">
-          <h2 class="section-title">Articles <span class="hl hl-green" style="font-size:15px;">文章</span></h2>
-          <button class="btn-secondary" data-jump-tab="articles">Browse all articles →</button>
-        </div>
-        <div class="grid-3">
-          ${previewArticles
-            .map(
-              (a) => `
-            <a class="neo-card" href="${esc(a.url)}" target="_blank" rel="noopener">
-              <img class="card-cover" src="${esc(a.cover)}" alt="${esc(a.title)}" />
-              <div class="card-body">
-                <div class="card-meta">
-                  <span class="pill pill-${esc(a.color || "yellow")}">${esc(a.tag)}</span>
-                  <span>${esc(a.date)}</span>
-                </div>
-                <div class="card-title">${esc(a.title)}</div>
-                <div class="card-desc">${esc(a.summary)}</div>
-              </div>
-            </a>
-          `
-            )
-            .join("")}
         </div>
       </div>
 
@@ -625,7 +597,6 @@
   // 初始化渲染
   renderHome();
   renderAbout();
-  renderArticles();
   renderVideos();
   renderProducts();
   renderEatWhat();
