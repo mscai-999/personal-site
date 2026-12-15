@@ -1,2 +1,13 @@
 .DS_Store
 *.log
+
+# Nora web edition: keep local-only scripts, settings and progress out of Git.
+/tools/nora-english/private_*
+/tools/nora-english/nora_oauth_verify.js
+/tools/nora-english/nora_shared_template.html
+/tools/nora-english/.env*
+/tools/nora-english/*.command
+/tools/nora-english/*.py
+/tools/nora-english/*.json
+/tools/nora-english/Nora的英语学习进度/
+/tools/nora-english/Nora学习数据*/
